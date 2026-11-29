@@ -552,18 +552,16 @@ function feelBar(){return h('div',{class:'feelbar'},h('p',{},'بماذا تشع�
 const BOOKOF={youngman:['youth','كتاب الشاب'],father:['father','كتاب الأب'],mother:['mother','كتاب الأم']};
 function bookBlock(f){
   const bo=BOOKOF[aud],X=window.BOOKX;if(!bo||!X)return null;
-  const bk=bo[0],bl=bo[1],chs=((X.map[f.id]||{})[bk])||[];if(!chs.length)return null;
-  return h('div',{class:'bookfeel'},h('h3',{},'من '+bl+': مواقف تشبه حالك'),
-    chs.map(c=>{
-      const ids=Object.keys(X.n[bk]).filter(id=>X.n[bk][id].c===c).sort((a,b)=>(f.names.includes(b)?1:0)-(f.names.includes(a)?1:0));
-      return h('div',{class:'bchap'},h('p',{class:'bct'},'الفصل '+ar(c)+': '+X.ch[bk][c]),
-        ids.map(id=>{const r=X.n[bk][id],n=byId[id];if(!n)return null;
-          return h('details',{class:'bname'},h('summary',{},h('b',{},n.name),f.names.includes(id)?h('span',{class:'tag'},'يرافق شعورك'):null),
-            h('p',{},r.m),
-            h('ul',{},r.s.map(x=>h('li',{},h('b',{},x[0]+': '),x[1],h('span',{class:'here'},' الاسم هنا: '+x[2])))),
-            h('p',{class:'bq'},r.q),
-            h('p',{},h('a',{href:'#name-'+id},'صفحة الاسم'),' · ',h('a',{href:'books/'+bk+'/index.html#n-'+id},'اقرأ في '+bl)));})
-      );}));}
+  const bk=bo[0],chs=((X.map[f.id]||{})[bk])||[];if(!chs.length)return null;
+  const ids=[];chs.forEach(c=>Object.keys(X.n[bk]).filter(id=>X.n[bk][id].c===c&&!ids.includes(id)).forEach(id=>ids.push(id)));
+  ids.sort((a,b)=>(f.names.includes(b)?1:0)-(f.names.includes(a)?1:0));
+  return h('div',{class:'bookfeel'},h('h3',{},'مواقف تشبه حالك'),
+    h('div',{class:'bchap'},ids.map(id=>{const r=X.n[bk][id],n=byId[id];if(!n)return null;
+      return h('details',{class:'bname'},h('summary',{},h('b',{},n.name),f.names.includes(id)?h('span',{class:'tag'},'يرافق شعورك'):null),
+        h('p',{},r.m),
+        h('ul',{},r.s.map(x=>h('li',{},h('b',{},x[0]+': '),x[1],h('span',{class:'here'},' الاسم هنا: '+x[2])))),
+        h('p',{class:'bq'},r.q),
+        h('p',{},h('a',{href:'#name-'+id},'صفحة الاسم')));}))); }
 function feel(id){
   const f=F.find(x=>x.id===id);const v=$('#v-feel');
   if(!f){fill(v,h('div',{class:'prose'},h('h1',{},'قلبي الآن'),
