@@ -42,3 +42,5 @@ AddType application/manifest+json .webmanifest
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 </IfModule>
+
+Redirect 301 /guide.html https://tajalliyat.com/#feel
