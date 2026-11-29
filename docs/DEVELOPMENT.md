@@ -45,7 +45,7 @@
 تنبيه: `index.html` في الجذر هو النسخة المنشورة، وتعديلاته (قسم ما الجديد، وإخفاء نموذج التسجيل بالمتغير `SIGNUP_ON`) غير موجودة في ملف المصدر الذي يولّده `standalone.py`.
 
 ## اسم يناسب حالك
-صفحة `guide.html` مستقلة بحزمة بياناتها المضمّنة فيها (المواقف والأسماء المرافقة مأخوذة من `source/data/feelings.json` وبطاقات الأسماء). ليست مولَّدة من `standalone.py`، وتُعدَّل مباشرة. ويرتبط بها رابط في الصفحة الرئيسية.
+`guide.html` صار تحويلاً ثابتًا إلى `index.html#feel` (أُزيلت صفحة «اسم يناسب حالك» بعد دمجها في «قلبي الآن»). وبيانات «قلبي الآن» من `source/data/feelings.json`، ومواقف الكتب من `bookx.js` المولَّد بـ `source/tools/gen_bookx.py` (يُعاد توليده عند تعديل الكتب أو `source/books/feeling_situations.json`).
 
 ## الكتب (books/)
 ثلاثة كتب مجانية: دليل الشاب ودليل الأب ودليل الأم (فيه قسم «من الواقع» لكل اسم). المصدر: `source/books/book_<id>.md`. التوليد: `python3 source/tools/gen_books.py` (يحتاج حزمة `markdown`) فيكتب `books/<id>/index.html` (قارئ تفاعلي: فهرس، بحث، تدوين وتقدّم في localStorage بمفتاح `tajalli_book_<id>_v1`) و`books/index.html` (المكتبة). التنسيق والسلوك في `books/reader.css` و`books/reader.js`. ملفات PDF في `books/pdf/` (`dalil-alshab-*` و`dalil-alab-*`، نسخة للشاشة ونسخة للطباعة). الغلافان في `books/img/`. بعد تعديل النص أعد توليد الـPDF ثم انسخه إلى `books/pdf/`. عند إعادة توليد sitemap.xml بـ gen_static.py أعد إضافة سطور `books/`.
