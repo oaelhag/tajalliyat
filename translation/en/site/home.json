@@ -294,13 +294,13 @@
     "bar_text": {
       "ar": null,
       "en": "This website is in Arabic. An English page is available.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "bar_button": {
       "ar": null,
       "en": "Open the English page",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     }
   },

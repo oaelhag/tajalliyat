@@ -18,6 +18,7 @@
 | `PWA_BASE=/pwa-preview/` | بناء لمعاينة داخل مجلد فرعي |
 | `PWA_PREVIEW=1` | `noindex` + `robots Disallow` لنسخ المعاينة |
 | `STATS` (افتراضي 1) | الإحصاء المجهول: `stats.js` وسطر الإفصاح في تذييل الرئيسية (`deploy/stats.py`). النقطتان `hit.php` و`stats.php` في فرع `backend` |
+| `HERO` (افتراضي 1) | رأس الصفحة الأولى العربية وبطاقة تجلّي اليوم المؤطَّرة (`deploy/hero.py`) |
 | `ABOUT` (افتراضي 1) | شرح معنى «تجليات» في الصفحة الأولى + `meta description` ووصف الـ manifest من النص نفسه (`deploy/about.py`) |
 
 ## النصوص والترجمة (`deploy/content/`)

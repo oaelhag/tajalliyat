@@ -3,7 +3,7 @@
 # الاستخدام: deploy/build_hostinger.sh <مجلد-الإخراج> [المرجع، افتراضياً origin/main]
 set -euo pipefail
 # الأعلام الافتراضية = الحالة الحية (تُصدَّر لتراها السكربتات الفرعية): PWA وABOUT وSTATS مفعّلة (0 لإيقاف أي منها)
-export PWA="${PWA:-1}" ABOUT="${ABOUT:-1}" STATS="${STATS:-1}"
+export PWA="${PWA:-1}" ABOUT="${ABOUT:-1}" STATS="${STATS:-1}" HERO="${HERO:-1}"
 OUT=${1:?output dir}; REF=${2:-origin/main}
 OLD='oaelhag.github.io/tajalliyat'; NEW='tajalliyat.com'
 rm -rf "$OUT"; mkdir -p "$OUT"
@@ -44,8 +44,8 @@ if [ "${STATS:-1}" = 1 ]; then
 fi
 # الصفحة الإنجليزية: تُنشر فقط إذا كانت كل وحداتها معتمدة؛ EN_PREVIEW=1 يولّدها كمسودة noindex للمراجعة
 python3 "$(dirname "$0")/gen_en.py" "$OUT" ${EN_PREVIEW:+--preview}
-# معاينة تصميم الرأس للصفحة العربية (HERO=1 فقط، غير حي)
-if [ "${HERO:-0}" = 1 ]; then python3 "$(dirname "$0")/hero.py" "$OUT"; fi
+# رأس الصفحة الأولى العربية (معتمد؛ HERO=0 لإيقافه)
+if [ "${HERO:-1}" = 1 ]; then python3 "$(dirname "$0")/hero.py" "$OUT"; fi
 # PWA: مفعّل افتراضياً (PWA=0 لإيقافه)  [PWA_BASE=/pwa-preview/]  [PWA_PREVIEW=1 لمنع الفهرسة]
 if [ "${PWA:-1}" = 1 ]; then
   python3 "$(dirname "$0")/pwa.py" "$OUT" "${PWA_BASE:-/}" ${PWA_PREVIEW:+preview}
