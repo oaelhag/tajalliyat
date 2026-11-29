@@ -66,6 +66,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       ok(await sw.count() === 1 && (await sw.getAttribute('href')) === '/en/', `[${label}] Arabic home (preview) has the "English" link`);
       const altEn = await page.evaluate(() => [...document.querySelectorAll('link[rel=alternate]')].map(l => l.hreflang));
       ok(altEn.includes('en') && altEn.includes('ar') && altEn.includes('x-default'), `[${label}] Arabic home has hreflang alternates`);
+      const top = page.locator('.top .lang-top'), tb = await top.boundingBox();
+      ok(await top.count() === 1 && await top.isVisible() && tb.height >= 44 && tb.width >= 44 && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `[${label}] Arabic home: visible "English" button in the top bar, touch-sized, no overflow`);
+      await page.evaluate(() => scrollTo(0, 0)); await top.click(); await page.waitForLoadState('networkidle');
+      ok(new URL(page.url()).pathname === '/en/', `[${label}] top-bar "English" button opens /en/`);
+      await page.goBack(); await page.waitForLoadState('networkidle');
       await sw.scrollIntoViewIfNeeded(); await sw.click(); await page.waitForLoadState('networkidle');
       ok(new URL(page.url()).pathname === '/en/', `[${label}] "English" link opens /en/`);
     }

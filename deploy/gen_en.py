@@ -142,6 +142,11 @@ if 'hreflang="en"' not in s:
                 f'<link rel="alternate" hreflang="x-default" href="{BASE}/">\n')
     s = s.replace('<style>', alt_tags + '<style>', 1)
     s = s.replace('</footer>', '<br><a href="/en/" hreflang="en" lang="en" class="lang-switch">English</a></footer>', 1)
+    # رابط ظاهر في الشريط العلوي (يأخذ شكل زر الوضع الليلي)
+    if s.count('<button class="theme" id="themeBtn"') != 1:
+        die('themeBtn anchor not found')
+    s = s.replace('<button class="theme" id="themeBtn"', '<a class="theme lang-top" href="/en/" hreflang="en" lang="en" dir="ltr">English</a><button class="theme" id="themeBtn"', 1)
+    s = s.replace('<style>', '<style>.lang-top{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;flex:none}</style>\n<style>', 1)
     idx.write_text(s, encoding='utf-8')
 
 # ───── sitemap (النشر الفعلي فقط) ─────
