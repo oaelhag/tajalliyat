@@ -1,0 +1,450 @@
+{
+ "version": 1,
+ "source": "Part A of translation/en/draft-sample/Tajalliyat_English_Draft_Sample.pdf (prepared 8 Nov 2026). Every entry from the sample is a draft in review (Part D, item 8). Nothing is approved.",
+ "names": [
+  {
+   "id": "rahman",
+   "ar": "الرحمن",
+   "translit": "Ar-Raḥmān",
+   "en": "The Most Merciful",
+   "note": "Vast, all-encompassing mercy. Shares its root with ar-Raḥīm.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "latif",
+   "ar": "اللطيف",
+   "translit": "Al-Laṭīf",
+   "en": "The Most Gentle",
+   "note": "Gentle and subtle: reaches the finest details with kindness.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "wadud",
+   "ar": "الودود",
+   "translit": "Al-Wadūd",
+   "en": "The Most Loving",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "shakur",
+   "ar": "الشكور",
+   "translit": "Ash-Shakūr",
+   "en": "The Most Appreciative",
+   "note": "Rewards the little and multiplies it.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "tawwab",
+   "ar": "التواب",
+   "translit": "At-Tawwāb",
+   "en": "The Ever-Accepting of Repentance",
+   "note": "Returns to His servant with acceptance when the servant returns.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "halim",
+   "ar": "الحليم",
+   "translit": "Al-Ḥalīm",
+   "en": "The Most Forbearing",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "wali",
+   "ar": "الولي",
+   "translit": "Al-Walī",
+   "en": "The Protecting Ally",
+   "note": "“Ally/Protector.” Not rendered “friend”, following the project’s content rule.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "wakil",
+   "ar": "الوكيل",
+   "translit": "Al-Wakīl",
+   "en": "The One Entrusted with All Affairs",
+   "note": "The Trustee to whom matters are handed over.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "hakim",
+   "ar": "الحكيم الخبير",
+   "translit": "Al-Ḥakīm Al-Khabīr",
+   "en": "The All-Wise, The All-Aware",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "wahid",
+   "ar": "الواحد القهار",
+   "translit": "Al-Wāḥid Al-Qahhār",
+   "en": "The One, The Overpowering",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "azizrahim",
+   "ar": "العزيز الرحيم",
+   "translit": "Al-‘Azīz Ar-Raḥīm",
+   "en": "The Almighty, The Especially Merciful",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "samibasir",
+   "ar": "السميع البصير",
+   "translit": "As-Samī‘ Al-Baṣīr",
+   "en": "The All-Hearing, The All-Seeing",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "azizhakim",
+   "ar": "العزيز الحكيم",
+   "translit": "Al-‘Azīz Al-Ḥakīm",
+   "en": "The Almighty, The All-Wise",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "hayyqayyum",
+   "ar": "الحي القيوم",
+   "translit": "Al-Ḥayy Al-Qayyūm",
+   "en": "The Ever-Living, The Sustainer of All",
+   "note": "Self-subsisting, and upholding everything else.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "ghanihamid",
+   "ar": "الغني الحميد",
+   "translit": "Al-Ghanī Al-Ḥamīd",
+   "en": "The Self-Sufficient, The Praiseworthy",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "ghafurrahim",
+   "ar": "الغفور الرحيم",
+   "translit": "Al-Ghafūr Ar-Raḥīm",
+   "en": "The Most Forgiving, The Especially Merciful",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "qawi",
+   "ar": "القوي",
+   "translit": "Al-Qawī",
+   "en": "The Strong",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "rauf",
+   "ar": "الرؤوف",
+   "translit": "Ar-Ra’ūf",
+   "en": "The Most Compassionate",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "barr",
+   "ar": "البر",
+   "translit": "Al-Barr",
+   "en": "The Most Kind and Righteous",
+   "note": "Source of all goodness and kindness.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "satir",
+   "ar": "الستير",
+   "translit": "As-Sittīr",
+   "en": "The Concealer of Faults",
+   "note": "Veils and covers; loves concealment.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "hafiz",
+   "ar": "الحفيظ",
+   "translit": "Al-Ḥafīẓ",
+   "en": "The Preserver",
+   "note": "Guards and preserves what He wills.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "sabur",
+   "ar": "الصبور",
+   "translit": "Aṣ-Ṣabūr",
+   "en": "The Most Patient",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "samad",
+   "ar": "الصمد",
+   "translit": "Aṣ-Ṣamad",
+   "en": "The Eternal Refuge",
+   "note": "The One everyone turns to in need, who needs no one.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "razzaq",
+   "ar": "الرزاق",
+   "translit": "Ar-Razzāq",
+   "en": "The Provider",
+   "note": "Abundant, continual provision.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "jabbar",
+   "ar": "الجبار",
+   "translit": "Al-Jabbār",
+   "en": "The Compeller and Restorer",
+   "note": "Two senses: the One who sets right what is broken, and the One of overwhelming might. Context decides.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "muhaymin",
+   "ar": "المهيمن",
+   "translit": "Al-Muhaymin",
+   "en": "The Watchful Guardian",
+   "note": "Overseer who safeguards.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "muhsin",
+   "ar": "المحسن",
+   "translit": "Al-Muḥsin",
+   "en": "The Doer of Excellence",
+   "note": "Iḥsān: doing good and perfecting it.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "malik",
+   "ar": "الملك",
+   "translit": "Al-Malik",
+   "en": "The Sovereign",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "khaliq",
+   "ar": "الخالق",
+   "translit": "Al-Khāliq",
+   "en": "The Creator",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "quddus",
+   "ar": "القدوس",
+   "translit": "Al-Quddūs",
+   "en": "The Most Pure",
+   "note": "Absolutely free of every defect and above all likeness.",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "hamid",
+   "ar": "الحميد",
+   "translit": "Al-Ḥamīd",
+   "en": "The Praiseworthy",
+   "note": "",
+   "status": "draft_in_review",
+   "in_sample_glossary": true
+  },
+  {
+   "id": "wahhab",
+   "ar": "الوهاب",
+   "translit": null,
+   "en": null,
+   "note": "",
+   "status": "todo",
+   "in_sample_glossary": false,
+   "suggested": {
+    "translit": "Al-Wahhāb",
+    "en": "The Bestower",
+    "by": "Claude",
+    "note": "unreviewed suggestion for the reviewer; not part of the draft sample"
+   }
+  },
+  {
+   "id": "afuw",
+   "ar": "العفو",
+   "translit": null,
+   "en": null,
+   "note": "",
+   "status": "todo",
+   "in_sample_glossary": false,
+   "suggested": {
+    "translit": "Al-‘Afuww",
+    "en": "The Pardoner",
+    "by": "Claude",
+    "note": "unreviewed suggestion for the reviewer; not part of the draft sample"
+   }
+  },
+  {
+   "id": "karim",
+   "ar": "الكريم",
+   "translit": null,
+   "en": null,
+   "note": "",
+   "status": "todo",
+   "in_sample_glossary": false,
+   "suggested": {
+    "translit": "Al-Karīm",
+    "en": "The Most Generous",
+    "by": "Claude",
+    "note": "unreviewed suggestion for the reviewer; not part of the draft sample"
+   }
+  },
+  {
+   "id": "mujib",
+   "ar": "المجيب",
+   "translit": null,
+   "en": null,
+   "note": "",
+   "status": "todo",
+   "in_sample_glossary": false,
+   "suggested": {
+    "translit": "Al-Mujīb",
+    "en": "The Responsive",
+    "by": "Claude",
+    "note": "unreviewed suggestion for the reviewer; not part of the draft sample"
+   }
+  },
+  {
+   "id": "shafi",
+   "ar": "الشافي",
+   "translit": null,
+   "en": null,
+   "note": "",
+   "status": "todo",
+   "in_sample_glossary": false,
+   "suggested": {
+    "translit": "Ash-Shāfī",
+    "en": "The Healer",
+    "by": "Claude",
+    "note": "unreviewed suggestion for the reviewer; not part of the draft sample"
+   }
+  },
+  {
+   "id": "qarib",
+   "ar": "القريب",
+   "translit": null,
+   "en": null,
+   "note": "",
+   "status": "todo",
+   "in_sample_glossary": false,
+   "suggested": {
+    "translit": "Al-Qarīb",
+    "en": "The Near",
+    "by": "Claude",
+    "note": "unreviewed suggestion for the reviewer; not part of the draft sample"
+   }
+  },
+  {
+   "id": "fattah",
+   "ar": "الفتاح",
+   "translit": null,
+   "en": null,
+   "note": "",
+   "status": "todo",
+   "in_sample_glossary": false,
+   "suggested": {
+    "translit": "Al-Fattāḥ",
+    "en": "The Opener",
+    "by": "Claude",
+    "note": "unreviewed suggestion for the reviewer; not part of the draft sample"
+   }
+  },
+  {
+   "id": "nasir",
+   "ar": "النصير",
+   "translit": null,
+   "en": null,
+   "note": "",
+   "status": "todo",
+   "in_sample_glossary": false,
+   "suggested": {
+    "translit": "An-Naṣīr",
+    "en": "The Helper",
+    "by": "Claude",
+    "note": "unreviewed suggestion for the reviewer; not part of the draft sample"
+   }
+  },
+  {
+   "id": "wasi",
+   "ar": "الواسع",
+   "translit": null,
+   "en": null,
+   "note": "",
+   "status": "todo",
+   "in_sample_glossary": false,
+   "suggested": {
+    "translit": "Al-Wāsi‘",
+    "en": "The All-Encompassing",
+    "by": "Claude",
+    "note": "unreviewed suggestion for the reviewer; not part of the draft sample"
+   }
+  },
+  {
+   "id": "baqi",
+   "ar": "الباقي",
+   "translit": null,
+   "en": null,
+   "note": "",
+   "status": "todo",
+   "in_sample_glossary": false,
+   "suggested": {
+    "translit": "Al-Bāqī",
+    "en": "The Everlasting",
+    "by": "Claude",
+    "note": "unreviewed suggestion for the reviewer; not part of the draft sample"
+   }
+  },
+  {
+   "id": "warith",
+   "ar": "الوارث",
+   "translit": null,
+   "en": null,
+   "note": "",
+   "status": "todo",
+   "in_sample_glossary": false,
+   "suggested": {
+    "translit": "Al-Wārith",
+    "en": "The Inheritor",
+    "by": "Claude",
+    "note": "unreviewed suggestion for the reviewer; not part of the draft sample"
+   }
+  }
+ ]
+}
