@@ -8,6 +8,8 @@ import json, pathlib, re, sys
 
 CONTENT = pathlib.Path(__file__).parent / 'content'
 FORBIDDEN = ['تجلّي الله', 'تجلّي الذات']
+# الإنجليزية: تُمنع صيغة «manifestation of Allah/God» (يُسمح بـ «manifestations of the Names» و«of Allah's Beautiful Names»)
+FORBIDDEN_EN = [r"manifestations? of (?:allah|god)(?![’']s (?:beautiful )?names)", r"self-disclosures? of (?:allah|god)", r"theophan(?:y|ies)"]
 
 
 def norm(t):
@@ -22,6 +24,13 @@ def lint(text, where=''):
     for bad in FORBIDDEN:
         if norm(bad) in n:
             raise SystemExit(f'texts: العبارة المحظورة «{bad}» وردت في {where or "نص"}؛ المعنى المعتمد: آثار الأسماء التي نلاحظها.')
+
+
+def lint_en(text, where=''):
+    for pat in FORBIDDEN_EN:
+        m = re.search(pat, text, re.I)
+        if m:
+            raise SystemExit(f'texts: العبارة الإنجليزية المحظورة «{m.group(0)}» وردت في {where or "نص"}؛ المسموح: manifestations of the Names.')
 
 
 def _load(name):
@@ -53,16 +62,20 @@ def check_all():
                 if lang == 'en' and v.get('status') == 'draft' and not v.get('en'):
                     continue                                       # النصوص التشغيلية (draft) بلا ترجمة بعد
                 assert v.get(lang), f'{k}: الحقل {lang} ناقص'
-                lint(v[lang], f'{k}.{lang}')
+                (lint if lang == 'ar' else lint_en)(v[lang], f'{k}.{lang}')
     g = _load('glossary.json')
     seen = set()
     for t in g['terms']:
         assert t['status'] in ('approved', 'draft') and t['ar'] and t['en'], f'مصطلح ناقص: {t}'
         assert t['ar'] not in seen, f'مصطلح مكرر: {t["ar"]}'
         seen.add(t['ar'])
-        lint(t['ar'] + ' ' + t['en'], 'glossary')
+        lint(t['ar'], 'glossary'); lint_en(t['en'], 'glossary')
         if t['status'] == 'approved':
             assert t.get('source'), f'مصطلح معتمد بلا مصدر: {t["ar"]}'
+    gn = json.loads((pathlib.Path(__file__).parent.parent / 'translation' / 'en' / 'glossary_names.json').read_text(encoding='utf-8'))
+    for n in gn['names']:
+        for f in ('en', 'note'):
+            if n.get(f): lint_en(n[f], 'glossary_names.' + n['id'])
     return len(st) - 1, len(g['terms'])
 
 

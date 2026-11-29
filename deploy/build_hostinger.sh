@@ -42,6 +42,8 @@ fi
 if [ "${STATS:-1}" = 1 ]; then
   python3 "$(dirname "$0")/stats.py" "$OUT"
 fi
+# الصفحة الإنجليزية: تُنشر فقط إذا كانت كل وحداتها معتمدة؛ EN_PREVIEW=1 يولّدها كمسودة noindex للمراجعة
+python3 "$(dirname "$0")/gen_en.py" "$OUT" ${EN_PREVIEW:+--preview}
 # PWA: مفعّل افتراضياً (PWA=0 لإيقافه)  [PWA_BASE=/pwa-preview/]  [PWA_PREVIEW=1 لمنع الفهرسة]
 if [ "${PWA:-1}" = 1 ]; then
   python3 "$(dirname "$0")/pwa.py" "$OUT" "${PWA_BASE:-/}" ${PWA_PREVIEW:+preview}

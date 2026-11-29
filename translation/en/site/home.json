@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "page": "home",
+  "note": "English first page (decision 16-ب, 29 Nov 2026). Every unit is a DRAFT until the owner (UI strings) or the reviewer (anything about the Names) approves it. The approved definition of Tajalliyat is NOT here: it is read from deploy/content/site_texts.json (about_tajalliyat.en). 'ar': null means a new UI string with no Arabic source.",
+  "units": {
+    "meta_title": {
+      "ar": "تجليات الأسماء | تأمّل أسماء الله الحسنى",
+      "en": "Tajalliyat | Reflecting on Allah's Beautiful Names",
+      "status": "draft", "review": "owner"
+    },
+    "meaning_title": {
+      "ar": null,
+      "en": "What does “Tajalliyat” mean?",
+      "status": "draft", "review": "owner"
+    },
+    "intro": {
+      "ar": "موقع هادئ للتعرّف على أسماء الله الحسنى ومعانيها وأثرها في الحياة اليومية. لكل اسم تجلٍّ، أي موقف أو التفاتة ترى فيها معنى الاسم في يومك: في البيت، وفي العمل، وفي القلب حين يضيق أو يطمئن.",
+      "en": "A quiet website for getting to know Allah's Beautiful Names, their meanings, and their effect on everyday life. Each Name has its tajallī: a situation or a moment of attention in which you see the meaning of the Name in your day, at home, at work, and in the heart when it tightens or finds peace.",
+      "status": "draft", "review": "reviewer"
+    },
+    "finds_title": {
+      "ar": "ماذا تجد في الموقع؟",
+      "en": "What will you find here?",
+      "status": "draft", "review": "owner"
+    },
+    "finds_1": {
+      "ar": "أسماء الله الحسنى: لكل اسم صفحة فيها الآيات والأحاديث الواردة فيه، وشرح مبسّط وآخر أعمق.",
+      "en": "Allah's Beautiful Names: each Name has its own page with the verses and hadith that mention it, and a simple explanation and a deeper one.",
+      "status": "draft", "review": "reviewer"
+    },
+    "finds_2": {
+      "ar": "ست فئات: طفل، طفلة، شاب، شابة، أب، أم. في كل فئة عشرة أسئلة للتأمل، وعشرون تجلياً، وعشرون مهمة صغيرة.",
+      "en": "Six groups: boy, girl, young man, young woman, father, mother. Each group has ten questions for reflection, twenty manifestations of the Name, and twenty small tasks.",
+      "status": "draft", "review": "reviewer"
+    },
+    "finds_3": {
+      "ar": "قلبي الآن: اختر ما تشعر به فتجد الأسماء التي تناسب حالك.",
+      "en": "My Heart Now: choose what you are feeling and find the Names that suit your state.",
+      "status": "draft", "review": "owner"
+    },
+    "finds_4": {
+      "ar": "اسم يناسب حالك: اختر شعورك والموقف الذي تمرّ به، فتظهر لك أسماء يكمل بعضها معنى بعض.",
+      "en": "A Name for Your State: choose your feeling and the situation you are going through, and you will see Names whose meanings complete one another.",
+      "status": "draft", "review": "owner"
+    },
+    "finds_5": {
+      "ar": "رحلة متدرجة: مسار متدرج عبر الأسماء، يُحفظ تقدمك في متصفحك.",
+      "en": "A gradual journey: a step-by-step path through the Names; your progress is saved in your browser.",
+      "status": "draft", "review": "owner"
+    },
+    "finds_6": {
+      "ar": "أثر الاسم في حياتي: دوّن ما لاحظته بعد كل مهمة، وعُد إليه لاحقاً.",
+      "en": "The Name's Effect in My Life: write down what you noticed after each task, and come back to it later.",
+      "status": "draft", "review": "owner"
+    },
+    "finds_7": {
+      "ar": "فيديوهات قصيرة وصور وملفات للطباعة لكل اسم وفئة.",
+      "en": "Short videos, images and printable files for each Name and group.",
+      "status": "draft", "review": "owner"
+    },
+    "disclaimer": {
+      "ar": "المحتوى تربوي للتأمل والتعلّم وليس مرجعاً شرعياً، ونصوص الآيات منقولة حرفياً من المصحف.",
+      "en": "The content is educational, for reflection and learning, and is not a religious reference. Qur'anic verses are quoted verbatim from the Mushaf.",
+      "status": "draft", "review": "reviewer"
+    },
+    "cta_arabic": {
+      "ar": null,
+      "en": "Read the website in Arabic",
+      "status": "draft", "review": "owner"
+    },
+    "soon": {
+      "ar": null,
+      "en": "English pages for the Names and for My Heart Now are being prepared. For now, the full website is in Arabic.",
+      "status": "draft", "review": "owner"
+    }
+  }
+}
