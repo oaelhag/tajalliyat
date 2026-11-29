@@ -43,6 +43,8 @@ AddType application/manifest+json .webmanifest
   </FilesMatch>
 </IfModule>
 
+Redirect 301 /guide.html https://tajalliyat.com/#feel
+
 # معاينة: لا فهرسة
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow"

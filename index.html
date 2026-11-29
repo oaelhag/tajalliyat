@@ -28,23 +28,6 @@
 <meta name="twitter:image:alt" content="تجليات الأسماء: تأمّل أسماء الله الحسنى">
 <script src="/pwa-preview/stats.js" defer></script>
 <link rel="alternate" hreflang="ar" href="https://tajalliyat.com/"><link rel="alternate" hreflang="en" href="https://tajalliyat.com/en/"><link rel="alternate" hreflang="x-default" href="https://tajalliyat.com/">
-<style id="hero2-css">
-.hero2{position:relative;isolation:isolate;overflow:hidden;margin:14px 0 22px;padding:clamp(28px,6vw,52px) 20px clamp(26px,5vw,44px);border-radius:26px;text-align:center;color:#F8F4EA;background:radial-gradient(120% 100% at 50% 0%,#233062 0%,#0E1324 65%);box-shadow:0 22px 44px -26px rgba(14,19,36,.7)}
-.hero2::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23E3B45C' stroke-opacity='.18'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:radial-gradient(70% 90% at 50% 40%,#000 25%,transparent 100%);mask-image:radial-gradient(70% 90% at 50% 40%,#000 25%,transparent 100%)}
-.hero2-ar{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(46px,12vw,92px);line-height:1.3;color:#E3B45C;text-shadow:0 6px 36px rgba(227,180,92,.28)}
-.hero2-tag{margin:10px auto 0;max-width:28em;font-family:var(--f-ui);font-size:clamp(17px,3.6vw,22px);line-height:1.8;color:#F1D79B}
-.hero2-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
-.hero2-cta a{min-height:48px;display:inline-flex;align-items:center;padding:0 26px;border-radius:999px;text-decoration:none;font-family:var(--f-ui);font-weight:600;font-size:17px;border:1.5px solid rgba(248,244,234,.45);color:#F8F4EA;transition:transform .15s,background .2s}
-.hero2-cta a:first-child{background:#E3B45C;border-color:#E3B45C;color:#0E1324}
-.hero2-cta a:hover{transform:translateY(-2px)}
-.hero2-cta a:focus-visible{outline:3px solid #E3B45C;outline-offset:3px}
-.today{background:var(--leaf);border:1px solid var(--rule);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 40px -28px rgba(14,19,36,.45);position:relative}
-.today::before{content:"";position:absolute;inset:7px;border:1px solid rgba(168,118,30,.28);border-radius:16px;pointer-events:none}
-.today .name{color:var(--gold-text)}
-.today .eyebrow{letter-spacing:.06em}
-.trio > div{border-radius:16px}
-@media(prefers-reduced-motion:no-preference){.hero2>*{animation:h2rise .8s cubic-bezier(.2,.7,.2,1) both}.hero2>*:nth-child(2){animation-delay:.08s}.hero2>*:nth-child(3){animation-delay:.16s}@keyframes h2rise{from{opacity:0;transform:translateY(12px)}}}
-</style>
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="تجليات"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script src="/pwa-preview/pwa.js" defer></script><meta name="robots" content="noindex,nofollow">
 <style>.lang-top{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;flex:none}</style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -195,6 +178,15 @@ textarea{width:100%;min-height:96px;border:1px solid var(--rule);border-radius:1
 .books{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--rule);border-radius:16px;background:var(--leaf)}
 .books p{font-family:var(--f-body);font-size:var(--fs-body);line-height:1.95;margin:0}
 .books a{display:inline-block;padding-block:10px;font-family:var(--f-ui);color:var(--gold-text);font-weight:600}
+.bookfeel{display:grid;gap:12px}
+.bchap{display:grid;gap:8px;padding:14px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--leaf)}
+.bct{font-family:var(--f-ui);font-weight:600;color:var(--gold-text)}
+.bname{border-top:1px solid var(--rule);padding-top:8px}
+.bname summary{cursor:pointer;font-family:var(--f-ui);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bname .tag{font-size:var(--fs-cap);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;background:var(--paper)}
+.bname ul{padding-inline-start:20px;display:grid;gap:6px;margin:8px 0}
+.bname .here{color:var(--ink-soft)}
+.bname .bq{font-weight:600}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}
 .fchip{font-family:var(--f-ui);font-size:var(--fs-ui);border:1px solid var(--rule);background:var(--paper);padding:7px 15px;border-radius:999px;text-decoration:none;color:var(--ink)}
 .fchip[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -292,7 +284,7 @@ body{transition:background .35s,color .35s}
 </style>
 
 <div class="wrap top"><div class="col">
-  <a class="brand" href="#today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.4 4.2L19 5l-1.2 4.6L22 12l-4.2 2.4L19 19l-4.6-1.2L12 22l-2.4-4.2L5 19l1.2-4.6L2 12l4.2-2.4L5 5l4.6 1.2z"/><circle cx="12" cy="12" r="3.2"/></svg>تجليات الأسماء</a>
+  <a class="brand" href="#today"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="5.2" fill="currentColor" stroke="none"/></svg>تجليات الأسماء</a>
   <nav aria-label="الأقسام">
     <a href="#today" data-v="today">اليوم</a><a href="#names" data-v="names">الأسماء</a><a href="#feel" data-v="feel">قلبي الآن</a><a href="#journey" data-v="journey">رحلتي</a><a href="#videos" data-v="videos">فيديوهات</a>
   </nav>
@@ -303,7 +295,7 @@ body{transition:background .35s,color .35s}
   <section class="about-strip" id="about-meaning" aria-label="معنى «تجليات»"><p>«تجليات» جمع «تجلٍّ»، ومعناه في اللغة أن يظهر الشيء ويتّضح بعد خفاء. ونقصد هنا آثار أسماء الله الحسنى التي نلاحظها في تفاصيل أيامنا، وكيف نعيشها.</p><button type="button" class="about-q" aria-label="اقرأ معنى «تجليات» كاملاً" aria-haspopup="dialog">؟</button></section>
   <div class="aud" id="aud" role="group" aria-label="لمن تقرأ؟" style="margin-bottom:26px"></div>
 
-  <section class="view" id="v-today" aria-label="تجلٍّ اليوم"><div class="prose"><h1>تجليات الأسماء</h1><p>موقع هادئ للتعرّف على أسماء الله الحسنى ومعانيها وأثرها في الحياة اليومية. لكل اسم تجلٍّ، أي موقف أو التفاتة ترى فيها معنى الاسم في يومك: في البيت، وفي العمل، وفي القلب حين يضيق أو يطمئن.</p><h2>ماذا تجد في الموقع؟</h2><ul><li><a href="#names">أسماء الله الحسنى</a>: لكل اسم صفحة فيها الآيات والأحاديث الواردة فيه، وشرح مبسّط وآخر أعمق.</li><li>ست فئات: طفل، طفلة، شاب، شابة، أب، أم. في كل فئة عشرة أسئلة للتأمل، وعشرون تجلياً، وعشرون مهمة صغيرة.</li><li><a href="#feel">قلبي الآن</a>: اختر ما تشعر به فتجد الأسماء التي تناسب حالك.</li><li><a href="guide.html">اسم يناسب حالك</a>: اختر شعورك والموقف الذي تمرّ به، فتظهر لك أسماء يكمل بعضها معنى بعض.</li><li><a href="#journey">رحلة متدرجة</a>: مسار متدرج عبر الأسماء، يُحفظ تقدمك في متصفحك.</li><li><a href="athar.html">أثر الاسم في حياتي</a>: دوّن ما لاحظته بعد كل مهمة، وعُد إليه لاحقاً.</li><li><a href="#videos">فيديوهات قصيرة</a> وصور وملفات للطباعة لكل اسم وفئة.</li></ul><p class="muted">المحتوى تربوي للتأمل والتعلّم وليس مرجعاً شرعياً، ونصوص الآيات منقولة حرفياً من المصحف.</p></div></section>
+  <section class="view" id="v-today" aria-label="تجلٍّ اليوم"><div class="prose"><h1>تجليات الأسماء</h1><p>موقع هادئ للتعرّف على أسماء الله الحسنى ومعانيها وأثرها في الحياة اليومية. لكل اسم تجلٍّ، أي موقف أو التفاتة ترى فيها معنى الاسم في يومك: في البيت، وفي العمل، وفي القلب حين يضيق أو يطمئن.</p><h2>ماذا تجد في الموقع؟</h2><ul><li><a href="#names">أسماء الله الحسنى</a>: لكل اسم صفحة فيها الآيات والأحاديث الواردة فيه، وشرح مبسّط وآخر أعمق.</li><li>ست فئات: طفل، طفلة، شاب، شابة، أب، أم. في كل فئة عشرة أسئلة للتأمل، وعشرون تجلياً، وعشرون مهمة صغيرة.</li><li><a href="#feel">قلبي الآن</a>: اختر ما تشعر به فتجد الأسماء التي تناسب حالك.</li><li><a href="#journey">رحلة متدرجة</a>: مسار متدرج عبر الأسماء، يُحفظ تقدمك في متصفحك.</li><li><a href="athar.html">أثر الاسم في حياتي</a>: دوّن ما لاحظته بعد كل مهمة، وعُد إليه لاحقاً.</li><li><a href="#videos">فيديوهات قصيرة</a> وصور وملفات للطباعة لكل اسم وفئة.</li></ul><p class="muted">المحتوى تربوي للتأمل والتعلّم وليس مرجعاً شرعياً، ونصوص الآيات منقولة حرفياً من المصحف.</p></div></section>
   <section class="view" id="v-names" hidden></section>
   <section class="view" id="v-name" hidden></section>
   <section class="view" id="v-journey" hidden></section>
@@ -344,11 +336,32 @@ document.getElementById('contactForm').addEventListener('submit', async function
 </section>
 
   <footer>محتوى تربوي للتأمل والتعلّم، ونصوص الآيات منقولة حرفياً من المصحف.<br><span class="stats-note">نحسب الزيارات والأقسام الأكثر قراءة بأرقام مجمّعة مجهولة: بلا كوكيز ولا بيانات شخصية، ولا يُرسَل ما تكتبه في مربع البحث.</span><br><a href="/pwa-preview/en/" hreflang="en" lang="en" class="lang-switch">English</a></footer><style>.enbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:8px 14px;background:#F5EAD3;color:#3b2a06;border-bottom:1px solid #E3B45C;font:500 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}.enbar a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:#0E1324;color:#F8F4EA;text-decoration:none;font-weight:600}.enbar button{min-height:44px;min-width:44px;border:0;background:transparent;color:inherit;font-size:22px;cursor:pointer;border-radius:999px}@media(prefers-color-scheme:dark){.enbar{background:#2C2616;color:#F1D79B;border-color:#7a5c1e}.enbar a{background:#E3B45C;color:#0E1324}}</style>
+<style id="hero2-css">
+.hero2{position:relative;isolation:isolate;overflow:hidden;margin:14px 0 22px;padding:clamp(28px,6vw,52px) 20px clamp(26px,5vw,44px);border-radius:26px;text-align:center;color:#F8F4EA;background:radial-gradient(120% 100% at 50% 0%,#233062 0%,#0E1324 65%);box-shadow:0 22px 44px -26px rgba(14,19,36,.7)}
+.hero2::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23E3B45C' stroke-opacity='.18'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:radial-gradient(70% 90% at 50% 40%,#000 25%,transparent 100%);mask-image:radial-gradient(70% 90% at 50% 40%,#000 25%,transparent 100%)}
+.hero2-ar{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(32px,12vw,92px);line-height:1.3;color:#E3B45C;text-shadow:0 6px 36px rgba(227,180,92,.28)}
+.hero2-tag{margin:10px auto 0;max-width:28em;font-family:var(--f-ui);font-size:clamp(17px,3.6vw,22px);line-height:1.8;color:#F1D79B}
+.hero2-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.hero2-cta a{min-height:48px;display:inline-flex;align-items:center;padding:0 26px;border-radius:999px;text-decoration:none;font-family:var(--f-ui);font-weight:600;font-size:17px;border:1.5px solid rgba(248,244,234,.45);color:#F8F4EA;transition:transform .15s,background .2s}
+.hero2-cta a:first-child{background:#E3B45C;border-color:#E3B45C;color:#0E1324}
+.hero2-cta a:hover{transform:translateY(-2px)}
+.hero2-cta a:focus-visible{outline:3px solid #E3B45C;outline-offset:3px}
+.today{background:var(--leaf);border:1px solid var(--rule);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:inset 0 0 0 7px var(--leaf),inset 0 0 0 8px rgba(168,118,30,.28),0 18px 40px -28px rgba(14,19,36,.45)}
+.today{grid-template-columns:minmax(0,1fr)}
+.today .name{color:var(--gold-text)}
+.today .eyebrow{letter-spacing:.06em}
+#v-today{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}.trio > div{border-radius:16px}
+.hero2{padding-inline:14px}.hero2-cta a{padding:0 20px}
+@media(max-width:360px){.trio{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.hero2>*{animation:h2rise .8s cubic-bezier(.2,.7,.2,1) both}.hero2>*:nth-child(2){animation-delay:.08s}.hero2>*:nth-child(3){animation-delay:.16s}@keyframes h2rise{from{opacity:0;transform:translateY(12px)}}}
+</style>
+
 <script>(function(){var T={"t": "This website is in Arabic. An English page is available.", "b": "Open the English page"};try{var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(!/^en/i.test(l)||(location.pathname!=="/"&&location.pathname!=="/index.html"))return;if(localStorage.getItem("enbar"))return}catch(e){return}
 var d=document.createElement("div");d.className="enbar";d.lang="en";d.dir="ltr";d.setAttribute("role","note");var s=document.createElement("span");s.textContent=T.t;var a=document.createElement("a");a.href="/en/";a.hreflang="en";a.textContent=T.b;var x=document.createElement("button");x.type="button";x.setAttribute("aria-label","Close");x.textContent="×";x.onclick=function(){try{localStorage.setItem("enbar","1")}catch(e){}d.remove()};a.onclick=function(){try{localStorage.setItem("enbar","1")}catch(e){}};d.append(s,a,x);document.body.insertBefore(d,document.body.firstChild)})();</script>
 </div></main>
 
 <script src="data.js"></script>
+<script src="bookx.js"></script>
 <script src="prod.js"></script>
 <script src="news.js"></script>
 <script>
@@ -648,7 +661,20 @@ function videos(){fill($('#v-videos'),
 /* ── feelings ──────────────────────────── */
 const F=window.FEEL||[];
 function feelChips(cur){return h('div',{class:'fchips'},F.map(f=>h('a',{class:'fchip',href:'#feel-'+f.id,'aria-current':f.id===cur?'page':null},f.label)));}
-function feelBar(){return h('div',{class:'feelbar'},h('p',{},'بماذا تشعر الآن؟'),feelChips(),h('p',{style:'margin-top:10px'},h('a',{href:'guide.html',style:'color:var(--gold-text);font-weight:600'},'اسم يناسب حالك: اختر موقفك وانظر ما يناسبه من الأسماء')));}
+function feelBar(){return h('div',{class:'feelbar'},h('p',{},'بماذا تشعر الآن؟'),feelChips(),h('p',{class:'muted',style:'margin-top:6px'},'اختر شعورك لتجد كلمة وآية ودعاءً وخطوات، ثم أسماء ترافقك وموقفًا من الكتاب يناسب قارئك.'));}
+const BOOKOF={youngman:['youth','كتاب الشاب'],father:['father','كتاب الأب'],mother:['mother','كتاب الأم']};
+function bookBlock(f){
+  const bo=BOOKOF[aud],X=window.BOOKX;if(!bo||!X)return null;
+  const bk=bo[0],chs=((X.map[f.id]||{})[bk])||[];if(!chs.length)return null;
+  const ids=[];chs.forEach(c=>Object.keys(X.n[bk]).filter(id=>X.n[bk][id].c===c&&!ids.includes(id)).forEach(id=>ids.push(id)));
+  ids.sort((a,b)=>(f.names.includes(b)?1:0)-(f.names.includes(a)?1:0));
+  return h('div',{class:'bookfeel'},h('h3',{},'مواقف تشبه حالك'),
+    h('div',{class:'bchap'},ids.map(id=>{const r=X.n[bk][id],n=byId[id];if(!n)return null;
+      return h('details',{class:'bname'},h('summary',{},h('b',{},n.name),f.names.includes(id)?h('span',{class:'tag'},'يرافق شعورك'):null),
+        h('p',{},r.m),
+        h('ul',{},r.s.map(x=>h('li',{},h('b',{},x[0]+': '),x[1],h('span',{class:'here'},' الاسم هنا: '+x[2])))),
+        h('p',{class:'bq'},r.q),
+        h('p',{},h('a',{href:'#name-'+id},'صفحة الاسم')));}))); }
 function feel(id){
   const f=F.find(x=>x.id===id);const v=$('#v-feel');
   if(!f){fill(v,h('div',{class:'prose'},h('h1',{},'قلبي الآن'),
@@ -664,6 +690,7 @@ function feel(id){
       h('ol',{class:'steps'},f.now.map((t,i)=>h('li',{},h('span',{},ar(i+1)),h('p',{},t))))),
     h('div',{style:'display:grid;gap:10px'},h('h3',{},'أسماء ترافقك في هذا الشعور'),
       h('div',{class:'grid'},f.names.map(id=>{const n=byId[id];return h('a',{class:'card',href:'#name-'+id},h('span',{class:'n'},n.name),h('span',{class:'t'},n.tagline),h('span',{class:'cardhow'},(f.how&&f.how[id])||''));}))),
+    bookBlock(f),
     h('p',{class:'muted small'},h('a',{href:SITE_URL+'feel/'+f.id+'/'},'صفحة مستقلة لهذه الحالة (للحفظ والمشاركة)'),' · ',h('a',{href:'https://wa.me/?text='+encodeURIComponent(f.open+'\n'+SITE_URL+'feel/'+f.id+'/'),target:'_blank',rel:'noopener'},'شاركها عبر واتساب')),
     careNote());
 }
