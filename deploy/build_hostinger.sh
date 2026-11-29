@@ -50,7 +50,7 @@ fi
 # الصفحة الإنجليزية: تُنشر فقط إذا كانت كل وحداتها معتمدة؛ EN_PREVIEW=1 يولّدها كمسودة noindex للمراجعة
 python3 "$(dirname "$0")/gen_en.py" "$OUT" ${EN_PREVIEW:+--preview}
 # الهوية البصرية: صفحة /brand/ دائماً (مغلقة أمام الفهرسة)، وتطبيقها على الموقع BRAND=1 (معاينة فقط حتى الاعتماد)
-python3 "$(dirname "$0")/brand.py" "$OUT" ${BRAND:+--apply}
+python3 "$(dirname "$0")/brand.py" "$OUT" $([ "${BRAND:-1}" = 1 ] && echo --apply)
 # رأس الصفحة الأولى العربية (معتمد؛ HERO=0 لإيقافه)
 if [ "${HERO:-1}" = 1 ]; then python3 "$(dirname "$0")/hero.py" "$OUT"; fi
 # PWA: مفعّل افتراضياً (PWA=0 لإيقافه)  [PWA_BASE=/pwa-preview/]  [PWA_PREVIEW=1 لمنع الفهرسة]

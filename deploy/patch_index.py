@@ -43,6 +43,21 @@ function shareRow(text,ref,kind,meta,mini){
   return wrap;}
 function shareItem(t,n,kind){return h('div',{class:'shi'},h('span',{},t),shareRow(t+(kind==='q'?'':'.'),'',kind,nmeta(n,kind==='q'?'سؤال للتأمل':'تجلٍّ للتأمل'),true));}"""
 sub("function shareRow(text,ref,kind,meta,mini){", "function shareRowFull(text,ref,kind,meta,mini){")
+# قائمة المشاركة: أيقونة بجانب كل خيار (نسخ / واتساب / بطاقة) من أيقونات الهوية، والنص يبقى كما هو
+_m = re.search(r"function shareRowFull\(text,ref,kind,meta,mini\)\{.*?'بطاقة للمشاركة'\)\);\}", s, re.S)
+if not _m:
+    sys.exit('patch_index: shareRowFull body not found')
+SHARE_FULL = r"""const ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const ICO_COPY=ICO('<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0013 3.5H6A2.5 2.5 0 003.5 6v7A2.5 2.5 0 006 15.5h2.5"/>');
+const ICO_WA=ICO('<path d="M3.5 20.5l1.4-4.6A8.6 8.6 0 1112 20.6a8.5 8.5 0 01-4-.99z"/><path d="M9.2 8.6c-.2 1.6 1 3.6 2.6 4.8s3 1.5 4 .9l.5-1.2-1.8-.9-.8.7a3.6 3.6 0 01-1.9-1.8l.6-.8-.8-1.7z"/>');
+const ICO_CARD=ICO('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 16"/>');
+function shareRowFull(text,ref,kind,meta,mini){
+  const cp=h('button',{type:'button',onclick:async()=>{const ok=await copyText(fullText(text,ref,meta));const l=cp.querySelector('.lbl');l.textContent=ok?'تم النسخ ✓':'تعذّر النسخ';setTimeout(()=>l.textContent='نسخ',1800);}});
+  cp.innerHTML=ICO_COPY+'<span class="lbl">نسخ</span>';
+  const wa=h('a',{href:'https://wa.me/?text='+encodeURIComponent(fullText(text,ref,meta)),target:'_blank',rel:'noopener'});wa.innerHTML=ICO_WA+'<span class="lbl">واتساب</span>';
+  const cd=h('button',{type:'button',onclick:()=>shareCard(text,ref,kind,meta)});cd.innerHTML=ICO_CARD+'<span class="lbl">بطاقة للمشاركة</span>';
+  return h('div',{class:'share'+(mini?' mini':'')},cp,wa,cd);}"""
+s = s[:_m.start()] + SHARE_FULL + s[_m.end():]
 sub(OLD_SHARE_ITEM, NEW_SHARE_ITEM)
 sub("h('p',{class:'tajalli'},taj+'.'),shareRow(taj+'.','','taj',nmeta(n,'تجلّي اليوم')),",
     "h('div',{class:'rowshare'},h('p',{class:'tajalli'},taj+'.'),shareRow(taj+'.','','taj',nmeta(n,'تجلّي اليوم'))),")
@@ -65,6 +80,9 @@ CSS = """
 .shwrap.open .shmenu{display:flex}
 .shwrap .shmenu button,.shwrap .shmenu a{width:100%;justify-content:flex-start;border:0;background:none;border-radius:8px;min-height:40px;padding:6px 12px;font-size:var(--fs-ui);text-align:start;box-sizing:border-box}
 .shwrap .shmenu button:hover,.shwrap .shmenu a:hover{background:var(--lapis-soft);transform:none}
+.shwrap .shmenu button,.shwrap .shmenu a{display:flex;align-items:center;gap:10px}
+.shwrap .shmenu svg{flex:none;width:20px;height:20px;color:var(--gold-text)}
+.shwrap .shmenu{min-width:178px}
 .rowshare{display:flex;align-items:flex-start;gap:8px}
 .rowshare>p{flex:1;min-width:0}
 .rowshare>.shwrap{margin-top:4px}
