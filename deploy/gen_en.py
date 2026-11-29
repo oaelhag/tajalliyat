@@ -33,6 +33,48 @@ texts.lint_en(ABOUT_EN, 'about_tajalliyat.en')
 for k, u in U.items():
     texts.lint_en(u['en'], 'home.' + k)
 
+# ───── الأرقام: تُحسب من بيانات الموقع نفسها، فلا تُكتب يدوياً في أي نص ─────
+WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
+         'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
+
+
+def facts():
+    raw = (OUT / 'data.js').read_text(encoding='utf-8')
+    dec = json.JSONDecoder()
+    grab = lambda v: dec.raw_decode(raw[raw.index('window.' + v + '=') + len(v) + 8:])[0]
+    asma, feel = grab('ASMA'), grab('FEEL')
+
+    def uniform(vals, what):
+        if len(set(vals)) != 1:
+            die(f'numbers differ between Names/groups for «{what}»: {sorted(set(vals))}')
+        return vals[0]
+    gs = [g for n in asma for g in n['groups'].values()]
+    f = {'names': len(asma),
+         # القرار 11: ولد وبنت بطاقة إنجليزية واحدة «child»، فتُحسب فئة واحدة
+         'groups': len({'child' if k in ('boy', 'girl') else k for k in asma[0]['groups']}),
+         'questions': uniform([len(g['questions']) for g in gs], 'questions'),
+         'manifestations': uniform([len(g['tajalliyat']) for g in gs], 'manifestations'),
+         'tasks': uniform([sum(len(v) for v in g['tasks'].values()) for g in gs], 'tasks'),
+         'steps': uniform([len(x['now']) for x in feel], 'steps'),
+         'books': len([p for p in (OUT / 'books').iterdir() if p.is_dir() and (p / 'index.html').exists()])}
+    out = {}
+    for k, v in f.items():
+        w = WORDS[v] if k != 'names' and v < len(WORDS) else str(v)
+        out[k] = w
+        out[k.capitalize()] = w.capitalize()
+    return out
+
+
+FACTS = facts()
+
+
+def fill(t):
+    return re.sub(r'\{(\w+)\}', lambda m: FACTS[m.group(1)] if m.group(1) in FACTS else die('unknown placeholder ' + m.group(0)), t)
+
+
+for u in U.values():
+    u['en'] = fill(u['en'])
+
 # ───── ترجمة قديمة؟ نتأكد أن العربي المحفوظ في كل وحدة ما زال موجوداً في الصفحة العربية ─────
 idx = OUT / 'index.html'
 ar_text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style).*?</\1>', ' ', idx.read_text(encoding='utf-8'), flags=re.S)))

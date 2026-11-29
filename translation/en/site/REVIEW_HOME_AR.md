@@ -1,5 +1,7 @@
 # مراجعة الصفحة الإنجليزية (Landing) — جدول سطر سطر
 
+> الأرقام بين {} تُحسب تلقائياً من بيانات الموقع وقت البناء: (names=42، groups=5 لأن «child» بطاقة واحدة للولد والبنت، questions=10، manifestations=20، tasks=20، steps=3، books=3).
+
 النص الإنجليزي بجانب معناه بالعربي. اكتب ملاحظتك في العمود الأخير أو اكتب «موافق» لكل سطر. (المراجع الشرعي = وحدات تنتظر مراجعته).
 
 التعريف المعتمد سابقاً (Tajalliyat = جمع tajallī) يظهر في الصفحة كما هو ولا يدخل هذا الجدول.
@@ -14,19 +16,19 @@
 | 6 | `intro` | المراجع الشرعي | A quiet website for getting to know Allah's Beautiful Names, their meanings, and their effect on everyday life. Each Name has its tajallī: a situation or a moment of attention in which you see the meaning of the Name in your day, at home, at work, and in the heart when it tightens or finds peace. | موقع هادئ للتعرّف على أسماء الله الحسنى ومعانيها وأثرها في الحياة اليومية. لكل اسم تجلٍّ: موقف أو لحظة انتباه ترى فيها معنى الاسم في يومك، في البيت والعمل، وفي القلب حين يضيق أو يطمئن. | |
 | 7 | `here_title` | أنت | On the website today | الموجود في الموقع اليوم | |
 | 8 | `here_lead` | أنت | Everything below is available now, in Arabic. It is free, works well on a phone, and can be installed and used offline. | كل ما يلي متاح الآن بالعربية. مجاني، يعمل جيداً على الجوال، ويمكن تثبيته واستخدامه دون إنترنت. | |
-| 9 | `here_1_title` | أنت | 42 Names, one by one | ٤٢ اسماً، اسماً اسماً | |
+| 9 | `here_1_title` | أنت | {names} Names, one by one | {names} اسماً، اسماً اسماً | |
 | 10 | `here_1_text` | المراجع الشرعي | Each Name has its own page: a simple meaning, a deeper meaning, and the Qur’an verses and hadith that mention it. | لكل اسم صفحته: معنى مبسّط، ومعنى أعمق، والآيات والأحاديث التي ذكرته. | |
-| 11 | `here_2_title` | أنت | Six groups, one for each reader | ست فئات، لكل قارئ فئة | |
-| 12 | `here_2_text` | المراجع الشرعي | Boy, girl, young man, young woman, father and mother. Every group has ten questions for reflection, twenty manifestations of the Name and twenty small tasks. | ولد، بنت، شاب، شابة، أب وأم. لكل فئة عشرة أسئلة للتأمل، وعشرون تجلّياً للاسم، وعشرون مهمة صغيرة. | |
+| 11 | `here_2_title` | أنت | {Groups} groups, one for each reader | خمس فئات، لكل قارئ فئة | |
+| 12 | `here_2_text` | المراجع الشرعي | Child, young man, young woman, father and mother. Every group has {questions} questions for reflection, {manifestations} manifestations of the Name and {tasks} small tasks. | طفل، شاب، شابة، أب وأم. لكل فئة عشرة أسئلة للتأمل، وعشرون تجلّياً للاسم، وعشرون مهمة صغيرة. | |
 | 13 | `here_3_title` | أنت | My Heart Now | قلبي الآن | |
-| 14 | `here_3_text` | أنت | Choose what you are feeling, and find the Names that suit your state: a word for the heart, a verse, a fixed supplication, and three small steps. | اختر ما تشعر به لتجد الأسماء المناسبة لحالك: كلمة للقلب، آية، دعاء ثابت، وثلاث خطوات صغيرة. | |
+| 14 | `here_3_text` | أنت | Choose what you are feeling, and find the Names that suit your state: a word for the heart, a verse, a fixed supplication, and {steps} small steps. | اختر ما تشعر به لتجد الأسماء المناسبة لحالك: كلمة للقلب، آية، دعاء ثابت، وثلاث خطوات صغيرة. | |
 | 15 | `here_4_title` | أنت | A Name for Your State | اسم لحالك | |
 | 16 | `here_4_text` | أنت | Choose a feeling and the situation you are going through, and see Names whose meanings complete one another. | اختر شعوراً والموقف الذي تمرّ به، لترى أسماءً تتكامل معانيها. | |
 | 17 | `here_5_title` | أنت | A gradual journey | رحلة متدرّجة | |
 | 18 | `here_5_text` | أنت | A step-by-step path through the Names. Your progress is saved on your own device. | مسار خطوة بخطوة عبر الأسماء. يُحفظ تقدّمك على جهازك. | |
 | 19 | `here_6_title` | أنت | The Name’s Effect in My Life | أثر الاسم في حياتي | |
 | 20 | `here_6_text` | أنت | A private journal: write what you noticed after each task and come back to it later. It stays on your device. | دفتر خاص: اكتب ما لاحظته بعد كل مهمة وارجع إليه لاحقاً. يبقى على جهازك. | |
-| 21 | `here_7_title` | أنت | Three free books | ثلاثة كتب مجانية | |
+| 21 | `here_7_title` | أنت | {Books} free books | ثلاثة كتب مجانية | |
 | 22 | `here_7_text` | أنت | Guides for young adults, for fathers and for mothers, with an interactive reader and downloadable PDFs. | أدلة للشباب وللآباء وللأمهات، بقارئ تفاعلي وملفات PDF للتنزيل. | |
 | 23 | `here_8_title` | أنت | Videos, images and printables | فيديوهات وصور وملفات للطباعة | |
 | 24 | `here_8_text` | أنت | Short videos for some of the Names, cards to share, and printable pages and PDFs for every Name and group. | فيديوهات قصيرة لبعض الأسماء، بطاقات للمشاركة، وصفحات وPDF للطباعة لكل اسم وفئة. | |

@@ -6,31 +6,31 @@
     "meta_title": {
       "ar": "تجليات الأسماء | تأمّل أسماء الله الحسنى",
       "en": "Tajalliyat | Reflecting on Allah's Beautiful Names",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "hero_tagline": {
       "ar": null,
       "en": "Noticing the signs of Allah’s Beautiful Names in everyday life.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "cta_notify": {
       "ar": null,
       "en": "Be the first to know",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "cta_arabic": {
       "ar": null,
       "en": "Visit the Arabic website",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "meaning_title": {
       "ar": null,
       "en": "What does “Tajalliyat” mean?",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "intro": {
@@ -42,19 +42,19 @@
     "here_title": {
       "ar": null,
       "en": "On the website today",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "here_lead": {
       "ar": null,
       "en": "Everything below is available now, in Arabic. It is free, works well on a phone, and can be installed and used offline.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "here_1_title": {
       "ar": null,
-      "en": "42 Names, one by one",
-      "status": "draft",
+      "en": "{names} Names, one by one",
+      "status": "approved",
       "review": "owner"
     },
     "here_1_text": {
@@ -65,104 +65,104 @@
     },
     "here_2_title": {
       "ar": null,
-      "en": "Six groups, one for each reader",
-      "status": "draft",
+      "en": "{Groups} groups, one for each reader",
+      "status": "approved",
       "review": "owner"
     },
     "here_2_text": {
       "ar": "ست فئات: طفل، طفلة، شاب، شابة، أب، أم. في كل فئة عشرة أسئلة للتأمل، وعشرون تجلياً، وعشرون مهمة صغيرة.",
-      "en": "Boy, girl, young man, young woman, father and mother. Every group has ten questions for reflection, twenty manifestations of the Name and twenty small tasks.",
+      "en": "Child, young man, young woman, father and mother. Every group has {questions} questions for reflection, {manifestations} manifestations of the Name and {tasks} small tasks.",
       "status": "draft",
       "review": "reviewer"
     },
     "here_3_title": {
       "ar": null,
       "en": "My Heart Now",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "here_3_text": {
       "ar": "قلبي الآن: اختر ما تشعر به فتجد الأسماء التي تناسب حالك.",
-      "en": "Choose what you are feeling, and find the Names that suit your state: a word for the heart, a verse, a fixed supplication, and three small steps.",
-      "status": "draft",
+      "en": "Choose what you are feeling, and find the Names that suit your state: a word for the heart, a verse, a fixed supplication, and {steps} small steps.",
+      "status": "approved",
       "review": "owner"
     },
     "here_4_title": {
       "ar": null,
       "en": "A Name for Your State",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "here_4_text": {
       "ar": "اسم يناسب حالك: اختر شعورك والموقف الذي تمرّ به، فتظهر لك أسماء يكمل بعضها معنى بعض.",
       "en": "Choose a feeling and the situation you are going through, and see Names whose meanings complete one another.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "here_5_title": {
       "ar": null,
       "en": "A gradual journey",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "here_5_text": {
       "ar": "رحلة متدرجة: مسار متدرج عبر الأسماء، يُحفظ تقدمك في متصفحك.",
       "en": "A step-by-step path through the Names. Your progress is saved on your own device.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "here_6_title": {
       "ar": null,
       "en": "The Name’s Effect in My Life",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "here_6_text": {
       "ar": "أثر الاسم في حياتي: دوّن ما لاحظته بعد كل مهمة، وعُد إليه لاحقاً.",
       "en": "A private journal: write what you noticed after each task and come back to it later. It stays on your device.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "here_7_title": {
       "ar": null,
-      "en": "Three free books",
-      "status": "draft",
+      "en": "{Books} free books",
+      "status": "approved",
       "review": "owner"
     },
     "here_7_text": {
       "ar": null,
       "en": "Guides for young adults, for fathers and for mothers, with an interactive reader and downloadable PDFs.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "here_8_title": {
       "ar": null,
       "en": "Videos, images and printables",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "here_8_text": {
       "ar": "فيديوهات قصيرة وصور وملفات للطباعة لكل اسم وفئة.",
       "en": "Short videos for some of the Names, cards to share, and printable pages and PDFs for every Name and group.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "coming_title": {
       "ar": null,
       "en": "Coming in English",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "coming_lead": {
       "ar": null,
       "en": "We are preparing an English edition. There are no dates yet, and each part is published only after it has been reviewed.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "coming_1_title": {
       "ar": null,
       "en": "The Names, one by one",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "coming_1_text": {
@@ -174,7 +174,7 @@
     "coming_2_title": {
       "ar": null,
       "en": "Questions, manifestations and tasks",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "coming_2_text": {
@@ -186,7 +186,7 @@
     "coming_3_title": {
       "ar": null,
       "en": "My Heart Now",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "coming_3_text": {
@@ -198,85 +198,85 @@
     "coming_4_title": {
       "ar": null,
       "en": "A Name for Your State",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "coming_4_text": {
       "ar": null,
       "en": "Finding the Names that complete one another for the situation you are in.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "coming_5_title": {
       "ar": null,
       "en": "The books and the journey",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "coming_5_text": {
       "ar": null,
       "en": "The free books and the step-by-step journey, after the parts above.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "notify_title": {
       "ar": null,
       "en": "Be the first to know",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "notify_text": {
       "ar": null,
       "en": "Leave your email and we will write to you once, when the English edition is ready. First you will get a short message asking you to confirm. We will never share your address, and you can unsubscribe at any time.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "form_label": {
       "ar": null,
       "en": "Your email address",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "form_button": {
       "ar": null,
       "en": "Notify me",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "form_sending": {
       "ar": null,
       "en": "Sending…",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "form_ok": {
       "ar": null,
       "en": "Almost done! We have sent you a confirmation link. Please open it to finish.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "form_invalid": {
       "ar": null,
       "en": "Please enter a valid email address.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "form_error": {
       "ar": null,
       "en": "Sorry, we could not save this right now. Please try again later.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "form_limit": {
       "ar": null,
       "en": "Too many attempts. Please try again in a little while.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "free_note": {
       "ar": null,
       "en": "Tajalliyat is a free, non-commercial project.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     },
     "disclaimer": {
@@ -288,8 +288,9 @@
     "privacy": {
       "ar": null,
       "en": "We use your address only to send this one message. You can unsubscribe at any time, and we never share it.",
-      "status": "draft",
+      "status": "approved",
       "review": "owner"
     }
-  }
+  },
+  "note_numbers": "الأرقام داخل {} تُحسب وقت البناء من data.js (انظر facts() في deploy/gen_en.py)؛ لا تُكتب يدوياً."
 }
