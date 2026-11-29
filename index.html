@@ -265,6 +265,9 @@ body{transition:background .35s,color .35s}
 .shwrap.open .shmenu{display:flex}
 .shwrap .shmenu button,.shwrap .shmenu a{width:100%;justify-content:flex-start;border:0;background:none;border-radius:8px;min-height:40px;padding:6px 12px;font-size:var(--fs-ui);text-align:start;box-sizing:border-box}
 .shwrap .shmenu button:hover,.shwrap .shmenu a:hover{background:var(--lapis-soft);transform:none}
+.shwrap .shmenu button,.shwrap .shmenu a{display:flex;align-items:center;gap:10px}
+.shwrap .shmenu svg{flex:none;width:20px;height:20px;color:var(--gold-text)}
+.shwrap .shmenu{min-width:178px}
 .rowshare{display:flex;align-items:flex-start;gap:8px}
 .rowshare>p{flex:1;min-width:0}
 .rowshare>.shwrap{margin-top:4px}
@@ -284,7 +287,7 @@ body{transition:background .35s,color .35s}
 </style>
 
 <div class="wrap top"><div class="col">
-  <a class="brand" href="#today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.4 4.2L19 5l-1.2 4.6L22 12l-4.2 2.4L19 19l-4.6-1.2L12 22l-2.4-4.2L5 19l1.2-4.6L2 12l4.2-2.4L5 5l4.6 1.2z"/><circle cx="12" cy="12" r="3.2"/></svg>تجليات الأسماء</a>
+  <a class="brand" href="#today"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="5.2" fill="currentColor" stroke="none"/></svg>تجليات الأسماء</a>
   <nav aria-label="الأقسام">
     <a href="#today" data-v="today">اليوم</a><a href="#names" data-v="names">الأسماء</a><a href="#feel" data-v="feel">قلبي الآن</a><a href="#journey" data-v="journey">رحلتي</a><a href="#videos" data-v="videos">فيديوهات</a>
   </nav>
@@ -427,11 +430,16 @@ async function shareCard(text,ref,kind,meta){
       h('div',{class:'row'},h('a',{class:'btn',href:url,download:'tajalliyat.png'},'تنزيل الصورة'),h('button',{class:'btn ghost',onclick:close},'إغلاق'))));
   document.body.style.overflow='hidden';document.addEventListener('keydown',onKey,true);
   document.body.append(m);m.querySelector('.btn').focus();}
+const ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const ICO_COPY=ICO('<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0013 3.5H6A2.5 2.5 0 003.5 6v7A2.5 2.5 0 006 15.5h2.5"/>');
+const ICO_WA=ICO('<path d="M3.5 20.5l1.4-4.6A8.6 8.6 0 1112 20.6a8.5 8.5 0 01-4-.99z"/><path d="M9.2 8.6c-.2 1.6 1 3.6 2.6 4.8s3 1.5 4 .9l.5-1.2-1.8-.9-.8.7a3.6 3.6 0 01-1.9-1.8l.6-.8-.8-1.7z"/>');
+const ICO_CARD=ICO('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 16"/>');
 function shareRowFull(text,ref,kind,meta,mini){
-  const cp=h('button',{type:'button',onclick:async()=>{const ok=await copyText(fullText(text,ref,meta));cp.textContent=ok?'تم النسخ ✓':'تعذّر النسخ';setTimeout(()=>cp.textContent='نسخ',1800);}},'نسخ');
-  return h('div',{class:'share'+(mini?' mini':'')},cp,
-    h('a',{href:'https://wa.me/?text='+encodeURIComponent(fullText(text,ref,meta)),target:'_blank',rel:'noopener'},'واتساب'),
-    h('button',{type:'button',onclick:()=>shareCard(text,ref,kind,meta)},'بطاقة للمشاركة'));}
+  const cp=h('button',{type:'button',onclick:async()=>{const ok=await copyText(fullText(text,ref,meta));const l=cp.querySelector('.lbl');l.textContent=ok?'تم النسخ ✓':'تعذّر النسخ';setTimeout(()=>l.textContent='نسخ',1800);}});
+  cp.innerHTML=ICO_COPY+'<span class="lbl">نسخ</span>';
+  const wa=h('a',{href:'https://wa.me/?text='+encodeURIComponent(fullText(text,ref,meta)),target:'_blank',rel:'noopener'});wa.innerHTML=ICO_WA+'<span class="lbl">واتساب</span>';
+  const cd=h('button',{type:'button',onclick:()=>shareCard(text,ref,kind,meta)});cd.innerHTML=ICO_CARD+'<span class="lbl">بطاقة للمشاركة</span>';
+  return h('div',{class:'share'+(mini?' mini':'')},cp,wa,cd);}
 function nmeta(n,label){return {id:n.id,plain:n.plain,name:n.name,label};}
 const SHICON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
 let openShare=null;
