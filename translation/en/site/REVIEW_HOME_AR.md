@@ -1,28 +1,56 @@
-# مراجعة الصفحة الإنجليزية الأولى — مسودة
+# مراجعة الصفحة الإنجليزية (Landing) — جدول سطر سطر
 
-**النص المعتمد سلفًا (لا يحتاج مراجعة):** تعريف Tajalliyat المأخوذ من `site_texts.json`، وهو ظاهر في بطاقة «What does “Tajalliyat” mean?».
-**ما تحت:** 14 وحدة كلها **مسودة**. 👤 = أنت تعتمدها (نصوص واجهة)، 📖 = تحتاج المراجع الشرعي (كلام عن الأسماء والمحتوى).
+النص الإنجليزي بجانب معناه بالعربي. اكتب ملاحظتك في العمود الأخير أو اكتب «موافق» لكل سطر. (المراجع الشرعي = وحدات تنتظر مراجعته).
 
-**كيف تردّ:** `اعتمد 1 2 3` أو `اعتمد كل 👤`، ولو عايز تعديل اكتب رقم الوحدة والصياغة الجديدة.
+التعريف المعتمد سابقاً (Tajalliyat = جمع tajallī) يظهر في الصفحة كما هو ولا يدخل هذا الجدول.
 
-| # | الوحدة | العربي (المصدر) | الإنجليزي (مسودة) | يعتمد |
-|---|---|---|---|---|
-| 1 | عنوان الصفحة (التبويب) | تجليات الأسماء | تأمّل أسماء الله الحسنى | Tajalliyat | Reflecting on Allah's Beautiful Names | 👤 أنت |
-| 2 | عنوان بطاقة المعنى | — (نص جديد بلا أصل عربي) | What does “Tajalliyat” mean? | 👤 أنت |
-| 3 | فقرة التعريف بالموقع | موقع هادئ للتعرّف على أسماء الله الحسنى ومعانيها وأثرها في الحياة اليومية. لكل اسم تجلٍّ، أي موقف أو التفاتة ترى فيها معنى الاسم في يومك: في البيت، وفي العمل، وفي القلب حين يضيق أو يطمئن. | A quiet website for getting to know Allah's Beautiful Names, their meanings, and their effect on everyday life. Each Name has its tajallī: a situation or a moment of attention in which you see the meaning of the Name in your day, at home, at work, and in the heart when it tightens or finds peace. | 📖 المراجع |
-| 4 | عنوان «ماذا تجد في الموقع؟» | ماذا تجد في الموقع؟ | What will you find here? | 👤 أنت |
-| 5 | بند 1: أسماء الله الحسنى | أسماء الله الحسنى: لكل اسم صفحة فيها الآيات والأحاديث الواردة فيه، وشرح مبسّط وآخر أعمق. | Allah's Beautiful Names: each Name has its own page with the verses and hadith that mention it, and a simple explanation and a deeper one. | 📖 المراجع |
-| 6 | بند 2: الفئات الست | ست فئات: طفل، طفلة، شاب، شابة، أب، أم. في كل فئة عشرة أسئلة للتأمل، وعشرون تجلياً، وعشرون مهمة صغيرة. | Six groups: boy, girl, young man, young woman, father, mother. Each group has ten questions for reflection, twenty manifestations of the Name, and twenty small tasks. | 📖 المراجع |
-| 7 | بند 3: قلبي الآن | قلبي الآن: اختر ما تشعر به فتجد الأسماء التي تناسب حالك. | My Heart Now: choose what you are feeling and find the Names that suit your state. | 👤 أنت |
-| 8 | بند 4: اسم يناسب حالك | اسم يناسب حالك: اختر شعورك والموقف الذي تمرّ به، فتظهر لك أسماء يكمل بعضها معنى بعض. | A Name for Your State: choose your feeling and the situation you are going through, and you will see Names whose meanings complete one another. | 👤 أنت |
-| 9 | بند 5: الرحلة | رحلة متدرجة: مسار متدرج عبر الأسماء، يُحفظ تقدمك في متصفحك. | A gradual journey: a step-by-step path through the Names; your progress is saved in your browser. | 👤 أنت |
-| 10 | بند 6: أثر الاسم في حياتي | أثر الاسم في حياتي: دوّن ما لاحظته بعد كل مهمة، وعُد إليه لاحقاً. | The Name's Effect in My Life: write down what you noticed after each task, and come back to it later. | 👤 أنت |
-| 11 | بند 7: الفيديوهات والملفات | فيديوهات قصيرة وصور وملفات للطباعة لكل اسم وفئة. | Short videos, images and printable files for each Name and group. | 👤 أنت |
-| 12 | سطر التنبيه الختامي | المحتوى تربوي للتأمل والتعلّم وليس مرجعاً شرعياً، ونصوص الآيات منقولة حرفياً من المصحف. | The content is educational, for reflection and learning, and is not a religious reference. Qur'anic verses are quoted verbatim from the Mushaf. | 📖 المراجع |
-| 13 | زر «اقرأ الموقع بالعربية» | — (نص جديد بلا أصل عربي) | Read the website in Arabic | 👤 أنت |
-| 14 | ملاحظة «صفحات الأسماء والمشاعر قيد الإعداد» | — (نص جديد بلا أصل عربي) | English pages for the Names and for My Heart Now are being prepared. For now, the full website is in Arabic. | 👤 أنت |
-
-**ملاحظات:**
-- الوحدة 6 فيها «manifestations of the Name» حسب قرارك رقم 12، وبانتظار المراجع.
-- في الوحدة 3 استعملت «tajallī» (التعريف المعتمد) بدل ترجمتها، وبعدها شرح الجملة.
-- كل ما يخص الأسماء (الوحدات 3 و4 و10 تقريبًا) أرجّح إنه يمر على المراجع لأنه وصف لمحتوى الأسماء.
+| # | المفتاح | المراجِع | English | المعنى بالعربي | ملاحظتك |
+|---|---|---|---|---|---|
+| 1 | `meta_title` | أنت | Tajalliyat / Reflecting on Allah's Beautiful Names | تجليات | تأمّل في أسماء الله الحسنى | |
+| 2 | `hero_tagline` | أنت | Noticing the signs of Allah’s Beautiful Names in everyday life. | نلاحظ آثار أسماء الله الحسنى في حياتنا اليومية. | |
+| 3 | `cta_notify` | أنت | Be the first to know | كن أول من يعلم | |
+| 4 | `cta_arabic` | أنت | Visit the Arabic website | زيارة الموقع العربي | |
+| 5 | `meaning_title` | أنت | What does “Tajalliyat” mean? | ما معنى «تجليات»؟ | |
+| 6 | `intro` | المراجع الشرعي | A quiet website for getting to know Allah's Beautiful Names, their meanings, and their effect on everyday life. Each Name has its tajallī: a situation or a moment of attention in which you see the meaning of the Name in your day, at home, at work, and in the heart when it tightens or finds peace. | موقع هادئ للتعرّف على أسماء الله الحسنى ومعانيها وأثرها في الحياة اليومية. لكل اسم تجلٍّ: موقف أو لحظة انتباه ترى فيها معنى الاسم في يومك، في البيت والعمل، وفي القلب حين يضيق أو يطمئن. | |
+| 7 | `here_title` | أنت | On the website today | الموجود في الموقع اليوم | |
+| 8 | `here_lead` | أنت | Everything below is available now, in Arabic. It is free, works well on a phone, and can be installed and used offline. | كل ما يلي متاح الآن بالعربية. مجاني، يعمل جيداً على الجوال، ويمكن تثبيته واستخدامه دون إنترنت. | |
+| 9 | `here_1_title` | أنت | 42 Names, one by one | ٤٢ اسماً، اسماً اسماً | |
+| 10 | `here_1_text` | المراجع الشرعي | Each Name has its own page: a simple meaning, a deeper meaning, and the Qur’an verses and hadith that mention it. | لكل اسم صفحته: معنى مبسّط، ومعنى أعمق، والآيات والأحاديث التي ذكرته. | |
+| 11 | `here_2_title` | أنت | Six groups, one for each reader | ست فئات، لكل قارئ فئة | |
+| 12 | `here_2_text` | المراجع الشرعي | Boy, girl, young man, young woman, father and mother. Every group has ten questions for reflection, twenty manifestations of the Name and twenty small tasks. | ولد، بنت، شاب، شابة، أب وأم. لكل فئة عشرة أسئلة للتأمل، وعشرون تجلّياً للاسم، وعشرون مهمة صغيرة. | |
+| 13 | `here_3_title` | أنت | My Heart Now | قلبي الآن | |
+| 14 | `here_3_text` | أنت | Choose what you are feeling, and find the Names that suit your state: a word for the heart, a verse, a fixed supplication, and three small steps. | اختر ما تشعر به لتجد الأسماء المناسبة لحالك: كلمة للقلب، آية، دعاء ثابت، وثلاث خطوات صغيرة. | |
+| 15 | `here_4_title` | أنت | A Name for Your State | اسم لحالك | |
+| 16 | `here_4_text` | أنت | Choose a feeling and the situation you are going through, and see Names whose meanings complete one another. | اختر شعوراً والموقف الذي تمرّ به، لترى أسماءً تتكامل معانيها. | |
+| 17 | `here_5_title` | أنت | A gradual journey | رحلة متدرّجة | |
+| 18 | `here_5_text` | أنت | A step-by-step path through the Names. Your progress is saved on your own device. | مسار خطوة بخطوة عبر الأسماء. يُحفظ تقدّمك على جهازك. | |
+| 19 | `here_6_title` | أنت | The Name’s Effect in My Life | أثر الاسم في حياتي | |
+| 20 | `here_6_text` | أنت | A private journal: write what you noticed after each task and come back to it later. It stays on your device. | دفتر خاص: اكتب ما لاحظته بعد كل مهمة وارجع إليه لاحقاً. يبقى على جهازك. | |
+| 21 | `here_7_title` | أنت | Three free books | ثلاثة كتب مجانية | |
+| 22 | `here_7_text` | أنت | Guides for young adults, for fathers and for mothers, with an interactive reader and downloadable PDFs. | أدلة للشباب وللآباء وللأمهات، بقارئ تفاعلي وملفات PDF للتنزيل. | |
+| 23 | `here_8_title` | أنت | Videos, images and printables | فيديوهات وصور وملفات للطباعة | |
+| 24 | `here_8_text` | أنت | Short videos for some of the Names, cards to share, and printable pages and PDFs for every Name and group. | فيديوهات قصيرة لبعض الأسماء، بطاقات للمشاركة، وصفحات وPDF للطباعة لكل اسم وفئة. | |
+| 25 | `coming_title` | أنت | Coming in English | قادم بالإنجليزية | |
+| 26 | `coming_lead` | أنت | We are preparing an English edition. There are no dates yet, and each part is published only after it has been reviewed. | نجهّز نسخة إنجليزية. لا مواعيد بعد، وكل جزء يُنشر بعد مراجعته فقط. | |
+| 27 | `coming_1_title` | أنت | The Names, one by one | الأسماء، اسماً اسماً | |
+| 28 | `coming_1_text` | المراجع الشرعي | The meaning of each Name, its verses and hadith, and a reflection article. | معنى كل اسم وآياته وأحاديثه ومقال تأمّلي. | |
+| 29 | `coming_2_title` | أنت | Questions, manifestations and tasks | الأسئلة والتجلّيات والمهام | |
+| 30 | `coming_2_text` | المراجع الشرعي | The group cards for every Name, written for readers of every age. | بطاقات الفئات لكل اسم، مكتوبة لقرّاء كل الأعمار. | |
+| 31 | `coming_3_title` | أنت | My Heart Now | قلبي الآن | |
+| 32 | `coming_3_text` | المراجع الشرعي | Words, verses, supplications and small steps for the feelings we all pass through. | كلمات وآيات وأدعية وخطوات صغيرة للمشاعر التي نمرّ بها جميعاً. | |
+| 33 | `coming_4_title` | أنت | A Name for Your State | اسم لحالك | |
+| 34 | `coming_4_text` | أنت | Finding the Names that complete one another for the situation you are in. | إيجاد الأسماء التي يكمّل بعضها بعضاً للموقف الذي أنت فيه. | |
+| 35 | `coming_5_title` | أنت | The books and the journey | الكتب والرحلة | |
+| 36 | `coming_5_text` | أنت | The free books and the step-by-step journey, after the parts above. | الكتب المجانية والرحلة المتدرّجة، بعد الأجزاء السابقة. | |
+| 37 | `notify_title` | أنت | Be the first to know | كن أول من يعلم | |
+| 38 | `notify_text` | أنت | Leave your email and we will write to you once, when the English edition is ready. First you will get a short message asking you to confirm. We will never share your address, and you can unsubscribe at any time. | اترك بريدك وسنراسلك مرة واحدة حين تجهز النسخة الإنجليزية. ستصلك أولاً رسالة قصيرة تطلب التأكيد. لن نشارك عنوانك أبداً، ويمكنك إلغاء الاشتراك في أي وقت. | |
+| 39 | `form_label` | أنت | Your email address | عنوان بريدك الإلكتروني | |
+| 40 | `form_button` | أنت | Notify me | أعلموني | |
+| 41 | `form_sending` | أنت | Sending… | جارٍ الإرسال… | |
+| 42 | `form_ok` | أنت | Almost done! We have sent you a confirmation link. Please open it to finish. | أوشكنا! أرسلنا إليك رابط تأكيد، افتحه لإتمام الاشتراك. | |
+| 43 | `form_invalid` | أنت | Please enter a valid email address. | من فضلك أدخل بريداً إلكترونياً صحيحاً. | |
+| 44 | `form_error` | أنت | Sorry, we could not save this right now. Please try again later. | عذراً، تعذّر الحفظ الآن. حاول لاحقاً. | |
+| 45 | `form_limit` | أنت | Too many attempts. Please try again in a little while. | محاولات كثيرة. حاول بعد قليل. | |
+| 46 | `free_note` | أنت | Tajalliyat is a free, non-commercial project. | تجليات مشروع مجاني غير تجاري. | |
+| 47 | `disclaimer` | المراجع الشرعي | The content is educational, for reflection and learning, and is not a religious reference. Qur'anic verses are quoted verbatim from the Mushaf. | المحتوى تعليمي للتأمل والتعلّم وليس مرجعاً دينياً. الآيات تُنقل حرفياً من المصحف. | |
+| 48 | `privacy` | أنت | We use your address only to send this one message. You can unsubscribe at any time, and we never share it. | نستخدم عنوانك فقط لإرسال هذه الرسالة الواحدة. يمكنك إلغاء الاشتراك في أي وقت، ولا نشاركه مع أحد. | |
