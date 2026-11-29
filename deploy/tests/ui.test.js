@@ -3,6 +3,7 @@
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(process.argv[2]);
+const GUIDE_REAL = !require('fs').readFileSync(ROOT + '/guide.html', 'utf8').includes('http-equiv="refresh"');   // بعد الدمج: guide.html تحويل
 const SHOTS = process.argv[3] || '/tmp/claude-0/ui-shots';
 fs.mkdirSync(SHOTS, { recursive: true });
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.txt': 'text/plain' };
@@ -79,7 +80,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     await page.locator('#contactForm button[type=submit]').click(); await wait(500);
     ok((await page.locator('#contactMsg').innerText()).includes('وصلتنا رسالتك') && posts.includes('POST /backend/api/contact.php'), `[${label}] contact form works`);
     // الصفحات الأخرى: لا لوحة
-    for (const u of ['/guide.html', '/athar.html']) { await page.goto(B + u, { waitUntil: 'networkidle' }); await wait(300); ok((await page.locator('#pwa-panel').count()) === 0, `[${label}] no install panel on ${u}`); }
+    for (const u of GUIDE_REAL ? ['/guide.html', '/athar.html'] : ['/athar.html']) { await page.goto(B + u, { waitUntil: 'networkidle' }); await wait(300); ok((await page.locator('#pwa-panel').count()) === 0, `[${label}] no install panel on ${u}`); }
     // شاشة المشاعر: تبقى القائمة والرابط يعملان
     await page.goto(B + '/#feel', { waitUntil: 'networkidle' }); await wait(400);
     await page.screenshot({ path: `${SHOTS}/${label}-5-feel.png` });

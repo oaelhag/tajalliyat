@@ -2,6 +2,7 @@
 const { chromium, devices } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(process.argv[2]);
+const GUIDE_REAL = !require('fs').readFileSync(ROOT + '/guide.html', 'utf8').includes('http-equiv="refresh"');   // بعد الدمج: guide.html تحويل
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.txt': 'text/plain' };
 const PB = process.env.PWA_BASE || '/';                 // '/' أو '/pwa-preview/'
@@ -43,7 +44,7 @@ const B = 'http://localhost:8790' + PB.replace(/\/$/, '');
   const V = (info.keys.find(k => k.startsWith('shell-')) || '').slice(6);
   ok(!!V && info.keys.includes('data-' + V), 'cache names tied to build version (' + V + ')');
   ok(info.urls.includes('data ' + PB + 'data.js'), 'data.js precached in data cache');
-  ok(['shell ' + PB, 'shell ' + PB + 'guide.html', 'shell ' + PB + 'athar.html', 'shell ' + PB + 'offline.html', 'shell ' + PB + 'assets/fonts/fonts.css'].every(x => info.urls.includes(x)), 'shell precache has pages, offline.html, fonts css');
+  ok(['shell ' + PB, ...(GUIDE_REAL ? ['shell ' + PB + 'guide.html'] : []), 'shell ' + PB + 'athar.html', 'shell ' + PB + 'offline.html', 'shell ' + PB + 'assets/fonts/fonts.css'].every(x => info.urls.includes(x)), 'shell precache has pages, offline.html, fonts css');
   ok(!info.urls.some(u => /\/backend\/|\/videos\/|\/pdf\/|\.mp4|\.pdf/.test(u)), 'no backend/videos/pdf in any cache');
 
   // ── 2) offline
@@ -55,7 +56,7 @@ const B = 'http://localhost:8790' + PB.replace(/\/$/, '');
   ok((await page.title()).includes('تجليات الأسماء') && (await page.locator('nav').count()) > 0, 'offline: home loads from cache');
   await page.waitForFunction(() => document.querySelectorAll('.card, .grid, h1, h2').length > 0, null, { timeout: 8000 }).catch(() => {});
   ok(await page.evaluate(() => !!window.ASMA && window.ASMA.length > 40), 'offline: data.js available (names rendered from cache)');
-  await page.goto(B + '/guide.html', { waitUntil: 'domcontentloaded' }); ok((await page.title()).includes('اسم يناسب حالك'), 'offline: guide.html');
+  if (GUIDE_REAL) { await page.goto(B + '/guide.html', { waitUntil: 'domcontentloaded' }); ok((await page.title()).includes('اسم يناسب حالك'), 'offline: guide.html'); }
   await page.goto(B + '/athar.html', { waitUntil: 'domcontentloaded' }); ok((await page.title()).includes('أثر الاسم'), 'offline: athar.html');
   await page.goto(B + '/n/rahman/', { waitUntil: 'domcontentloaded' }); ok((await page.title()).includes('الرحمن'), 'offline: previously visited page from runtime cache');
   await page.goto(B + '/n/hakim/', { waitUntil: 'domcontentloaded' });

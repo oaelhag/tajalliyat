@@ -136,7 +136,7 @@ for f in FEEL:
 <section><h2>أسماء ترافقك في هذا الشعور</h2><div class="cards">{names_html}</div></section>
 <section><h2>الآن، في دقائق</h2><ol class="st">{steps}</ol></section>
 <section><h2>دعاء</h2><div class="had">{esc(f['dua']['text'])}<small>{esc(f['dua']['src'])}</small></div></section>
-<div class="cta"><a class="btn" href="/#feel-{f['id']}">افتحها في الموقع التفاعلي</a><a class="btn g" href="/guide.html">اسم يناسب حالك</a><a class="btn g" href="/feel/">كل المشاعر</a></div>
+<div class="cta"><a class="btn" href="/#feel-{f['id']}">افتحها في الموقع التفاعلي</a><a class="btn g" href="/feel/">كل المشاعر</a></div>
 {others(f['id'])}
 <p class="care">{CARE}</p>
 '''
@@ -161,7 +161,7 @@ cards = ''.join(f'<a class="box" href="/feel/{f["id"]}/"><b>{esc(f["label"])}</b
 hub = (head(hub_title, hub_desc, hub_url, hub_img, 'بطاقة: قلبي الآن — بماذا تشعر؟', hub_graph, 'website') +
        f'<header class="hero">{STAR}<div class="kick">{SITE}</div><h1 class="sm">قلبي الآن: بماذا تشعر؟</h1><p class="tag">اختر ما تشعر به، وانظر أي اسم من أسماء الله الحسنى يرافقك فيه.</p></header>'
        f'<section><div class="cards">{cards}</div></section>'
-       '<div class="cta"><a class="btn" href="/#feel">افتحها في الموقع التفاعلي</a><a class="btn g" href="/guide.html">اسم يناسب حالك</a></div>'
+       '<div class="cta"><a class="btn" href="/#feel">افتحها في الموقع التفاعلي</a></div>'
        f'<p class="care">{CARE}</p>' + FOOT)
 (feel_dir / 'index.html').write_text(hub, encoding='utf-8')
 jobs['og'].append({'path': 'og/feel.jpg', 'kick': SITE, 'name': 'قلبي الآن', 'tag': 'بماذا تشعر؟ كلمة وآية ودعاء وأسماء ترافقك', 'size': 150})
@@ -198,24 +198,30 @@ if s.count('\n</html>') != 1:
 s = s.replace('\n</html>', '\n' + FEEL_JS + '</html>')
 
 # صفحة الحالة داخل التطبيق: رابط ثابت للصفحة المستقلة (للمشاركة بمعاينة صحيحة)
-OLD = "(f.how&&f.how[id])||''));}))),\n    careNote());"
-if s.count(OLD) != 1:
+# مرساة صفحة الحالة؛ قد يتوسطها bookBlock(f) بعد دمج «اسم يناسب حالك» في «قلبي الآن»
+ANCH = "(f.how&&f.how[id])||''));}))),\n"
+i0 = s.find(ANCH)
+if s.count(ANCH) != 1 or s.find('    careNote());', i0) < 0 or s.find('    careNote());', i0) - i0 > len(ANCH) + 40:
     die('feel() anchor not found')
-NEW = ("(f.how&&f.how[id])||''));}))),\n    h('p',{class:'muted small'},h('a',{href:SITE_URL+'feel/'+f.id+'/'},'صفحة مستقلة لهذه الحالة (للحفظ والمشاركة)'),' · ',"
-       "h('a',{href:'https://wa.me/?text='+encodeURIComponent(f.open+'\\n'+SITE_URL+'feel/'+f.id+'/'),target:'_blank',rel:'noopener'},'شاركها عبر واتساب')),\n    careNote());")
-s = s.replace(OLD, NEW, 1)
+j = s.find('    careNote());', i0)
+SHARE = ("    h('p',{class:'muted small'},h('a',{href:SITE_URL+'feel/'+f.id+'/'},'صفحة مستقلة لهذه الحالة (للحفظ والمشاركة)'),' · ',"
+         "h('a',{href:'https://wa.me/?text='+encodeURIComponent(f.open+'\\n'+SITE_URL+'feel/'+f.id+'/'),target:'_blank',rel:'noopener'},'شاركها عبر واتساب')),\n")
+s = s[:j] + SHARE + s[j:]
 ip.write_text(s, encoding='utf-8')
 
 # guide.html: محتوى احتياطي ثابت وعنوان H1 (الـ JS يستبدله عند التشغيل)
 gp = OUT / 'guide.html'
 g = gp.read_text(encoding='utf-8')
+GUIDE_REDIRECT = 'http-equiv="refresh"' in g          # صارت «اسم يناسب حالك» تحويلاً إلى #feel (دُمجت في قلبي الآن)
 G_OLD = '<main id="app" aria-live="polite"></main>'
-if g.count(G_OLD) != 1:
+if not GUIDE_REDIRECT and g.count(G_OLD) != 1:
     die('guide main anchor not found')
-gdesc = re.search(r'<meta name="description" content="(.*?)"', g).group(1)
-fallback = (f'<main id="app" aria-live="polite"><h1>اسم يناسب حالك</h1><p>{gdesc}</p>'
-            '<p>' + ' · '.join(f'<a href="/feel/{f["id"]}/">{esc(f["label"])}</a>' for f in FEEL) + '</p></main>')
-gp.write_text(g.replace(G_OLD, fallback, 1), encoding='utf-8')
+if not GUIDE_REDIRECT:
+    gdesc = re.search(r'<meta name="description" content="(.*?)"', g).group(1)
+    fallback = (f'<main id="app" aria-live="polite"><h1>اسم يناسب حالك</h1><p>{gdesc}</p>'
+                '<p>' + ' · '.join(f'<a href="/feel/{f["id"]}/">{esc(f["label"])}</a>' for f in FEEL) + '</p></main>')
+    gp.write_text(g.replace(G_OLD, fallback, 1), encoding='utf-8')
+
 
 # ───────────────────────── أيقونات و manifest ─────────────────────────
 (OUT / 'icon.svg').write_text(
@@ -316,6 +322,6 @@ sm = sp.read_text(encoding='utf-8')
 new_urls = [hub_url] + [f'{BASE}/feel/{f["id"]}/' for f in FEEL]
 entries = ''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in new_urls if f'<loc>{u}</loc>' not in sm)
 sm = sm.replace('</urlset>', entries + '</urlset>')
-for u in (BASE + '/', BASE + '/guide.html'):
+for u in (BASE + '/', BASE + '/guide.html'):  # الثانية لا تؤثر إن حُذفت من الخريطة
     sm = re.sub(r'(<loc>%s</loc><lastmod>)[^<]*' % re.escape(u), r'\g<1>' + TODAY, sm)
 sp.write_text(sm, encoding='utf-8')

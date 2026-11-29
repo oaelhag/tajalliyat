@@ -62,7 +62,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     ok(d.lang === 'en' && d.dir === 'ltr', `[${label}] lang=en dir=ltr`);
     ok(d.title === U.meta_title.en && d.h1 === 'Tajalliyat', `[${label}] title and h1`);
     ok(d.card === T.en, `[${label}] approved definition shown word for word (from site_texts.json)`);
-    ok(d.here === 8 && d.steps.length === 5 && d.steps.every((t, i) => t === U['coming_' + (i + 1) + '_title'].en), `[${label}] 8 "today" cards and 5 "coming" steps match the unit files`);
+    ok(d.here === 7 && d.steps.length === 4 && d.steps.every((t, i) => t === U['coming_' + (i + 1) + '_title'].en), `[${label}] 7 "today" cards and 4 "coming" steps match the unit files`);
     ok(d.fonts.every(Boolean) && d.h1font.startsWith('Cormorant') && d.bodyfont.startsWith('Inter'), `[${label}] web fonts load (Cormorant / Inter / Reem Kufi)`);
     ok(d.formH >= 44 && d.inpH >= 44, `[${label}] form controls touch-sized`);
     ok(d.robots === 'noindex,nofollow' && d.banner, `[${label}] preview is noindex and shows the DRAFT banner`);

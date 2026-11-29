@@ -32,6 +32,11 @@ cat > "$OUT/404.html" <<'EOT'
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>الصفحة غير موجودة | تجليات الأسماء</title><style>body{font-family:system-ui,sans-serif;text-align:center;padding:4rem 1rem;line-height:2}a{color:#0b6b5c}</style></head><body><h1>الصفحة غير موجودة</h1><p>ربما تغيّر الرابط أو كُتب خطأ.</p><p><a href="/">الصفحة الرئيسية</a> · <a href="/guide.html">اسم يناسب حالك</a> · <a href="/books/">الكتب المجانية</a></p></body></html>
 EOT
 cp "$(dirname "$0")/htaccess" "$OUT/.htaccess"
+# «اسم يناسب حالك» دُمجت في «قلبي الآن»: guide.html تحويل ثابت، فنضيف 301 دائماً ونزيل رابطها من 404
+if grep -q 'http-equiv="refresh"' "$OUT/guide.html"; then
+  printf '\nRedirect 301 /guide.html https://%s/#feel\n' "$NEW" >> "$OUT/.htaccess"
+  sed -i 's# · <a href="/guide.html">اسم يناسب حالك</a>##' "$OUT/404.html"
+fi
 echo "built $REF -> $OUT ($(git rev-parse --short "$REF"))"
 # معنى «تجليات» في الصفحة الأولى: مفعّل افتراضياً (ABOUT=0 لإيقافه)
 if [ "${ABOUT:-1}" = 1 ]; then

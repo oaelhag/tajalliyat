@@ -2,6 +2,7 @@
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(process.argv[2]);
+const GUIDE_REAL = !require('fs').readFileSync(ROOT + '/guide.html', 'utf8').includes('http-equiv="refresh"');   // بعد الدمج: guide.html تحويل
 const notice = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'content', 'site_texts.json'), 'utf8')).analytics_notice.ar;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.txt': 'text/plain' };
 const hits = []; const posts = [];
@@ -74,8 +75,8 @@ const ALLOWED = { visit: /^$/, device: /^$/, entry: /^(home|name|feel|feel_hub|b
   const v = count('visit'), d = count('device');
   await sp.goto(B + '/feel/', { waitUntil: 'networkidle' }); await wait(1200);
   ok(count('visit') === v && count('device') === d && has('page', 'feel_hub'), 'second page in the same session: no extra visit/device');
-  const sp2 = await sctx.newPage(); await sp2.goto(B + '/guide.html', { waitUntil: 'networkidle' }); await wait(1500);
-  ok(count('visit') === v + 1 && count('device') === d && has('page', 'guide'), 'new tab = new visit, but the same device is not counted twice that day');
+  const sp2 = await sctx.newPage(); await sp2.goto(B + (GUIDE_REAL ? '/guide.html' : '/athar.html'), { waitUntil: 'networkidle' }); await wait(1500);
+  ok(count('visit') === v + 1 && count('device') === d && has('page', GUIDE_REAL ? 'guide' : 'athar'), 'new tab = new visit, but the same device is not counted twice that day');
   await sctx.close();
 
   // 6) احترام Do Not Track

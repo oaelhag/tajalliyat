@@ -3,15 +3,9 @@
   "page": "home",
   "note": "English landing page (owner request, 29 Nov 2026). Every unit is a DRAFT until approved. 'review' says who approves: owner = interface/description, reviewer = anything describing the Names or the content. The approved definition of Tajalliyat is read from deploy/content/site_texts.json, not from here. 'ar': null = new text with no Arabic source. For the 'here_N_text' units, 'ar' is the original Arabic bullet on the Arabic home page.",
   "units": {
-    "meta_title": {
-      "ar": "تجليات الأسماء | تأمّل أسماء الله الحسنى",
-      "en": "Tajalliyat | Reflecting on Allah's Beautiful Names",
-      "status": "approved",
-      "review": "owner"
-    },
-    "hero_tagline": {
+    "cta_arabic": {
       "ar": null,
-      "en": "Noticing the signs of Allah’s Beautiful Names in everyday life.",
+      "en": "Visit the Arabic website",
       "status": "approved",
       "review": "owner"
     },
@@ -21,15 +15,21 @@
       "status": "approved",
       "review": "owner"
     },
-    "cta_arabic": {
+    "here_lead": {
       "ar": null,
-      "en": "Visit the Arabic website",
+      "en": "Everything below is available now, in Arabic. It is free, works well on a phone, and can be installed and used offline.",
       "status": "approved",
       "review": "owner"
     },
-    "meaning_title": {
+    "here_title": {
       "ar": null,
-      "en": "What does “Tajalliyat” mean?",
+      "en": "On the website today",
+      "status": "approved",
+      "review": "owner"
+    },
+    "hero_tagline": {
+      "ar": null,
+      "en": "Noticing the signs of Allah’s Beautiful Names in everyday life.",
       "status": "approved",
       "review": "owner"
     },
@@ -39,21 +39,15 @@
       "status": "approved",
       "review": "reviewer"
     },
-    "here_title": {
+    "meaning_title": {
       "ar": null,
-      "en": "On the website today",
+      "en": "What does “Tajalliyat” mean?",
       "status": "approved",
       "review": "owner"
     },
-    "here_lead": {
-      "ar": null,
-      "en": "Everything below is available now, in Arabic. It is free, works well on a phone, and can be installed and used offline.",
-      "status": "approved",
-      "review": "owner"
-    },
-    "here_1_title": {
-      "ar": null,
-      "en": "{names} Names, one by one",
+    "meta_title": {
+      "ar": "تجليات الأسماء | تأمّل أسماء الله الحسنى",
+      "en": "Tajalliyat | Reflecting on Allah's Beautiful Names",
       "status": "approved",
       "review": "owner"
     },
@@ -63,9 +57,9 @@
       "status": "approved",
       "review": "reviewer"
     },
-    "here_2_title": {
+    "here_1_title": {
       "ar": null,
-      "en": "{Groups} groups, one for each reader",
+      "en": "{names} Names, one by one",
       "status": "approved",
       "review": "owner"
     },
@@ -75,9 +69,9 @@
       "status": "approved",
       "review": "reviewer"
     },
-    "here_3_title": {
+    "here_2_title": {
       "ar": null,
-      "en": "My Heart Now",
+      "en": "{Groups} groups, one for each reader",
       "status": "approved",
       "review": "owner"
     },
@@ -87,81 +81,57 @@
       "status": "approved",
       "review": "owner"
     },
-    "here_4_title": {
+    "here_3_title": {
       "ar": null,
-      "en": "A Name for Your State",
+      "en": "My Heart Now",
       "status": "approved",
       "review": "owner"
     },
     "here_4_text": {
-      "ar": "اسم يناسب حالك: اختر شعورك والموقف الذي تمرّ به، فتظهر لك أسماء يكمل بعضها معنى بعض.",
-      "en": "Choose a feeling and the situation you are going through, and see Names whose meanings complete one another.",
+      "ar": "رحلة متدرجة: مسار متدرج عبر الأسماء، يُحفظ تقدمك في متصفحك.",
+      "en": "A step-by-step path through the Names. Your progress is saved on your own device.",
       "status": "approved",
       "review": "owner"
     },
-    "here_5_title": {
+    "here_4_title": {
       "ar": null,
       "en": "A gradual journey",
       "status": "approved",
       "review": "owner"
     },
     "here_5_text": {
-      "ar": "رحلة متدرجة: مسار متدرج عبر الأسماء، يُحفظ تقدمك في متصفحك.",
-      "en": "A step-by-step path through the Names. Your progress is saved on your own device.",
+      "ar": "أثر الاسم في حياتي: دوّن ما لاحظته بعد كل مهمة، وعُد إليه لاحقاً.",
+      "en": "A private journal: write what you noticed after each task and come back to it later. It stays on your device.",
       "status": "approved",
       "review": "owner"
     },
-    "here_6_title": {
+    "here_5_title": {
       "ar": null,
       "en": "The Name’s Effect in My Life",
       "status": "approved",
       "review": "owner"
     },
     "here_6_text": {
-      "ar": "أثر الاسم في حياتي: دوّن ما لاحظته بعد كل مهمة، وعُد إليه لاحقاً.",
-      "en": "A private journal: write what you noticed after each task and come back to it later. It stays on your device.",
+      "ar": null,
+      "en": "Guides for young adults, for fathers and for mothers, with an interactive reader and downloadable PDFs.",
       "status": "approved",
       "review": "owner"
     },
-    "here_7_title": {
+    "here_6_title": {
       "ar": null,
       "en": "{Books} free books",
       "status": "approved",
       "review": "owner"
     },
     "here_7_text": {
-      "ar": null,
-      "en": "Guides for young adults, for fathers and for mothers, with an interactive reader and downloadable PDFs.",
-      "status": "approved",
-      "review": "owner"
-    },
-    "here_8_title": {
-      "ar": null,
-      "en": "Videos, images and printables",
-      "status": "approved",
-      "review": "owner"
-    },
-    "here_8_text": {
       "ar": "فيديوهات قصيرة وصور وملفات للطباعة لكل اسم وفئة.",
       "en": "Short videos for some of the Names, cards to share, and printable pages and PDFs for every Name and group.",
       "status": "approved",
       "review": "owner"
     },
-    "coming_title": {
+    "here_7_title": {
       "ar": null,
-      "en": "Coming in English",
-      "status": "approved",
-      "review": "owner"
-    },
-    "coming_lead": {
-      "ar": null,
-      "en": "We are preparing an English edition. There are no dates yet, and each part is published only after it has been reviewed.",
-      "status": "approved",
-      "review": "owner"
-    },
-    "coming_1_title": {
-      "ar": null,
-      "en": "The Names, one by one",
+      "en": "Videos, images and printables",
       "status": "approved",
       "review": "owner"
     },
@@ -171,9 +141,9 @@
       "status": "approved",
       "review": "reviewer"
     },
-    "coming_2_title": {
+    "coming_1_title": {
       "ar": null,
-      "en": "Questions, manifestations and tasks",
+      "en": "The Names, one by one",
       "status": "approved",
       "review": "owner"
     },
@@ -183,9 +153,9 @@
       "status": "approved",
       "review": "reviewer"
     },
-    "coming_3_title": {
+    "coming_2_title": {
       "ar": null,
-      "en": "My Heart Now",
+      "en": "Questions, manifestations and tasks",
       "status": "approved",
       "review": "owner"
     },
@@ -195,45 +165,33 @@
       "status": "approved",
       "review": "reviewer"
     },
-    "coming_4_title": {
+    "coming_3_title": {
       "ar": null,
-      "en": "A Name for Your State",
+      "en": "My Heart Now",
       "status": "approved",
       "review": "owner"
     },
     "coming_4_text": {
       "ar": null,
-      "en": "Finding the Names that complete one another for the situation you are in.",
+      "en": "The free books and the step-by-step journey, after the parts above.",
       "status": "approved",
       "review": "owner"
     },
-    "coming_5_title": {
+    "coming_4_title": {
       "ar": null,
       "en": "The books and the journey",
       "status": "approved",
       "review": "owner"
     },
-    "coming_5_text": {
+    "coming_lead": {
       "ar": null,
-      "en": "The free books and the step-by-step journey, after the parts above.",
+      "en": "We are preparing an English edition. There are no dates yet, and each part is published only after it has been reviewed.",
       "status": "approved",
       "review": "owner"
     },
-    "notify_title": {
+    "coming_title": {
       "ar": null,
-      "en": "Be the first to know",
-      "status": "approved",
-      "review": "owner"
-    },
-    "notify_text": {
-      "ar": null,
-      "en": "Leave your email and we will write to you once, when the English edition is ready. First you will get a short message asking you to confirm. We will never share your address, and you can unsubscribe at any time.",
-      "status": "approved",
-      "review": "owner"
-    },
-    "form_label": {
-      "ar": null,
-      "en": "Your email address",
+      "en": "Coming in English",
       "status": "approved",
       "review": "owner"
     },
@@ -243,15 +201,9 @@
       "status": "approved",
       "review": "owner"
     },
-    "form_sending": {
+    "form_error": {
       "ar": null,
-      "en": "Sending…",
-      "status": "approved",
-      "review": "owner"
-    },
-    "form_ok": {
-      "ar": null,
-      "en": "Almost done! We have sent you a confirmation link. Please open it to finish.",
+      "en": "Sorry, we could not save this right now. Please try again later.",
       "status": "approved",
       "review": "owner"
     },
@@ -261,9 +213,9 @@
       "status": "approved",
       "review": "owner"
     },
-    "form_error": {
+    "form_label": {
       "ar": null,
-      "en": "Sorry, we could not save this right now. Please try again later.",
+      "en": "Your email address",
       "status": "approved",
       "review": "owner"
     },
@@ -273,21 +225,39 @@
       "status": "approved",
       "review": "owner"
     },
-    "free_note": {
+    "form_ok": {
       "ar": null,
-      "en": "Tajalliyat is a free, non-commercial project.",
+      "en": "Almost done! We have sent you a confirmation link. Please open it to finish.",
       "status": "approved",
       "review": "owner"
     },
-    "disclaimer": {
-      "ar": "المحتوى تربوي للتأمل والتعلّم وليس مرجعاً شرعياً، ونصوص الآيات منقولة حرفياً من المصحف.",
-      "en": "The content is educational, for reflection and learning, and is not a religious reference. Qur'anic verses are quoted verbatim from the Mushaf.",
+    "form_sending": {
+      "ar": null,
+      "en": "Sending…",
       "status": "approved",
-      "review": "reviewer"
+      "review": "owner"
+    },
+    "notify_text": {
+      "ar": null,
+      "en": "Leave your email and we will write to you once, when the English edition is ready. First you will get a short message asking you to confirm. We will never share your address, and you can unsubscribe at any time.",
+      "status": "approved",
+      "review": "owner"
+    },
+    "notify_title": {
+      "ar": null,
+      "en": "Be the first to know",
+      "status": "approved",
+      "review": "owner"
     },
     "privacy": {
       "ar": null,
       "en": "We use your address only to send this one message. You can unsubscribe at any time, and we never share it.",
+      "status": "approved",
+      "review": "owner"
+    },
+    "bar_button": {
+      "ar": null,
+      "en": "Open the English page",
       "status": "approved",
       "review": "owner"
     },
@@ -297,9 +267,15 @@
       "status": "approved",
       "review": "owner"
     },
-    "bar_button": {
+    "disclaimer": {
+      "ar": "المحتوى تربوي للتأمل والتعلّم وليس مرجعاً شرعياً، ونصوص الآيات منقولة حرفياً من المصحف.",
+      "en": "The content is educational, for reflection and learning, and is not a religious reference. Qur'anic verses are quoted verbatim from the Mushaf.",
+      "status": "approved",
+      "review": "reviewer"
+    },
+    "free_note": {
       "ar": null,
-      "en": "Open the English page",
+      "en": "Tajalliyat is a free, non-commercial project.",
       "status": "approved",
       "review": "owner"
     }

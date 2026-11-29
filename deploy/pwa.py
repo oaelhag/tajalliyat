@@ -24,6 +24,8 @@ def die(m):
 def read(p):
     return pathlib.Path(p).read_text(encoding='utf-8')
 
+GUIDE_REAL = 'http-equiv="refresh"' not in read(OUT / 'guide.html')   # بعد الدمج صارت guide.html تحويلاً
+
 
 # ───────────── 1) manifest ─────────────
 manifest = {
@@ -35,7 +37,7 @@ manifest = {
         {'src': BASE + 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
         {'src': BASE + 'icon-maskable-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'maskable'},
         {'src': BASE + 'icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
-    'shortcuts': [{'name': 'اسم يناسب حالك', 'url': BASE + 'guide.html'}, {'name': 'أثر الاسم في حياتي', 'url': BASE + 'athar.html'}]}
+    'shortcuts': [({'name': 'اسم يناسب حالك', 'url': BASE + 'guide.html'} if GUIDE_REAL else {'name': 'قلبي الآن', 'url': BASE + '#feel'}), {'name': 'أثر الاسم في حياتي', 'url': BASE + 'athar.html'}]}
 if os.environ.get('ABOUT', '1') == '1':                  # وصف المانيفست من النص العربي المعتمد نفسه
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
     import texts
@@ -54,7 +56,7 @@ if (OUT / 'site.webmanifest').exists():
 # ───────────── 3) الصفحات: روابط manifest/pwa.js + (اختياري) BASE و noindex ─────────────
 APPLE = ('<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
          '<meta name="apple-mobile-web-app-title" content="' + SHORT + '"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">')
-PAGES_WITH_APP = {'index.html', 'guide.html', 'athar.html'}
+PAGES_WITH_APP = {'index.html', 'athar.html'} | ({'guide.html'} if GUIDE_REAL else set())
 for p in sorted(OUT.rglob('*.html')):
     rel = p.relative_to(OUT).as_posix()
     if rel.startswith(('print/', 'source/')) or rel == 'offline.html':
@@ -85,12 +87,12 @@ if missing:
 
 # ───────────── 4) sw.js بإصدار من هاش الملفات ─────────────
 fonts = sorted(f.name for f in (OUT / 'assets' / 'fonts').iterdir() if f.is_file())
-CORE = [BASE, BASE + 'guide.html', BASE + 'athar.html', BASE + 'offline.html', BASE + 'manifest.webmanifest', BASE + 'pwa.js',
+CORE = [BASE] + ([BASE + 'guide.html'] if GUIDE_REAL else []) + [BASE + 'athar.html', BASE + 'offline.html', BASE + 'manifest.webmanifest', BASE + 'pwa.js',
         BASE + 'icon.svg', BASE + 'favicon-48.png', BASE + 'apple-touch-icon.png', BASE + 'icon-192.png', BASE + 'icon-512.png'] + \
        [BASE + 'assets/fonts/' + f for f in fonts]
 if (OUT / 'stats.js').exists():
     CORE.append(BASE + 'stats.js')
-DATA = [BASE + 'data.js', BASE + 'prod.js', BASE + 'news.js']
+DATA = [BASE + 'data.js', BASE + 'prod.js', BASE + 'news.js'] + ([BASE + 'bookx.js'] if (OUT / 'bookx.js').exists() else [])
 OPTIONAL = [BASE + 'books/', BASE + 'feel/', BASE + 'books/reader.css', BASE + 'books/reader.js']
 
 

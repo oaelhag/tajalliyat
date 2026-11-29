@@ -99,15 +99,14 @@ IMG = BASE + '/og/default.jpg'
 ICONS = ['<path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.5 6.6 19.4l1.2-6L3.4 9.3l6-.7z"/>',
          '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5.5"/>',
          '<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
-         '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
          '<path d="M4 20c3-1 4-5 8-5s5-5 8-8M4 20l-.5-3M4 20l3 .5"/>',
          '<path d="M5 4h11l3 3v13H5z"/><path d="M8 11h8M8 15h6"/>',
          '<path d="M4 5.5C7 4 10 4.5 12 6c2-1.5 5-2 8-.5V19c-3-1.5-6-1-8 .5-2-1.5-5-2-8-.5z"/><path d="M12 6v13.5"/>',
          '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/>']
 cards = ''.join(
     f'<article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[i-1]}</svg></div>'
-    f'<h3>{e(f"here_{i}_title")}</h3><p>{e(f"here_{i}_text")}</p></article>' for i in range(1, 9))
-steps = ''.join(f'<li><b>{e(f"coming_{i}_title")}</b><span>{e(f"coming_{i}_text")}</span></li>' for i in range(1, 6))
+    f'<h3>{e(f"here_{i}_title")}</h3><p>{e(f"here_{i}_text")}</p></article>' for i in range(1, 8))
+steps = ''.join(f'<li><b>{e(f"coming_{i}_title")}</b><span>{e(f"coming_{i}_text")}</span></li>' for i in range(1, 5))
 banner = ('<div class="draft" role="note"><b>DRAFT FOR REVIEW — NOT PUBLISHED.</b> Every English line on this page is a draft until it is approved '
           f'({len(drafts)} units pending). Not indexed by search engines.</div>') if PREVIEW else ''
 robots = '<meta name="robots" content="noindex,nofollow">' if PREVIEW else ''
