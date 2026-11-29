@@ -168,6 +168,15 @@ textarea{width:100%;min-height:96px;border:1px solid var(--rule);border-radius:1
 .books{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--rule);border-radius:16px;background:var(--leaf)}
 .books p{font-family:var(--f-body);font-size:var(--fs-body);line-height:1.95;margin:0}
 .books a{display:inline-block;padding-block:10px;font-family:var(--f-ui);color:var(--gold-text);font-weight:600}
+.bookfeel{display:grid;gap:12px}
+.bchap{display:grid;gap:8px;padding:14px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--leaf)}
+.bct{font-family:var(--f-ui);font-weight:600;color:var(--gold-text)}
+.bname{border-top:1px solid var(--rule);padding-top:8px}
+.bname summary{cursor:pointer;font-family:var(--f-ui);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bname .tag{font-size:var(--fs-cap);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;background:var(--paper)}
+.bname ul{padding-inline-start:20px;display:grid;gap:6px;margin:8px 0}
+.bname .here{color:var(--ink-soft)}
+.bname .bq{font-weight:600}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}
 .fchip{font-family:var(--f-ui);font-size:var(--fs-ui);border:1px solid var(--rule);background:var(--paper);padding:7px 15px;border-radius:999px;text-decoration:none;color:var(--ink)}
 .fchip[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -248,7 +257,7 @@ body{transition:background .35s,color .35s}
 <main class="wrap"><div class="col">
   <div class="aud" id="aud" role="group" aria-label="لمن تقرأ؟" style="margin-bottom:26px"></div>
 
-  <section class="view" id="v-today" aria-label="تجلٍّ اليوم"><div class="prose"><h1>تجليات الأسماء</h1><p>موقع هادئ للتعرّف على أسماء الله الحسنى ومعانيها وأثرها في الحياة اليومية. لكل اسم تجلٍّ، أي موقف أو التفاتة ترى فيها معنى الاسم في يومك: في البيت، وفي العمل، وفي القلب حين يضيق أو يطمئن.</p><h2>ماذا تجد في الموقع؟</h2><ul><li><a href="#names">أسماء الله الحسنى</a>: لكل اسم صفحة فيها الآيات والأحاديث الواردة فيه، وشرح مبسّط وآخر أعمق.</li><li>ست فئات: طفل، طفلة، شاب، شابة، أب، أم. في كل فئة عشرة أسئلة للتأمل، وعشرون تجلياً، وعشرون مهمة صغيرة.</li><li><a href="#feel">قلبي الآن</a>: اختر ما تشعر به فتجد الأسماء التي تناسب حالك.</li><li><a href="guide.html">اسم يناسب حالك</a>: اختر شعورك والموقف الذي تمرّ به، فتظهر لك أسماء يكمل بعضها معنى بعض.</li><li><a href="#journey">رحلة متدرجة</a>: مسار متدرج عبر الأسماء، يُحفظ تقدمك في متصفحك.</li><li><a href="athar.html">أثر الاسم في حياتي</a>: دوّن ما لاحظته بعد كل مهمة، وعُد إليه لاحقاً.</li><li><a href="#videos">فيديوهات قصيرة</a> وصور وملفات للطباعة لكل اسم وفئة.</li></ul><p class="muted">المحتوى تربوي للتأمل والتعلّم وليس مرجعاً شرعياً، ونصوص الآيات منقولة حرفياً من المصحف.</p></div></section>
+  <section class="view" id="v-today" aria-label="تجلٍّ اليوم"><div class="prose"><h1>تجليات الأسماء</h1><p>موقع هادئ للتعرّف على أسماء الله الحسنى ومعانيها وأثرها في الحياة اليومية. لكل اسم تجلٍّ، أي موقف أو التفاتة ترى فيها معنى الاسم في يومك: في البيت، وفي العمل، وفي القلب حين يضيق أو يطمئن.</p><h2>ماذا تجد في الموقع؟</h2><ul><li><a href="#names">أسماء الله الحسنى</a>: لكل اسم صفحة فيها الآيات والأحاديث الواردة فيه، وشرح مبسّط وآخر أعمق.</li><li>ست فئات: طفل، طفلة، شاب، شابة، أب، أم. في كل فئة عشرة أسئلة للتأمل، وعشرون تجلياً، وعشرون مهمة صغيرة.</li><li><a href="#feel">قلبي الآن</a>: اختر ما تشعر به فتجد الأسماء التي تناسب حالك.</li><li><a href="#journey">رحلة متدرجة</a>: مسار متدرج عبر الأسماء، يُحفظ تقدمك في متصفحك.</li><li><a href="athar.html">أثر الاسم في حياتي</a>: دوّن ما لاحظته بعد كل مهمة، وعُد إليه لاحقاً.</li><li><a href="#videos">فيديوهات قصيرة</a> وصور وملفات للطباعة لكل اسم وفئة.</li></ul><p class="muted">المحتوى تربوي للتأمل والتعلّم وليس مرجعاً شرعياً، ونصوص الآيات منقولة حرفياً من المصحف.</p></div></section>
   <section class="view" id="v-names" hidden></section>
   <section class="view" id="v-name" hidden></section>
   <section class="view" id="v-journey" hidden></section>
@@ -261,6 +270,7 @@ body{transition:background .35s,color .35s}
 </div></main>
 
 <script src="data.js"></script>
+<script src="bookx.js"></script>
 <script src="prod.js"></script>
 <script src="news.js"></script>
 <script>
@@ -538,7 +548,20 @@ function videos(){fill($('#v-videos'),
 /* ── feelings ──────────────────────────── */
 const F=window.FEEL||[];
 function feelChips(cur){return h('div',{class:'fchips'},F.map(f=>h('a',{class:'fchip',href:'#feel-'+f.id,'aria-current':f.id===cur?'page':null},f.label)));}
-function feelBar(){return h('div',{class:'feelbar'},h('p',{},'بماذا تشعر الآن؟'),feelChips(),h('p',{style:'margin-top:10px'},h('a',{href:'guide.html',style:'color:var(--gold-text);font-weight:600'},'اسم يناسب حالك: اختر موقفك وانظر ما يناسبه من الأسماء')));}
+function feelBar(){return h('div',{class:'feelbar'},h('p',{},'بماذا تشعر الآن؟'),feelChips(),h('p',{class:'muted',style:'margin-top:6px'},'اختر شعورك لتجد كلمة وآية ودعاءً وخطوات، ثم أسماء ترافقك وموقفًا من الكتاب يناسب قارئك.'));}
+const BOOKOF={youngman:['youth','كتاب الشاب'],father:['father','كتاب الأب'],mother:['mother','كتاب الأم']};
+function bookBlock(f){
+  const bo=BOOKOF[aud],X=window.BOOKX;if(!bo||!X)return null;
+  const bk=bo[0],chs=((X.map[f.id]||{})[bk])||[];if(!chs.length)return null;
+  const ids=[];chs.forEach(c=>Object.keys(X.n[bk]).filter(id=>X.n[bk][id].c===c&&!ids.includes(id)).forEach(id=>ids.push(id)));
+  ids.sort((a,b)=>(f.names.includes(b)?1:0)-(f.names.includes(a)?1:0));
+  return h('div',{class:'bookfeel'},h('h3',{},'مواقف تشبه حالك'),
+    h('div',{class:'bchap'},ids.map(id=>{const r=X.n[bk][id],n=byId[id];if(!n)return null;
+      return h('details',{class:'bname'},h('summary',{},h('b',{},n.name),f.names.includes(id)?h('span',{class:'tag'},'يرافق شعورك'):null),
+        h('p',{},r.m),
+        h('ul',{},r.s.map(x=>h('li',{},h('b',{},x[0]+': '),x[1],h('span',{class:'here'},' الاسم هنا: '+x[2])))),
+        h('p',{class:'bq'},r.q),
+        h('p',{},h('a',{href:'#name-'+id},'صفحة الاسم')));}))); }
 function feel(id){
   const f=F.find(x=>x.id===id);const v=$('#v-feel');
   if(!f){fill(v,h('div',{class:'prose'},h('h1',{},'قلبي الآن'),
@@ -554,6 +577,7 @@ function feel(id){
       h('ol',{class:'steps'},f.now.map((t,i)=>h('li',{},h('span',{},ar(i+1)),h('p',{},t))))),
     h('div',{style:'display:grid;gap:10px'},h('h3',{},'أسماء ترافقك في هذا الشعور'),
       h('div',{class:'grid'},f.names.map(id=>{const n=byId[id];return h('a',{class:'card',href:'#name-'+id},h('span',{class:'n'},n.name),h('span',{class:'t'},n.tagline),h('span',{class:'cardhow'},(f.how&&f.how[id])||''));}))),
+    bookBlock(f),
     careNote());
 }
 function careNote(){return h('p',{class:'care'},'إن كان الحزن أو القلق ثقيلاً ويطول أسابيع، أو راودتك أفكار بإيذاء نفسك، فالحديث مع طبيب أو مختص نفسي أو شخص تثق به جزء من الأخذ بالأسباب، ولا يتعارض مع التوكل على الله.');}
