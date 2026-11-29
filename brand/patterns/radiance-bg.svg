@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs>
+<radialGradient id="g" cx="50%" cy="0%" r="95%"><stop offset="0" stop-color="#26346A"/><stop offset=".55" stop-color="#0E1324"/></radialGradient>
+<radialGradient id="l" cx="50%" cy="38%" r="40%"><stop offset="0" stop-color="#E3B45C" stop-opacity=".28"/><stop offset="1" stop-color="#E3B45C" stop-opacity="0"/></radialGradient>
+<pattern id="p" width="96" height="96" patternUnits="userSpaceOnUse"><g fill="none" stroke="#E3B45C" stroke-opacity=".16"><rect x="28" y="28" width="40" height="40"/><rect x="28" y="28" width="40" height="40" transform="rotate(45 48 48)"/></g></pattern>
+<mask id="m"><radialGradient id="mg" cx="50%" cy="40%" r="60%"><stop offset=".2" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><rect width="1600" height="900" fill="url(#mg)"/></mask></defs>
+<rect width="1600" height="900" fill="url(#g)"/><rect width="1600" height="900" fill="url(#p)" mask="url(#m)"/><rect width="1600" height="900" fill="url(#l)"/></svg>
