@@ -8,3 +8,9 @@ Deployed to `/backend` on the hosting. `_private/config.php` is created on the s
 - مفاتيح `config.php` الاختيارية: `stats_token` و`stats_tz`. راجع `_private/config.sample.php`.
 - `_private/labels.json`: أسماء عربية للمعرّفات في اللوحة؛ يُعاد توليده عند إضافة أسماء جديدة.
 - الاختبار: `php tests/stats_test.php` (SQLite في الذاكرة).
+
+## قائمة انتظار النسخة الإنجليزية (`subscribe.php` و`confirm.php` و`unsubscribe.php`)
+- تسجيل مزدوج التأكيد: رسالة تأكيد بالبريد (`mail()`)، ولا يُعدّ العنوان مشتركاً إلا بعد فتح الرابط. ردّ `subscribe.php` واحد دائماً لمن سجّل مسبقاً (لا كشف لوجود العنوان). حدّ 5 محاولات/ساعة/IP، ومصيدة honeypot، وفحص Origin.
+- يحتاج جدول `subscribers` (SQL يُشغَّل يدوياً في phpMyAdmin ولا يُحفظ في الريبو). قبل وجوده ترد `subscribe.php` بـ 500 ولا يتأثر الموقع.
+- مفتاح اختياري في `config.php`: `site_url`.
+- الاختبار: `php tests/subscribe_test.php`.
