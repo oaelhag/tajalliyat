@@ -1,0 +1,29 @@
+/* ═══ تجليات — رموز الهوية البصرية (Design tokens) ═══
+   المصدر الوحيد للألوان والخطوط والمسافات. أي تصميم جديد (موقع، بريد، صورة) يستعمل هذه القيم فقط. */
+:root{
+  /* الألوان الأساسية */
+  --tj-navy:#0E1324; --tj-navy-2:#161D33; --tj-navy-3:#1D2848; --tj-night:#0A0F1E;
+  --tj-gold:#E3B45C; --tj-gold-soft:#F1D79B; --tj-gold-ink:#8F600F; --tj-gold-wash:#F5EAD3;
+  --tj-ivory:#F8F4EA; --tj-paper:#F1F2F5; --tj-white:#FFFFFF;
+  --tj-ink:#1B2338; --tj-muted:#566079; --tj-line:#E4DCC8;
+  /* دلالية */
+  --tj-lapis:#2D4A8A; --tj-sage:#2F7A55; --tj-rose:#9A3B33;
+  /* الخطوط */
+  --tj-font-en-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --tj-font-en-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --tj-font-ar-display:"Reem Kufi","Noto Naskh Arabic",serif;
+  --tj-font-ar-body:"IBM Plex Sans Arabic","Noto Naskh Arabic",system-ui,sans-serif;
+  --tj-font-quran:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;
+  /* سلّم الحروف (px) */
+  --tj-fs-xs:13px; --tj-fs-sm:15px; --tj-fs-md:18px; --tj-fs-lg:21px; --tj-fs-xl:28px; --tj-fs-2xl:40px; --tj-fs-3xl:clamp(40px,8vw,64px); --tj-fs-hero:clamp(46px,12vw,110px);
+  /* المسافات: شبكة 4px */
+  --tj-s1:4px; --tj-s2:8px; --tj-s3:12px; --tj-s4:16px; --tj-s5:24px; --tj-s6:32px; --tj-s7:48px; --tj-s8:72px; --tj-s9:96px;
+  /* الأشكال */
+  --tj-r-sm:10px; --tj-r-md:16px; --tj-r-lg:22px; --tj-r-xl:28px; --tj-r-pill:999px;
+  --tj-shadow:0 18px 40px -22px rgba(14,19,36,.45); --tj-shadow-gold:0 10px 28px -12px rgba(227,180,92,.7);
+  --tj-ease:cubic-bezier(.2,.7,.2,1); --tj-dur:.2s;
+  --tj-tap:44px;                      /* أصغر هدف لمس */
+}
+@media(prefers-color-scheme:dark){:root{
+  --tj-ivory:#10172B; --tj-paper:#0E1324; --tj-white:#161D33; --tj-ink:#EDE8DC; --tj-muted:#AEB4C8; --tj-line:#2A3452; --tj-gold-ink:#E3B45C;
+}}
