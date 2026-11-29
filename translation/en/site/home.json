@@ -36,7 +36,7 @@
     "intro": {
       "ar": "موقع هادئ للتعرّف على أسماء الله الحسنى ومعانيها وأثرها في الحياة اليومية. لكل اسم تجلٍّ، أي موقف أو التفاتة ترى فيها معنى الاسم في يومك: في البيت، وفي العمل، وفي القلب حين يضيق أو يطمئن.",
       "en": "A quiet website for getting to know Allah's Beautiful Names, their meanings, and their effect on everyday life. Each Name has its tajallī: a situation or a moment of attention in which you see the meaning of the Name in your day, at home, at work, and in the heart when it tightens or finds peace.",
-      "status": "draft",
+      "status": "approved",
       "review": "reviewer"
     },
     "here_title": {
@@ -60,7 +60,7 @@
     "here_1_text": {
       "ar": "أسماء الله الحسنى: لكل اسم صفحة فيها الآيات والأحاديث الواردة فيه، وشرح مبسّط وآخر أعمق.",
       "en": "Each Name has its own page: a simple meaning, a deeper meaning, and the Qur’an verses and hadith that mention it.",
-      "status": "draft",
+      "status": "approved",
       "review": "reviewer"
     },
     "here_2_title": {
@@ -72,7 +72,7 @@
     "here_2_text": {
       "ar": "ست فئات: طفل، طفلة، شاب، شابة، أب، أم. في كل فئة عشرة أسئلة للتأمل، وعشرون تجلياً، وعشرون مهمة صغيرة.",
       "en": "Child, young man, young woman, father and mother. Every group has {questions} questions for reflection, {manifestations} manifestations of the Name and {tasks} small tasks.",
-      "status": "draft",
+      "status": "approved",
       "review": "reviewer"
     },
     "here_3_title": {
@@ -168,7 +168,7 @@
     "coming_1_text": {
       "ar": null,
       "en": "The meaning of each Name, its verses and hadith, and a reflection article.",
-      "status": "draft",
+      "status": "approved",
       "review": "reviewer"
     },
     "coming_2_title": {
@@ -180,7 +180,7 @@
     "coming_2_text": {
       "ar": null,
       "en": "The group cards for every Name, written for readers of every age.",
-      "status": "draft",
+      "status": "approved",
       "review": "reviewer"
     },
     "coming_3_title": {
@@ -192,7 +192,7 @@
     "coming_3_text": {
       "ar": null,
       "en": "Words, verses, supplications and small steps for the feelings we all pass through.",
-      "status": "draft",
+      "status": "approved",
       "review": "reviewer"
     },
     "coming_4_title": {
@@ -282,7 +282,7 @@
     "disclaimer": {
       "ar": "المحتوى تربوي للتأمل والتعلّم وليس مرجعاً شرعياً، ونصوص الآيات منقولة حرفياً من المصحف.",
       "en": "The content is educational, for reflection and learning, and is not a religious reference. Qur'anic verses are quoted verbatim from the Mushaf.",
-      "status": "draft",
+      "status": "approved",
       "review": "reviewer"
     },
     "privacy": {

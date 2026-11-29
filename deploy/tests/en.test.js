@@ -22,11 +22,16 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   const s1 = await mk(PREV, 8801), s2 = await mk(PLAIN, 8802);
   const browser = await chromium.launch();
-  // ── البناء العادي: لا نشر للمسودات
-  ok(!fs.existsSync(path.join(PLAIN, 'en')), 'default build: no /en/ folder while units are drafts');
-  const plainHome = fs.readFileSync(path.join(PLAIN, 'index.html'), 'utf8');
-  ok(!plainHome.includes('hreflang="en"') && !plainHome.includes('lang-switch'), 'default build: Arabic home has no English link or hreflang');
-  ok(!fs.readFileSync(path.join(PLAIN, 'sitemap.xml'), 'utf8').includes('/en/'), 'default build: sitemap has no /en/ URL');
+  // ── البناء العادي: ينشر فقط إن كانت كل الوحدات معتمدة
+  const allOk = Object.values(U).every(u => u.status === 'approved');
+  const plainHome = fs.readFileSync(path.join(PLAIN, 'index.html'), 'utf8'), smap = fs.readFileSync(path.join(PLAIN, 'sitemap.xml'), 'utf8');
+  ok(fs.existsSync(path.join(PLAIN, 'en', 'index.html')) === allOk, `default build: /en/ exists only when all units are approved (approved=${allOk})`);
+  ok(plainHome.includes('hreflang="en"') === allOk && smap.includes('<loc>https://tajalliyat.com/en/</loc>') === allOk, 'default build: Arabic home link/hreflang and sitemap entry follow the same rule');
+  if (allOk) {
+    const pub = fs.readFileSync(path.join(PLAIN, 'en', 'index.html'), 'utf8');
+    ok(!pub.includes('name="robots"') && !pub.includes('class="draft"'), 'published page: indexable, no DRAFT banner');
+    ok(pub.includes('rel="canonical" href="https://tajalliyat.com/en/"') && !/\{\w+\}/.test(pub.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '')), 'published page: canonical set, no unfilled {placeholders}');
+  }
   // ── المعاينة
   for (const [label, vp] of [['w240', { width: 240, height: 432 }], ['w360', { width: 360, height: 740 }], ['w1280', { width: 1280, height: 800 }]]) {
     const ctx = await browser.newContext({ viewport: vp, serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
