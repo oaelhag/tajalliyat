@@ -23,7 +23,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const s1 = await mk(PREV, 8801), s2 = await mk(PLAIN, 8802);
   const browser = await chromium.launch();
   // ── البناء العادي: ينشر فقط إن كانت كل الوحدات معتمدة
-  const allOk = Object.values(U).every(u => u.status === 'approved');
+  const allOk = Object.entries(U).filter(([k]) => !k.startsWith('bar_')).every(([, u]) => u.status === 'approved'), barOk = U.bar_text.status === 'approved' && U.bar_button.status === 'approved';
   const plainHome = fs.readFileSync(path.join(PLAIN, 'index.html'), 'utf8'), smap = fs.readFileSync(path.join(PLAIN, 'sitemap.xml'), 'utf8');
   ok(fs.existsSync(path.join(PLAIN, 'en', 'index.html')) === allOk, `default build: /en/ exists only when all units are approved (approved=${allOk})`);
   ok(plainHome.includes('hreflang="en"') === allOk && smap.includes('<loc>https://tajalliyat.com/en/</loc>') === allOk, 'default build: Arabic home link/hreflang and sitemap entry follow the same rule');
@@ -31,6 +31,28 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const pub = fs.readFileSync(path.join(PLAIN, 'en', 'index.html'), 'utf8');
     ok(!pub.includes('name="robots"') && !pub.includes('class="draft"'), 'published page: indexable, no DRAFT banner');
     ok(pub.includes('rel="canonical" href="https://tajalliyat.com/en/"') && !/\{\w+\}/.test(pub.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '')), 'published page: canonical set, no unfilled {placeholders}');
+  }
+  // ── الشريط اللطيف لمن متصفحه إنجليزي (يظهر إن اعتُمد نصه، وفي المعاينة)
+  for (const [port, label, expectBar] of [[8801, 'preview', true], [8802, 'default build', barOk]]) {
+    const mkctx = loc => browser.newContext({ locale: loc, viewport: { width: 360, height: 740 }, serviceWorkers: 'block' });
+    let c = await mkctx('en-US'), pg = await c.newPage(); await pg.goto(`http://localhost:${port}/`, { waitUntil: 'networkidle' }); await wait(300);
+    ok(await pg.locator('.enbar').count() === (expectBar ? 1 : 0), `[bar ${label}] English browser: bar ${expectBar ? 'shown' : 'not shown (text not approved)'}`);
+    if (expectBar) {
+      const bb = await pg.locator('.enbar a').boundingBox();
+      ok((await pg.locator('.enbar span').innerText()) === U.bar_text.en && (await pg.locator('.enbar a').innerText()) === U.bar_button.en && bb.height >= 44, `[bar ${label}] texts from unit file, button touch-sized`);
+      await pg.screenshot({ path: `${SHOTS}/bar-${label.replace(' ', '-')}.png` });
+      await pg.click('.enbar button'); ok(await pg.locator('.enbar').count() === 0, `[bar ${label}] close button hides it`);
+      await pg.reload({ waitUntil: 'networkidle' }); await wait(200);
+      ok(await pg.locator('.enbar').count() === 0, `[bar ${label}] stays closed after reload`);
+      await c.clearCookies(); await pg.evaluate(() => localStorage.clear()); await pg.reload({ waitUntil: 'networkidle' }); await wait(200);
+      await pg.click('.enbar a'); await pg.waitForLoadState('networkidle');
+      ok(new URL(pg.url()).pathname === '/en/', `[bar ${label}] button opens /en/`);
+      await pg.goto(`http://localhost:${port}/#names`, { waitUntil: 'networkidle' }); await wait(200);
+    }
+    await c.close();
+    c = await mkctx('ar-EG'); pg = await c.newPage(); await pg.goto(`http://localhost:${port}/`, { waitUntil: 'networkidle' }); await wait(300);
+    ok(await pg.locator('.enbar').count() === 0, `[bar ${label}] Arabic browser: no bar`);
+    await c.close();
   }
   // ── المعاينة
   for (const [label, vp] of [['w240', { width: 240, height: 432 }], ['w360', { width: 360, height: 740 }], ['w1280', { width: 1280, height: 800 }]]) {

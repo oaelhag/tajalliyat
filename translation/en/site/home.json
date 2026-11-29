@@ -290,6 +290,18 @@
       "en": "We use your address only to send this one message. You can unsubscribe at any time, and we never share it.",
       "status": "approved",
       "review": "owner"
+    },
+    "bar_text": {
+      "ar": null,
+      "en": "This website is in Arabic. An English page is available.",
+      "status": "draft",
+      "review": "owner"
+    },
+    "bar_button": {
+      "ar": null,
+      "en": "Open the English page",
+      "status": "draft",
+      "review": "owner"
     }
   },
   "note_numbers": "الأرقام داخل {} تُحسب وقت البناء من data.js (انظر facts() في deploy/gen_en.py)؛ لا تُكتب يدوياً."

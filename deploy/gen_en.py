@@ -83,7 +83,8 @@ stale = [k for k, u in U.items() if u['ar'] and re.sub(r'\s+', ' ', u['ar']) not
 if stale:
     die('الترجمة قديمة: العربي تغيّر في الوحدات ' + ', '.join(stale))
 
-drafts = sorted(k for k, u in U.items() if u['status'] != 'approved') + ([] if about_ok else ['about_tajalliyat'])
+BAR = ('bar_text', 'bar_button')
+drafts = sorted(k for k, u in U.items() if u['status'] != 'approved' and k not in BAR) + ([] if about_ok else ['about_tajalliyat'])
 if drafts and not PREVIEW:
     print(f'gen_en: الصفحة الإنجليزية غير منشورة: {len(drafts)} وحدة لم تُعتمد بعد ({", ".join(drafts[:4])}…)')
     sys.exit(0)
@@ -133,6 +134,10 @@ if left: die('unfilled placeholders ' + ','.join(left))
 for f in (HERE / 'fonts' / 'en').iterdir():
     shutil.copy(f, OUT / 'assets' / 'fonts' / f.name)
 
+ENBAR = '''<style>.enbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:8px 14px;background:#F5EAD3;color:#3b2a06;border-bottom:1px solid #E3B45C;font:500 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}.enbar a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:#0E1324;color:#F8F4EA;text-decoration:none;font-weight:600}.enbar button{min-height:44px;min-width:44px;border:0;background:transparent;color:inherit;font-size:22px;cursor:pointer;border-radius:999px}@media(prefers-color-scheme:dark){.enbar{background:#2C2616;color:#F1D79B;border-color:#7a5c1e}.enbar a{background:#E3B45C;color:#0E1324}}</style>
+<script>(function(){var T=__TEXTS__;try{var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(!/^en/i.test(l)||(location.pathname!=="/"&&location.pathname!=="/index.html"))return;if(localStorage.getItem("enbar"))return}catch(e){return}
+var d=document.createElement("div");d.className="enbar";d.lang="en";d.dir="ltr";d.setAttribute("role","note");var s=document.createElement("span");s.textContent=T.t;var a=document.createElement("a");a.href="/en/";a.hreflang="en";a.textContent=T.b;var x=document.createElement("button");x.type="button";x.setAttribute("aria-label","Close");x.textContent="\u00d7";x.onclick=function(){try{localStorage.setItem("enbar","1")}catch(e){}d.remove()};a.onclick=function(){try{localStorage.setItem("enbar","1")}catch(e){}};d.append(s,a,x);document.body.insertBefore(d,document.body.firstChild)})();</script>'''
+
 # ───── الصفحة العربية الرئيسية: hreflang + رابط «English» ─────
 s = idx.read_text(encoding='utf-8')
 if 'hreflang="en"' not in s:
@@ -142,6 +147,10 @@ if 'hreflang="en"' not in s:
                 f'<link rel="alternate" hreflang="x-default" href="{BASE}/">\n')
     s = s.replace('<style>', alt_tags + '<style>', 1)
     s = s.replace('</footer>', '<br><a href="/en/" hreflang="en" lang="en" class="lang-switch">English</a></footer>', 1)
+    # شريط لطيف لمن لغة متصفحه إنجليزية (مرة واحدة، يُغلق): يظهر إن اعتُمد نصه أو في المعاينة فقط
+    if PREVIEW or all(U[k]['status'] == 'approved' for k in BAR):
+        bar = json.dumps({'t': U['bar_text']['en'], 'b': U['bar_button']['en']}, ensure_ascii=False).replace('</', '<\\/')
+        s = s.replace('</footer>', '</footer>' + ENBAR.replace('__TEXTS__', bar), 1)
     # رابط ظاهر في الشريط العلوي (يأخذ شكل زر الوضع الليلي)
     if s.count('<button class="theme" id="themeBtn"') != 1:
         die('themeBtn anchor not found')

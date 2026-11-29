@@ -44,6 +44,8 @@ if [ "${STATS:-1}" = 1 ]; then
 fi
 # الصفحة الإنجليزية: تُنشر فقط إذا كانت كل وحداتها معتمدة؛ EN_PREVIEW=1 يولّدها كمسودة noindex للمراجعة
 python3 "$(dirname "$0")/gen_en.py" "$OUT" ${EN_PREVIEW:+--preview}
+# معاينة تصميم الرأس للصفحة العربية (HERO=1 فقط، غير حي)
+if [ "${HERO:-0}" = 1 ]; then python3 "$(dirname "$0")/hero.py" "$OUT"; fi
 # PWA: مفعّل افتراضياً (PWA=0 لإيقافه)  [PWA_BASE=/pwa-preview/]  [PWA_PREVIEW=1 لمنع الفهرسة]
 if [ "${PWA:-1}" = 1 ]; then
   python3 "$(dirname "$0")/pwa.py" "$OUT" "${PWA_BASE:-/}" ${PWA_PREVIEW:+preview}
