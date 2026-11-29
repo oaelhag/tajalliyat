@@ -8,9 +8,10 @@ fs.mkdirSync(SHOTS, { recursive: true });
 const T = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'content', 'site_texts.json'), 'utf8')).about_tajalliyat;
 const U = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'translation', 'en', 'site', 'home.json'), 'utf8')).units;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json' };
+const posts = []; let mode = 'ok';
 const mk = (root, port) => new Promise(r => { const s = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  if (p.startsWith('/backend/')) { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end('{"ok":true}'); return; }
+  if (p.startsWith('/backend/')) { let b = ''; req.on('data', c => b += c); req.on('end', () => { posts.push(req.method + ' ' + p + ' ' + b.length); const code = mode === 'ok' ? 200 : +mode; res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(code === 200 ? '{"ok":true}' : '{"ok":false}'); }); return; }
   if (p.endsWith('/')) p += 'index.html';
   const f = path.join(root, p);
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end('nf'); return; }
@@ -30,11 +31,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   for (const [label, vp] of [['w240', { width: 240, height: 432 }], ['w360', { width: 360, height: 740 }], ['w1280', { width: 1280, height: 800 }]]) {
     const ctx = await browser.newContext({ viewport: vp, serviceWorkers: 'block' }); const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
     await page.goto('http://localhost:8801/en/', { waitUntil: 'networkidle' }); await wait(300);
-    const d = await page.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir, title: document.title, h1: document.querySelector('h1').textContent, card: document.querySelector('.card p').textContent, items: [...document.querySelectorAll('main li')].map(l => l.textContent), robots: document.querySelector('meta[name=robots]')?.content, alts: [...document.querySelectorAll('link[rel=alternate]')].map(l => l.hreflang + '=' + l.href), overflow: document.documentElement.scrollWidth > innerWidth, banner: !!document.querySelector('.draft'), btn: document.querySelector('.btn').getBoundingClientRect(), langBtn: document.querySelector('.lang').getBoundingClientRect(), nonLatin: [...document.body.innerText.matchAll(/[؀-ۿ]+/g)].map(m => m[0]) }));
+    const d = await page.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir, title: document.title, h1: document.querySelector('h1').textContent, card: document.querySelector('blockquote').textContent, here: document.querySelectorAll('.grid .card').length, steps: [...document.querySelectorAll('.steps li b')].map(l => l.textContent), robots: document.querySelector('meta[name=robots]')?.content, alts: [...document.querySelectorAll('link[rel=alternate]')].map(l => l.hreflang + '=' + l.href), overflow: document.documentElement.scrollWidth > innerWidth, banner: !!document.querySelector('.draft'), btn: document.querySelector('.btn').getBoundingClientRect(), langBtn: document.querySelector('.lang').getBoundingClientRect(), nonLatin: [...document.body.innerText.matchAll(/[؀-ۿ]+/g)].map(m => m[0]), fonts: [document.fonts.check('600 24px Cormorant'), document.fonts.check('400 16px Inter'), document.fonts.check('700 40px "Reem Kufi"')], h1font: getComputedStyle(document.querySelector('h1')).fontFamily, bodyfont: getComputedStyle(document.body).fontFamily, formH: document.querySelector('#nf button').getBoundingClientRect().height, inpH: document.querySelector('#em').getBoundingClientRect().height }));
     ok(d.lang === 'en' && d.dir === 'ltr', `[${label}] lang=en dir=ltr`);
     ok(d.title === U.meta_title.en && d.h1 === 'Tajalliyat', `[${label}] title and h1`);
     ok(d.card === T.en, `[${label}] approved definition shown word for word (from site_texts.json)`);
-    ok(d.items.length === 7 && d.items.every((t, i) => t === U['finds_' + (i + 1)].en), `[${label}] seven "what you will find" items match the unit files`);
+    ok(d.here === 8 && d.steps.length === 5 && d.steps.every((t, i) => t === U['coming_' + (i + 1) + '_title'].en), `[${label}] 8 "today" cards and 5 "coming" steps match the unit files`);
+    ok(d.fonts.every(Boolean) && d.h1font.startsWith('Cormorant') && d.bodyfont.startsWith('Inter'), `[${label}] web fonts load (Cormorant / Inter / Reem Kufi)`);
+    ok(d.formH >= 44 && d.inpH >= 44, `[${label}] form controls touch-sized`);
     ok(d.robots === 'noindex,nofollow' && d.banner, `[${label}] preview is noindex and shows the DRAFT banner`);
     ok(d.alts.includes('ar=http://localhost:8801/') === false && d.alts.some(a => a.startsWith('ar=')) && d.alts.some(a => a.startsWith('en=')) && d.alts.some(a => a.startsWith('x-default=')), `[${label}] hreflang en / ar / x-default present`);
     ok(!d.overflow, `[${label}] no horizontal overflow`);
@@ -42,6 +45,15 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     ok(d.nonLatin.every(w => ['تجليات', 'الأسماء', 'العربية'].includes(w)), `[${label}] only the brand and the language link are in Arabic`);
     await page.screenshot({ path: `${SHOTS}/${label}-en-home.png`, fullPage: label === 'w1280' });
     if (label === 'w360') {
+      const em = page.locator('#em'), msg = page.locator('#nm'); posts.length = 0;
+      await em.fill('bad'); await page.click('#nf button'); await wait(200);
+      ok((await msg.innerText()) === U.form_invalid.en && posts.length === 0, `[${label}] invalid email: message shown, nothing sent`);
+      await em.fill('a@b.co'); await page.click('#nf button'); await wait(500);
+      ok((await msg.innerText()) === U.form_ok.en && posts.length === 1 && posts[0].startsWith('POST /backend/api/subscribe.php'), `[${label}] valid email: posted to subscribe.php, confirmation message`);
+      mode = '429'; await em.fill('a@b.co'); await page.click('#nf button'); await wait(500);
+      ok((await msg.innerText()) === U.form_limit.en, `[${label}] 429 shows the rate-limit message`);
+      mode = '500'; await page.click('#nf button'); await wait(500);
+      ok((await msg.innerText()) === U.form_error.en, `[${label}] server error shows the error message`); mode = 'ok';
       await page.screenshot({ path: `${SHOTS}/${label}-en-full.png`, fullPage: true });
       await page.click('.lang'); await page.waitForLoadState('networkidle'); await wait(300);
       ok(new URL(page.url()).pathname === '/' && (await page.locator('html').getAttribute('dir')) === 'rtl', `[${label}] "العربية" link opens the Arabic home`);
