@@ -78,10 +78,11 @@ const B = 'http://localhost:8793' + PB.replace(/\/$/, '');
   // المانيفست + عدم تسرّب الإنجليزية إلى أي ملف + لا عبارات محظورة
   const man = ROOT + '/manifest.webmanifest';
   if (fs.existsSync(man)) ok(JSON.parse(fs.readFileSync(man, 'utf8')).description === texts.ar, 'manifest description = approved Arabic text');
+  // دليل الهوية (brand/) يذكر العبارة الممنوعة كمثال «لا نقول»، فلا يدخل في فحصها
   // /en/ هو المكان الوحيد المسموح فيه بالنص الإنجليزي (قرار 16-ب)
   let leak = [], bad = [];
   const norm = t => t.replace(/[ً-ٰٟـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي');
-  (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== 'pdf' && e.name !== 'videos' && !(d === ROOT && e.name === 'en')) walk(f); } else if (/\.(html|js|json|xml|txt|webmanifest|css)$/.test(e.name)) { const t = fs.readFileSync(f, 'utf8'); if (t.includes('tah-jal-lee') || t.includes("Allah's Beautiful Names in our")) leak.push(f); const n = norm(t); if (n.includes('تجلي الله') || n.includes('تجلي الذات')) bad.push(f); } } })(ROOT);
+  (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== 'pdf' && e.name !== 'videos' && !(d === ROOT && e.name === 'en')) walk(f); } else if (/\.(html|js|json|xml|txt|webmanifest|css)$/.test(e.name)) { const t = fs.readFileSync(f, 'utf8'); if (t.includes('tah-jal-lee') || t.includes("Allah's Beautiful Names in our")) leak.push(f); const n = norm(t); if (!f.startsWith(path.join(ROOT, 'brand') + path.sep) && (n.includes('تجلي الله') || n.includes('تجلي الذات'))) bad.push(f); } } })(ROOT);
   ok(leak.length === 0, 'English text appears in no published file ' + leak.join(','));
   ok(bad.length === 0, 'forbidden phrases «تجلّي الله» / «تجلّي الذات» appear in no published file ' + bad.join(','));
   await browser.close(); server.close();
