@@ -52,7 +52,7 @@ python3 "$(dirname "$0")/gen_en.py" "$OUT" ${EN_PREVIEW:+--preview}
 # صفحة الفيديو التجريبية غير المعلنة (video.html + videos/exp) من فرع video-draft: تُضاف كل بناء حتى لا يمسحها النشر
 # VIDEO_DRAFT=0 لإيقافها، VIDEO_REF لتثبيت مرجع بعينه (مثلاً commit)
 if [ "${VIDEO_DRAFT:-1}" = 1 ]; then
-  VREF="${VIDEO_REF:-origin/video-draft}"
+  VREF="${VIDEO_REF:-dc4169f}"   # المرجع الموافَق عليه؛ يُحدَّث يدوياً بعد كل موافقة (لا يدخل أي commit جديد تلقائياً)
   if git rev-parse --verify -q "$VREF" >/dev/null; then
     git archive "$VREF" video.html videos/exp | tar -x -C "$OUT"
     grep -q '^Disallow: /video.html' "$OUT/robots.txt" || printf 'Disallow: /video.html\n' >> "$OUT/robots.txt"
