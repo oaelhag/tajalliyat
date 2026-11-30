@@ -268,6 +268,7 @@ body{transition:background .35s,color .35s}
 .shwrap .shmenu button,.shwrap .shmenu a{display:flex;align-items:center;gap:10px}
 .shwrap .shmenu svg{flex:none;width:20px;height:20px;color:var(--gold-text)}
 .shwrap .shmenu{min-width:178px}
+.vids figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.vids figcaption .shwrap{margin-inline-start:auto}.split .vshare{margin-top:6px}
 .rowshare{display:flex;align-items:flex-start;gap:8px}
 .rowshare>p{flex:1;min-width:0}
 .rowshare>.shwrap{margin-top:4px}
@@ -404,7 +405,7 @@ async function makeCard(text,ref,kind,meta){
   lines.forEach((l,i)=>c.fillText(l,W/2,y0+i*lh));c.shadowBlur=0;
   if(ref){c.fillStyle='#A9B3D0';c.font='500 30px "IBM Plex Sans Arabic",system-ui,sans-serif';c.fillText(ref,W/2,meta&&meta.name?H-390:H-190);}
   if(meta&&meta.name){c.fillStyle='rgba(227,180,92,.4)';c.fillRect(W/2-60,H-345,120,3);c.fillStyle='#A9B3D0';c.font='500 30px "IBM Plex Sans Arabic",system-ui,sans-serif';c.fillText('من تدبّر اسم الله',W/2,H-295);c.fillStyle='#E3B45C';c.font='700 96px "Reem Kufi","Noto Naskh Arabic",serif';c.fillText(meta.name,W/2,H-215);}
-  c.fillStyle='rgba(227,180,92,.8)';c.font='500 26px "IBM Plex Sans Arabic",system-ui,sans-serif';c.fillText('✦  اقرأ · تأمّل · جرّب  ✦',W/2,H-120);
+  c.fillStyle='rgba(227,180,92,.8)';c.font='500 26px "IBM Plex Sans Arabic",system-ui,sans-serif';c.fillText('✦  اقرأ · تأمّل · جرّب  ✦',W/2,H-120);c.fillStyle='rgba(244,239,226,.55)';c.font='500 24px "IBM Plex Sans Arabic",system-ui,sans-serif';c.fillText('tajalliyat.com',W/2,H-78);
   return new Promise(r=>cv.toBlob(b=>r({blob:b,url:cv.toDataURL('image/png')}),'image/png'));}
 async function shareCard(text,ref,kind,meta){
   const {blob,url}=await makeCard(text,ref,kind,meta);
@@ -465,6 +466,19 @@ function shareRow(text,ref,kind,meta,mini){
   menu.classList.add('shmenu');menu.setAttribute('aria-label','خيارات المشاركة');
   const btn=h('button',{type:'button',class:'shbtn','aria-label':'مشاركة','aria-haspopup':'true','aria-expanded':'false'});btn.innerHTML=SHICON;
   const wrap=h('div',{class:'shwrap'},btn,menu);
+  btn.addEventListener('click',e=>{e.stopPropagation();const was=openShare&&openShare.wrap===wrap;closeShare();if(!was){wrap.classList.add('open');btn.setAttribute('aria-expanded','true');openShare={wrap,btn,menu};fitMenu(menu,btn);}});
+  menu.addEventListener('click',e=>{if(e.target.closest('button,a'))setTimeout(closeShare,e.target.closest('a')?0:900);});
+  return wrap;}
+const ICO_DL=ICO('<path d="M12 3.5v11m0 0l-4-4m4 4l4-4"/><path d="M5 19.5h14"/>');
+function videoShare(id,t){
+  const n=byId[id],text='فيديو قصير: '+t+(n?' — من تدبّر اسم الله '+n.plain:'')+'\n\nتجليات الأسماء\n'+SITE_URL+'n/'+id+'/';
+  const cp=h('button',{type:'button',onclick:async()=>{const ok=await copyText(text);const l=cp.querySelector('.lbl');l.textContent=ok?'تم النسخ ✓':'تعذّر النسخ';setTimeout(()=>l.textContent='نسخ الرابط',1800);}});
+  cp.innerHTML=ICO_COPY+'<span class="lbl">نسخ الرابط</span>';
+  const wa=h('a',{href:'https://wa.me/?text='+encodeURIComponent(text),target:'_blank',rel:'noopener'});wa.innerHTML=ICO_WA+'<span class="lbl">واتساب</span>';
+  const dl=h('a',{href:'videos/'+id+'.mp4',download:'tajalliyat-'+id+'.mp4'});dl.innerHTML=ICO_DL+'<span class="lbl">تنزيل الفيديو</span>';
+  const menu=h('div',{class:'share mini shmenu','aria-label':'خيارات مشاركة الفيديو'},cp,wa,dl);
+  const btn=h('button',{type:'button',class:'shbtn','aria-label':'مشاركة الفيديو','aria-haspopup':'true','aria-expanded':'false'});btn.innerHTML=SHICON;
+  const wrap=h('div',{class:'shwrap vshare'},btn,menu);
   btn.addEventListener('click',e=>{e.stopPropagation();const was=openShare&&openShare.wrap===wrap;closeShare();if(!was){wrap.classList.add('open');btn.setAttribute('aria-expanded','true');openShare={wrap,btn,menu};fitMenu(menu,btn);}});
   menu.addEventListener('click',e=>{if(e.target.closest('button,a'))setTimeout(closeShare,e.target.closest('a')?0:900);});
   return wrap;}
@@ -541,7 +555,7 @@ function nameView(id){
       h('div',{class:'prose'},h('h2',{},FOR[aud]),h('p',{},g.simple),h('p',{class:'muted'},g.deep))),
     VIDEOS[id]?h('div',{class:'split',style:'align-items:center'},
       h('video',{controls:'',preload:'none',playsinline:'',poster:`videos/${id}.jpg`,src:`videos/${id}.mp4`}),
-      h('div',{class:'prose'},h('p',{class:'eyebrow'},'فيديو قصير · أقل من دقيقة'),h('h2',{},VIDEOS[id]),h('p',{class:'muted'},'شاهد المقطع، ثم شاركه مع من تحب.'))):null,
+      h('div',{class:'prose'},h('p',{class:'eyebrow'},'فيديو قصير · أقل من دقيقة'),h('h2',{},VIDEOS[id]),h('p',{class:'muted'},'شاهد المقطع، ثم شاركه مع من تحب.'),videoShare(id,VIDEOS[id]))):null,
     h('div',{style:'display:grid;gap:14px'},
       h('div',{class:'tabs',role:'tablist'},tabBtn('tajalliyat','التجليات'),tabBtn('questions','أسئلة التأمل'),tabBtn('tasks','المهام العملية')),
       panels[tab]()),
@@ -663,7 +677,7 @@ async function signup(chv,c,t,msg){
 function videos(){fill($('#v-videos'),
   h('div',{class:'prose'},h('h1',{},'فيديوهات قصيرة'),h('p',{class:'muted'},'مقاطع قصيرة، كل مقطع أقل من دقيقة: يبدأ بسؤال، ثم آية، وينتهي بعمل واحد صغير تفعله اليوم.')),
   h('div',{class:'vids'},Object.entries(VIDEOS).map(([id,t])=>h('figure',{},h('video',{controls:'',preload:'none',playsinline:'',poster:`videos/${id}.jpg`,src:`videos/${id}.mp4`}),
-    h('figcaption',{},h('b',{},byId[id].plain),' · ',t)))),
+    h('figcaption',{},h('b',{},byId[id].plain),' · ',t,videoShare(id,t))))),
   h('p',{class:'muted small'},'ستُضاف فيديوهات بقية الأسماء تباعاً.'));}
 
 /* ── feelings ──────────────────────────── */
