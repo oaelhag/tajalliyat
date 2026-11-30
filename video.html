@@ -51,11 +51,13 @@ canvas{width:100%;height:100%;display:block}
   <button id="play">▶ معاينة</button>
   <button id="rec" class="sec">⬇ سجّل وحمّل</button>
 </div>
+<div id="warn" style="display:none;background:#3a2a14;color:#f3dcae;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.8;max-width:460px;margin:8px 0"></div>
 <div id="status"></div>
+<div id="diag" style="color:#7d8799;font-size:11px;margin-top:6px;direction:ltr"></div>
 <div id="result"></div>
 
 <script src="data.js"></script>
-<script type="importmap">{"imports":{"mediabunny":"./assets/lib/mediabunny.min.js","@mediabunny/aac-encoder":"./assets/lib/mediabunny-aac-encoder.min.js"}}</script>
+
 <script>
 const PAIRS=[
   {feel:'anxious', clip:'wakil',  name:'wakil',  act:2},
@@ -75,7 +77,8 @@ const $=id=>document.getElementById(id);
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const INTRO=5,AYAH=6,ACT=5,END=3;
 const OW=720,OH=1280,FPS=30; // مقاس التصدير (يناسب واتساب)
-let cur=0,run=null,clipData={};
+let cur=0,run=null,clipData={},LITE=false;
+function setScale(sc){cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);cx.setTransform(sc,0,0,sc,0,0)}
 const S={who:'me',g:'m',name:''};
 // دعاء الغير: صياغتنا (مسودة للمراجع الشرعي، القسم ج-٣ في video_text_review.md)
 const OTHER_DUA={
@@ -130,7 +133,7 @@ function textBlock(text,font,cy,lh,color,alpha,maxW,dir){
   const y0=cy-(L.length-1)*lh/2;
   cx.save();cx.globalAlpha=Math.max(0,Math.min(1,alpha));cx.fillStyle=color;
   cx.font=font;cx.direction=dir||'rtl';cx.textAlign='center';cx.textBaseline='middle';
-  cx.shadowColor='#0009';cx.shadowBlur=18;
+  if(!LITE){cx.shadowColor='#0009';cx.shadowBlur=18}
   L.forEach((l,i)=>cx.fillText(l,W/2,y0+i*lh));
   cx.restore();
 }
@@ -139,16 +142,16 @@ function background(t,hue){
   const [c1,c2,gl]=HUE[hue]||HUE.gold;
   const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,c1);g.addColorStop(1,c2);
   cx.fillStyle=g;cx.fillRect(0,0,W,H);
-  for(let k=0;k<4;k++){
+  for(let k=LITE?2:0;k<4;k++){
     cx.beginPath();cx.moveTo(0,H);
     const base=H*(.70+k*.07),amp=26+k*10,sp=.35+k*.12,ph=k*1.7;
-    for(let x=0;x<=W;x+=24){cx.lineTo(x,base+Math.sin(x/190+t*sp+ph)*amp+Math.sin(x/90+t*sp*1.6)*amp*.35)}
+    for(let x=0;x<=W;x+=(LITE?60:24)){cx.lineTo(x,base+Math.sin(x/190+t*sp+ph)*amp+Math.sin(x/90+t*sp*1.6)*amp*.35)}
     cx.lineTo(W,H);cx.closePath();cx.fillStyle=gl;cx.globalAlpha=.07+k*.02;cx.fill();cx.globalAlpha=1;
   }
   const r=cx.createRadialGradient(W/2,H*.34,40,W/2,H*.34,760);
   r.addColorStop(0,gl+'55');r.addColorStop(1,gl+'00');cx.fillStyle=r;cx.fillRect(0,0,W,H);
   cx.fillStyle=gl;
-  for(let i=0;i<26;i++){
+  for(let i=0;i<(LITE?8:26);i++){
     const x=(i*397%W),y=(H-((i*211+t*(14+i%5*5))%H)),s=2+(i%3);
     cx.globalAlpha=.10+((i%4)*.04);cx.beginPath();cx.arc(x,y,s,0,7);cx.fill();
   }
@@ -267,13 +270,13 @@ async function preview(){
   raf=requestAnimationFrame(loop);
 }
 /* ---- تصدير MP4 (H.264 + AAC) بلا زمن حقيقي ---- */
-const canMp4=()=>!!(window.VideoEncoder&&window.AudioBuffer&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap'));
+const canMp4=()=>!!(window.VideoEncoder&&window.AudioBuffer&&window.OfflineAudioContext);
 let MBp=null;
 function loadMB(){
   return MBp||(MBp=(async()=>{
-    const MB=await import('mediabunny');
+    const MB=await import('./assets/lib/mediabunny.min.js');
     // الواتساب يحتاج AAC. لو المتصفح لا يدعمه نستخدم مرمِّز WASM
-    if(!(await MB.canEncodeAudio('aac'))){const X=await import('@mediabunny/aac-encoder');X.registerAacEncoder()}
+    if(!(await MB.canEncodeAudio('aac'))){const X=await import('./assets/lib/mediabunny-aac-encoder.min.js');X.registerAacEncoder()}
     return MB;
   })());
 }
@@ -313,7 +316,7 @@ async function exportMp4(){
     await output.finalize();
     showResult(new Blob([output.target.buffer],{type:'video/mp4'}),'mp4',P,'');
   }catch(e){
-    if(e&&e.message!=='cancel'){console.error(e);window.__err=String(e&&e.stack||e);$('status').textContent='تعذّر تصدير MP4 على هذا المتصفح، سأسجّل مباشرة بدلاً منه (قد لا يقبله واتساب)…';await new Promise(r=>setTimeout(r,1500));run=null;return recordLive()}
+    if(e&&e.message!=='cancel'){console.error(e);window.__err=String(e&&e.stack||e);$('diag').textContent+=' | MP4 error: '+String(e&&e.message||e).slice(0,120);$('status').textContent='تعذّر تصدير MP4 على هذا المتصفح، سأسجّل مباشرة بدلاً منه (قد لا يقبله واتساب)…';await new Promise(r=>setTimeout(r,1500));run=null;return recordLive()}
   }
   run=null;$('rec').disabled=false;$('play').disabled=false;
 }
@@ -326,13 +329,14 @@ async function recordLive(){
   const [buf,wbuf]=await loadAudio(AC,clip);
   const dest=AC.createMediaStreamDestination();
   const t0=AC.currentTime+.15,nodes=mix(AC,[AC.destination,dest],buf,wbuf,t0,tl);
-  const st=cv.captureStream(30);dest.stream.getAudioTracks().forEach(t=>st.addTrack(t));
+  LITE=true;setScale(.5);
+  const st=cv.captureStream(24);dest.stream.getAudioTracks().forEach(t=>st.addTrack(t));
   const mime=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
-  const rec=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:2.5e6}:{}),chunks=[];
+  const rec=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:1.5e6}:{}),chunks=[];
   rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   let raf=0,dead=false;
   const done=new Promise(res=>{rec.onstop=res;run={cancel(){dead=true;cancelAnimationFrame(raf);nodes.forEach(n=>{try{n.stop()}catch(e){}});try{rec.state!=='inactive'&&rec.stop()}catch(e){};res()}}});
-  $('rec').disabled=true;$('play').disabled=true;rec.start(500);
+  $('rec').disabled=true;$('play').disabled=false;$('play').textContent='■ إيقاف';$('play').onclick=()=>stop();rec.start(500);
   const loop=()=>{
     if(dead)return;
     const t=Math.max(0,AC.currentTime-t0);frame(t,P,clip,tl);
@@ -341,7 +345,7 @@ async function recordLive(){
     raf=requestAnimationFrame(loop);
   };
   raf=requestAnimationFrame(loop);
-  await done;AC.close();run=null;$('rec').disabled=false;$('play').disabled=false;
+  await done;AC.close();run=null;LITE=false;setScale(1);await drawStill();$('rec').disabled=false;$('play').disabled=false;$('play').textContent='▶ معاينة';$('play').onclick=()=>preview();
   if(!dead&&chunks.length){
     const type=(rec.mimeType||mime||'video/webm').split(';')[0];
     showResult(new Blob(chunks,{type}),type.includes('mp4')?'mp4':'webm',P,' (تسجيل مباشر؛ قد لا يقبله واتساب)');
@@ -373,6 +377,14 @@ $('gseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   $('result').style.display='none';drawStill();
 });
 $('pname').addEventListener('input',e=>{S.name=e.target.value;if(!run)drawStill()});
+(function(){
+  const m=/(?:Chrome|CriOS)\/(\d+)/.exec(navigator.userAgent),v=m?+m[1]:0;
+  $('diag').textContent=(m?'Chrome '+v:navigator.userAgent.slice(0,60))+' | WebCodecs: '+(window.VideoEncoder?'yes':'no')+' | MediaRecorder: '+(window.MediaRecorder?'yes':'no');
+  if(!canMp4()){
+    const w=$('warn');w.style.display='block';
+    w.textContent='متصفحك قديم ولا يدعم تصدير MP4 المناسب لواتساب. حدّث Chrome (الإصدار 94 أو أحدث) أو افتح الصفحة على متصفح أحدث. يمكنك الآن استخدام «سجّل وحمّل» بوضع مبسّط، وقد يخرج الملف بصيغة WebM لا يقبلها واتساب.';
+  }
+})();
 buildButtons();drawStill();
 </script>
 </body>
