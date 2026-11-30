@@ -294,7 +294,11 @@ function loadMB(){
   return MBp||(MBp=(async()=>{
     const MB=await import('./assets/lib/mediabunny.min.js');
     // الواتساب يحتاج AAC. لو المتصفح لا يدعمه نستخدم مرمِّز WASM
-    if(!(await MB.canEncodeAudio('aac'))){const X=await import('./assets/lib/mediabunny-aac-encoder.min.js');X.registerAacEncoder()}
+    if(!(await MB.canEncodeAudio('aac'))){let X;try{X=await import('./assets/lib/mediabunny-aac-encoder.min.js?v=2')}catch(e){
+        /* نسخة قديمة من المكتبة تستورد "mediabunny" بالاسم: نصلّح المسار ونحمّلها من blob */
+        const base=new URL('./assets/lib/mediabunny.min.js',location.href).href,src=(await (await fetch('./assets/lib/mediabunny-aac-encoder.min.js?v=2')).text()).replace(/from\s*["']mediabunny["']/g,'from"'+base+'"');
+        X=await import(URL.createObjectURL(new Blob([src],{type:'text/javascript'})))}
+      X.registerAacEncoder()}
     return MB;
   })());
 }
