@@ -7,6 +7,12 @@
 <title>فيديو تجريبي — تجليات الأسماء</title>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
+@font-face{font-family:"Cairo";font-weight:500;font-display:swap;src:url(assets/fonts/cairo-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Cairo";font-weight:500;font-display:swap;src:url(assets/fonts/cairo-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Cairo";font-weight:600;font-display:swap;src:url(assets/fonts/cairo-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Cairo";font-weight:600;font-display:swap;src:url(assets/fonts/cairo-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Poppins";font-weight:400;font-display:swap;src:url(assets/fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:500;font-display:swap;src:url(assets/fonts/poppins-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
@@ -186,7 +192,7 @@ function frame(t,P,clip,tl){
   if(al>0){
     textBlock(a.name,'700 220px "Reem Kufi"',H*.26,200,GOLD,al,950);
     textBlock(a.tagline,'400 46px "IBM Plex Sans Arabic"',H*.38,80,SOFT,al*.9,860);
-    const lt=t-tl.intro,EN='500 46px Inter,Arial,sans-serif',AR='600 58px "Noto Naskh Arabic"';
+    const lt=t-tl.intro,EN='500 44px Poppins,Arial,sans-serif',AR='600 56px Cairo,"Noto Naskh Arabic"';
     clip.lines.forEach((l,i)=>{
       // افتتاحية الاسم المغنّاة بالعربي (مثل «يا وَلِيّ») قبل السطر الإنجليزي: تملأ الفراغ بين الأسطر
       if(l.ar){
@@ -241,7 +247,7 @@ async function drawStill(){
   $('status').textContent='مدة الفيديو ≈ '+Math.round(tl.total)+' ث';
 }
 function fontsReady(){
-  return Promise.all(['700 40px "Reem Kufi"','400 40px "Amiri Quran"','500 30px "IBM Plex Sans Arabic"','600 30px "Noto Naskh Arabic"','500 30px Inter'].map(f=>document.fonts.load(f,'تجليات Ya Allah'))).catch(()=>{});
+  return Promise.all(['700 40px "Reem Kufi"','400 40px "Amiri Quran"','500 30px "IBM Plex Sans Arabic"','600 30px "Noto Naskh Arabic"','500 30px Inter','500 30px Poppins','600 30px Cairo'].map(f=>document.fonts.load(f,'تجليات Ya Allah'))).catch(()=>{});
 }
 /* ---- الصوت: نشيد + موج البحر (يُستخدم في المعاينة والتصدير) ---- */
 async function loadAudio(ctx,clip){
@@ -334,7 +340,9 @@ async function exportMp4(){
       const tc=new (window.AudioContext||window.webkitAudioContext)(),ab=await tc.decodeAudioData(await blob.arrayBuffer());
       const r=rmsOf(ab);chk=r>.002?'صوت الملف موجود ✓':'صوت الملف صامت ✗';diag('pcm rms '+rms.toFixed(4)+' | file audio rms '+r.toFixed(4));tc.close();
     }catch(e){diag('pcm rms '+rms.toFixed(4)+' | تعذّر فحص صوت الملف: '+String(e&&e.message||e).slice(0,60))}
-    showResult(blob,'mp4',P,chk?' · '+chk:'');
+    const dur=await probeDuration(blob);let dnote='';
+    if(isFinite(dur)){diag('pcm rms '+rms.toFixed(4)+' | duration '+dur.toFixed(1)+'/'+tl.total.toFixed(1));if(dur<tl.total-2)dnote=' · ⚠ المدة '+Math.round(dur)+' ث أقل من المتوقع '+Math.round(tl.total)+' ث، جرّب «تسجيل مباشر» أدناه'}
+    showResult(blob,'mp4',P,(chk?' · '+chk:'')+dnote);
   }catch(e){
     if(e&&e.message!=='cancel'){console.error(e);window.__err=String(e&&e.stack||e);diag('MP4 error: '+String(e&&e.message||e).slice(0,120));$('status').textContent='تعذّر تصدير MP4 على هذا المتصفح، سأسجّل مباشرة بدلاً منه (قد لا يقبله واتساب)…';await new Promise(r=>setTimeout(r,1500));run=null;return recordLive()}
   }
@@ -371,6 +379,7 @@ async function recordLive(){
     showResult(new Blob(chunks,{type}),type.includes('mp4')?'mp4':'webm',P,' (تسجيل مباشر؛ قد لا يقبله واتساب)');
   }
 }
+function probeDuration(blob){return new Promise(res=>{const v=document.createElement('video'),u=URL.createObjectURL(blob);v.preload='metadata';v.muted=true;v.onloadedmetadata=()=>{res(v.duration);URL.revokeObjectURL(u)};v.onerror=()=>res(NaN);v.src=u;setTimeout(()=>res(NaN),6000)})}
 function showResult(blob,ext,P,note){
   const type=ext==='mp4'?'video/mp4':'video/webm',url=URL.createObjectURL(blob),name='tajalli-'+P.p.name+'.'+ext;
   const R=$('result');R.style.display='flex';
@@ -380,6 +389,8 @@ function showResult(blob,ext,P,note){
     const b=document.createElement('button');b.className='sec';b.textContent='مشاركة (واتساب…)';
     b.onclick=()=>navigator.share({files:[f]}).catch(()=>{});R.querySelector('.bar').appendChild(b);
   }
+  const alt=document.createElement('button');alt.className='sec';alt.textContent='الفيديو قصير أو فيه مشكلة؟ سجّل مباشرة';alt.onclick=()=>{$('result').style.display='none';recordLive()};
+  if(ext==='mp4')R.appendChild(alt);
   $('status').textContent='تم. الحجم '+(blob.size/1048576).toFixed(1)+' م.ب'+(note||'');
   window.__last={size:blob.size,ext,note};
 }
