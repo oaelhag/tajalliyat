@@ -44,7 +44,7 @@ canvas{width:100%;height:100%;display:block}
   <div class="seg" id="who"><button data-who="me" aria-pressed="true">الفيديو لي</button><button data-who="other" aria-pressed="false">لغيري</button></div>
   <input id="pname" type="text" maxlength="24" autocomplete="off" placeholder="الاسم الذي يظهر في الفيديو (اختياري)" aria-label="الاسم">
   <div class="seg" id="gseg" style="display:none"><button data-g="m" aria-pressed="true">مذكر</button><button data-g="f" aria-pressed="false">مؤنث</button></div>
-  <small>الاسم يُكتب على جهازك فقط ولا يُرسَل لأي مكان.</small>
+  <small>الاسم يُكتب على جهازك فقط ولا يُرسَل لأي مكان. على آيفون: ألغِ وضع الصامت (المفتاح الجانبي) وارفع الصوت قبل المعاينة.</small>
 </div>
 <div class="stage"><canvas id="cv" width="1080" height="1920"></canvas></div>
 <div class="bar">
@@ -80,6 +80,11 @@ const OW=720,OH=1280,FPS=30; // مقاس التصدير (يناسب واتساب
 let cur=0,run=null,clipData={},LITE=false;
 function setScale(sc){cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);cx.setTransform(sc,0,0,sc,0,0)}
 const S={who:'me',g:'m',name:''};
+// iOS: يجب إنشاء AudioContext داخل ضغطة المستخدم مباشرة، ويجب تفعيل وضع التشغيل كي لا يكتمه مفتاح الصامت
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+function newAC(){const A=window.AudioContext||window.webkitAudioContext,ac=new A();try{ac.resume()}catch(e){}return ac}
+function diag(t){const d=$('diag');d.textContent=(d.dataset.base||'')+' | '+t;d.dataset.keep=d.textContent}
+function rmsOf(buf){let s=0,n=0;for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<d.length;i+=17){s+=d[i]*d[i];n++}}return Math.sqrt(s/Math.max(n,1))}
 // دعاء الغير: صياغتنا (مسودة للمراجع الشرعي، القسم ج-٣ في video_text_review.md)
 const OTHER_DUA={
   anxious:{m:'اللهم اربط على قلبه، وأنزل عليه سكينتك، واكفِه ما أهمّه.',f:'اللهم اربط على قلبها، وأنزل عليها سكينتك، واكفِها ما أهمّها.'},
@@ -252,9 +257,9 @@ function mix(ctx,outs,buf,wbuf,t0,tl){
 /* ---- معاينة مباشرة ---- */
 function stop(){if(run){run.cancel();run=null}$('play').textContent='▶ معاينة';$('play').onclick=()=>preview();$('rec').disabled=false;$('play').disabled=false}
 async function preview(){
-  stop();await fontsReady();
+  stop();const AC=newAC();await fontsReady();
   const P=pair(cur),clip=await loadClip(P.p.clip),tl=makeTL(P,clip);
-  const AC=new (window.AudioContext||window.webkitAudioContext)();await AC.resume();
+  await AC.resume();
   const [buf,wbuf]=await loadAudio(AC,clip);
   const t0=AC.currentTime+.15,nodes=mix(AC,[AC.destination],buf,wbuf,t0,tl);
   let raf=0,dead=false;
@@ -292,6 +297,8 @@ async function exportMp4(){
     const [buf,wbuf]=await loadAudio(OC,clip);
     mix(OC,[OC.destination],buf,wbuf,0,tl);
     const pcm=await OC.startRendering();
+    const rms=rmsOf(pcm);diag('pcm rms '+rms.toFixed(4));
+    if(rms<.002)throw new Error('الصوت المركَّب فارغ');
     const budget=13.5e6*8,abps=96000,vbps=Math.max(8e5,Math.min(3e6,Math.floor(budget/tl.total)-abps));
     if(!(await MB.canEncodeVideo('avc',{width:OW,height:OH,bitrate:vbps})))throw new Error('H264');
     const out=document.createElement('canvas');out.width=OW;out.height=OH;const ox=out.getContext('2d');
@@ -314,18 +321,25 @@ async function exportMp4(){
     }
     while(aPos<L.length){const n=Math.min(SR,L.length-aPos);const ab=new AudioBuffer({length:n,numberOfChannels:2,sampleRate:SR});ab.copyToChannel(L.subarray(aPos,aPos+n),0);ab.copyToChannel(R.subarray(aPos,aPos+n),1);await as.add(ab);aPos+=n}
     await output.finalize();
-    showResult(new Blob([output.target.buffer],{type:'video/mp4'}),'mp4',P,'');
+    const blob=new Blob([output.target.buffer],{type:'video/mp4'});
+    // فحص من الطرف إلى الطرف: نفكّ صوت الملف الناتج ونقيسه على نفس الجهاز
+    let chk='';
+    try{
+      const tc=new (window.AudioContext||window.webkitAudioContext)(),ab=await tc.decodeAudioData(await blob.arrayBuffer());
+      const r=rmsOf(ab);chk=r>.002?'صوت الملف موجود ✓':'صوت الملف صامت ✗';diag('pcm rms '+rms.toFixed(4)+' | file audio rms '+r.toFixed(4));tc.close();
+    }catch(e){diag('pcm rms '+rms.toFixed(4)+' | تعذّر فحص صوت الملف: '+String(e&&e.message||e).slice(0,60))}
+    showResult(blob,'mp4',P,chk?' · '+chk:'');
   }catch(e){
-    if(e&&e.message!=='cancel'){console.error(e);window.__err=String(e&&e.stack||e);$('diag').textContent+=' | MP4 error: '+String(e&&e.message||e).slice(0,120);$('status').textContent='تعذّر تصدير MP4 على هذا المتصفح، سأسجّل مباشرة بدلاً منه (قد لا يقبله واتساب)…';await new Promise(r=>setTimeout(r,1500));run=null;return recordLive()}
+    if(e&&e.message!=='cancel'){console.error(e);window.__err=String(e&&e.stack||e);diag('MP4 error: '+String(e&&e.message||e).slice(0,120));$('status').textContent='تعذّر تصدير MP4 على هذا المتصفح، سأسجّل مباشرة بدلاً منه (قد لا يقبله واتساب)…';await new Promise(r=>setTimeout(r,1500));run=null;return recordLive()}
   }
   run=null;$('rec').disabled=false;$('play').disabled=false;
 }
 /* ---- تسجيل مباشر (احتياطي) ---- */
 async function recordLive(){
-  stop();await fontsReady();
+  stop();const AC=newAC();await fontsReady();
   const P=pair(cur),clip=await loadClip(P.p.clip),tl=makeTL(P,clip);
   if(!window.MediaRecorder){$('status').textContent='متصفحك لا يدعم التسجيل. جرّب Chrome أو Safari حديث.';$('rec').disabled=false;$('play').disabled=false;return}
-  const AC=new (window.AudioContext||window.webkitAudioContext)();await AC.resume();
+  await AC.resume();
   const [buf,wbuf]=await loadAudio(AC,clip);
   const dest=AC.createMediaStreamDestination();
   const t0=AC.currentTime+.15,nodes=mix(AC,[AC.destination,dest],buf,wbuf,t0,tl);
@@ -379,7 +393,8 @@ $('gseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
 $('pname').addEventListener('input',e=>{S.name=e.target.value;if(!run)drawStill()});
 (function(){
   const m=/(?:Chrome|CriOS)\/(\d+)/.exec(navigator.userAgent),v=m?+m[1]:0;
-  $('diag').textContent=(m?'Chrome '+v:navigator.userAgent.slice(0,60))+' | WebCodecs: '+(window.VideoEncoder?'yes':'no')+' | MediaRecorder: '+(window.MediaRecorder?'yes':'no');
+  $('diag').dataset.base=(m?'Chrome '+v:navigator.userAgent.slice(0,70))+' | WebCodecs: '+(window.VideoEncoder?'yes':'no')+' | AudioEncoder: '+(window.AudioEncoder?'yes':'no');
+  $('diag').textContent=(m?'Chrome '+v:navigator.userAgent.slice(0,70))+' | WebCodecs: '+(window.VideoEncoder?'yes':'no')+' | MediaRecorder: '+(window.MediaRecorder?'yes':'no');
   if(!canMp4()){
     const w=$('warn');w.style.display='block';
     w.textContent='متصفحك قديم ولا يدعم تصدير MP4 المناسب لواتساب. حدّث Chrome (الإصدار 94 أو أحدث) أو افتح الصفحة على متصفح أحدث. يمكنك الآن استخدام «سجّل وحمّل» بوضع مبسّط، وقد يخرج الملف بصيغة WebM لا يقبلها واتساب.';
