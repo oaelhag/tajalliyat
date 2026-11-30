@@ -36,6 +36,10 @@ canvas{width:100%;height:100%;display:block}
 .seg{display:flex;gap:8px}
 .seg button{flex:1;background:#18202f;color:var(--ink);border:1px solid #2c3750;border-radius:12px;padding:10px 4px;font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{border-color:var(--gold);background:#222c40}
+.adv{border:1px solid #2c3750;border-radius:12px;padding:8px 12px;background:#121a28}
+.adv summary{cursor:pointer;font:600 15px "IBM Plex Sans Arabic",sans-serif;color:var(--gold)}
+.adv .lbl{display:block;color:var(--soft);font-size:13px;margin:12px 0 6px}
+.adv .seg{flex-wrap:wrap}.adv .seg button{font-size:14px;min-width:30%}
 .opts input{background:#18202f;color:var(--ink);border:1px solid #2c3750;border-radius:12px;padding:11px 12px;font:500 16px "IBM Plex Sans Arabic",sans-serif;width:100%}
 .opts small{color:var(--soft);font-size:12px;line-height:1.7}
 #status{color:var(--soft);font-size:14px;min-height:22px;text-align:center}
@@ -51,6 +55,16 @@ canvas{width:100%;height:100%;display:block}
   <div class="seg" id="who"><button data-who="me" aria-pressed="true">الفيديو لي</button><button data-who="other" aria-pressed="false">لغيري</button></div>
   <input id="pname" type="text" maxlength="24" autocomplete="off" placeholder="الاسم الذي يظهر في الفيديو (اختياري)" aria-label="الاسم">
   <div class="seg" id="gseg" style="display:none"><button data-g="m" aria-pressed="true">مذكر</button><button data-g="f" aria-pressed="false">مؤنث</button></div>
+  <details class="adv" id="adv"><summary>خيارات متقدمة</summary>
+    <span class="lbl">١. الجودة</span>
+    <div class="seg" data-opt="q"><button data-v="low" aria-pressed="false">خفيفة · 540p</button><button data-v="mid" aria-pressed="true">عادية · 720p</button><button data-v="high" aria-pressed="false">عالية · 1080p</button></div>
+    <small>العادية مناسبة لواتساب (حوالي 4 م.ب). العالية حجمها أكبر وقد لا يقبلها واتساب. لو جهازك لا يدعم مقاساً تنزل الصفحة تلقائياً لمقاس أصغر.</small>
+    <span class="lbl">٢. الخلفية</span>
+    <div class="seg" data-opt="bg"><button data-v="auto" aria-pressed="true">حسب الشعور</button><button data-v="lapis" aria-pressed="false">ليل أزرق</button><button data-v="gold" aria-pressed="false">ذهبي دافئ</button><button data-v="green" aria-pressed="false">أخضر</button><button data-v="dark" aria-pressed="false">داكن هادئ</button></div>
+    <span class="lbl">٣. لغة الرسالة</span>
+    <div class="seg" data-opt="lang"><button data-v="ar" aria-pressed="true">العربية</button><button data-v="en" aria-pressed="false">English</button></div>
+    <small>الإنجليزية تشمل الرسالة والآية (مع ترجمتها) والدعاء وسطر «اليوم». الترجمات مسودة للمراجع الشرعي. سطور النشيد تبقى كما هي.</small>
+  </details>
   <small>الاسم يُكتب على جهازك فقط ولا يُرسَل لأي مكان. على آيفون: ألغِ وضع الصامت (المفتاح الجانبي) وارفع الصوت قبل المعاينة.</small>
 </div>
 <div class="stage"><canvas id="cv" width="1080" height="1920"></canvas></div>
@@ -77,41 +91,73 @@ const FILE={wakil:'wakil',wali:'wali',rauf:'rauf',shakur:'shakur'};
 const HUE={ // [أعلى، أسفل، توهّج]
   gold:['#1a1a2e','#2c2416','#d9b46a'],
   lapis:['#0b1630','#14304f','#6fa3d9'],
-  green:['#0c2018','#17382a','#7fc79a']
+  green:['#0c2018','#17382a','#7fc79a'],
+  dark:['#07080d','#12141b','#8e97aa']
 };
 const W=1080,H=1920,cv=document.getElementById('cv'),cx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const INTRO=5,AYAH=6,ACT=5,END=3;
-let OW=720,OH=1280;const FPS=30; // مقاس التصدير (يناسب واتساب)
+let OW=720,OH=1280;const FPS=30,QS={low:[[540,960],[480,854],[360,640]],mid:[[720,1280],[540,960],[480,854],[360,640]],high:[[1080,1920],[720,1280],[540,960],[480,854],[360,640]]}; // مقاس التصدير (يناسب واتساب)
 let cur=0,run=null,clipData={},LITE=false;
 function setScale(sc){cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);cx.setTransform(sc,0,0,sc,0,0)}
-const S={who:'me',g:'m',name:''};
+const S={who:'me',g:'m',name:'',q:'mid',bg:'auto',lang:'ar'};
 // iOS: يجب إنشاء AudioContext داخل ضغطة المستخدم مباشرة، ويجب تفعيل وضع التشغيل كي لا يكتمه مفتاح الصامت
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function newAC(){const A=window.AudioContext||window.webkitAudioContext,ac=new A();try{ac.resume()}catch(e){}return ac}
 function diag(t){const d=$('diag');d.textContent=(d.dataset.base||'')+' | '+t;d.dataset.keep=d.textContent}
 function rmsOf(buf){let s=0,n=0;for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<d.length;i+=17){s+=d[i]*d[i];n++}}return Math.sqrt(s/Math.max(n,1))}
 // دعاء الغير: صياغتنا (مسودة للمراجع الشرعي، القسم ج-٣ في video_text_review.md)
+// النسخة الإنجليزية للرسالة (ترجماتنا، مسودة للمراجع الشرعي)
+const EN={
+ anxious:{label:'Anxious',open:'Anxiety lives in the future, and Allah is already there before you.',
+  message:'When Ibrahim, peace be upon him, was thrown into the fire, he said: “Allah is enough for me, and He is the best Disposer of affairs.” Trust does not mean leaving the means. It means doing what is in your hands and placing the rest with the One who is never unable.',
+  ayahTr:'And whoever relies upon Allah, He is sufficient for him.',surah:'Surah At-Talaq, verse 3',
+  dua:'Allah is sufficient for us, and He is the best Disposer of affairs.',src:'Said by Ibrahim when he was thrown into the fire, and by the Prophet ﷺ. Narrated by al-Bukhari (4563)',
+  act:'Say “Allah is enough for me, and He is the best Disposer of affairs” seven times, meaning every word.',
+  other:{m:'O Allah, strengthen his heart, send down Your tranquility upon him, and spare him what worries him.',f:'O Allah, strengthen her heart, send down Your tranquility upon her, and spare her what worries her.'}},
+ lonely:{label:'Lonely',open:'People may be absent, but Allah is nearer to you than anyone.',
+  message:'Allah did not say, “Tell them I am near.” He said directly: “I am near.” There is no intermediary between you and Him, no appointment, and no waiting.',
+  ayahTr:'When My servants ask you about Me, indeed I am near. I respond to the call of the caller when he calls upon Me.',surah:'Surah Al-Baqarah, verse 186',
+  dua:'I am as My servant expects of Me, and I am with him when he remembers Me.',src:'Hadith Qudsi. Narrated by al-Bukhari (7405) and Muslim (2675)',
+  act:'Speak to Allah now in a low voice, as if talking to the person closest to you.',
+  other:{m:'O Allah, be his Protector and Helper, and comfort the loneliness of his heart.',f:'O Allah, be her Protector and Helper, and comfort the loneliness of her heart.'}},
+ tired:{label:'Tired',open:'The tiredness no one sees, Ash-Shakur sees.',
+  message:'Even the thorn that pricks you is not wasted. Every hardship you endure patiently is kept, becomes an expiation, and is appreciated.',
+  ayahTr:'Indeed, with hardship comes ease.',surah:'Surah Ash-Sharh, verse 5',
+  dua:'No fatigue, illness, worry, sorrow, harm or distress befalls a Muslim, even the prick of a thorn, except that Allah expiates some of his sins by it.',src:'Narrated by al-Bukhari (5641) and Muslim (2573)',
+  act:'Say “There is no power and no strength except with Allah”, a treasure from the treasures of Paradise (al-Bukhari 6384).',
+  other:{m:'O Allah, grant him rest in his body, peace in his heart, and help him in his affairs.',f:'O Allah, grant her rest in her body, peace in her heart, and help her in her affairs.'}},
+ grateful:{label:'Grateful',open:'Alhamdulillah. This very moment is a blessing. Do not let it pass.',
+  message:'Gratitude does not only preserve a blessing, it increases it. And Allah, Ash-Shakur, appreciates your thanks.',
+  ayahTr:'If you are grateful, I will surely increase you.',surah:'Surah Ibrahim, verse 7',
+  dua:'O Allah, help me to remember You, to thank You, and to worship You well.',src:"Narrated by Abu Dawud (1522) and an-Nasa'i",
+  act:'Prostrate in gratitude now.',
+  other:{m:'O Allah, help him to remember You, thank You, and worship You well, and increase him from Your bounty.',f:'O Allah, help her to remember You, thank You, and worship You well, and increase her from Your bounty.'}}
+};
+const EN_TAG={wakil:'You do what is in your hands, and leave the rest with the One who is never unable.',wali:'He takes charge of you: He protects you, manages your affairs, and takes your hand toward the light.',rauf:'He is mindful of your weakness and does not burden you beyond your capacity.',shakur:'No good is lost with Him, however small.'};
+const PF=(w,px)=>w+' '+px+'px Poppins,Arial,sans-serif';
 const OTHER_DUA={
   anxious:{m:'اللهم اربط على قلبه، وأنزل عليه سكينتك، واكفِه ما أهمّه.',f:'اللهم اربط على قلبها، وأنزل عليها سكينتك، واكفِها ما أهمّها.'},
   lonely:{m:'اللهم كن له وليًّا ونصيرًا، وآنس وحشة قلبه.',f:'اللهم كن لها وليًّا ونصيرًا، وآنس وحشة قلبها.'},
   tired:{m:'اللهم ارزقه راحةً في جسده، وسكينةً في قلبه، وأعنه على أمره.',f:'اللهم ارزقها راحةً في جسدها، وسكينةً في قلبها، وأعنها على أمرها.'},
   grateful:{m:'اللهم أعنه على ذكرك وشكرك وحسن عبادتك، وزده من فضلك.',f:'اللهم أعنها على ذكرك وشكرك وحسن عبادتك، وزدها من فضلك.'}
 };
-const EXTRA_OTHER='رسالة من قلبٍ يتمنّى لك الطمأنينة.';
+const EXTRA_OTHER='رسالة من قلبٍ يتمنّى لك الطمأنينة.',EXTRA_OTHER_EN='A message from a heart that wishes you peace.';
 function greeting(){
   const n=S.name.trim();
+  if(S.lang==='en')return S.who==='me'?(n?'Dear '+n+',':''):(n?'To '+n+',':'To someone I love,');
   return S.who==='me'?(n?'يا '+n+'،':''):(n?'إلى '+n+'،':'إلى من أحبّ،');
 }
 
 function pair(i){
   const p=PAIRS[i],f=FEEL.find(x=>x.id===p.feel),a=ASMA.find(x=>x.id===p.name);
   const other=S.who==='other';
-  return {p,f,a,
-    duaText:other?OTHER_DUA[f.id][S.g]:f.dua.text,
-    duaSrc:other?'صياغة تجريبية بحسب الحالة':f.dua.src,
-    act:other?null:f.now[p.act].replace(/^قل:\s*/,'')};
+  const e=S.lang==='en'?EN[f.id]:null;
+  return {p,f,a,e,
+    duaText:e?(other?e.other[S.g]:e.dua):(other?OTHER_DUA[f.id][S.g]:f.dua.text),
+    duaSrc:e?(other?'A draft wording for this situation':e.src):(other?'صياغة تجريبية بحسب الحالة':f.dua.src),
+    act:other?null:(e?e.act:f.now[p.act].replace(/^قل:\s*/,''))};
 }
 function buildButtons(){
   const el=$('feels');
@@ -173,26 +219,27 @@ const GOLD='#e4c27c',INK='#f6efdf',SOFT='#cfc7b4';
 const words=t=>t.trim().split(/\s+/).length;
 const readSecs=t=>Math.max(5,Math.round((2+words(t)*.42)*2)/2);
 function makeTL(P,clip){
-  const intro=INTRO+(S.who==='other'?2:0),nEnd=intro+clip.duration,mEnd=nEnd+readSecs(P.f.message),aEnd=mEnd+AYAH,
+  const intro=INTRO+(S.who==='other'?2:0),nEnd=intro+clip.duration,mEnd=nEnd+readSecs(P.e?P.e.message:P.f.message),aEnd=mEnd+AYAH,
         dEnd=aEnd+readSecs(P.duaText),cEnd=dEnd+(P.act?ACT:0),total=cEnd+END;
   return {intro,nEnd,mEnd,aEnd,dEnd,cEnd,total};
 }
 function frame(t,P,clip,tl){
   const {a,f}=P;
-  background(t,f.hue);
+  background(t,S.bg==='auto'?f.hue:S.bg);
   let al=fade(t,0,tl.intro,.6,.6);
   if(al>0){
     const gr=greeting();
-    if(gr)textBlock(gr,'600 72px "Noto Naskh Arabic"',H*.20,100,SOFT,al,900);
-    textBlock(f.label,'700 120px "Reem Kufi"',H*.34,140,GOLD,al,900);
-    textBlock(f.open,'500 62px "IBM Plex Sans Arabic"',H*.50,112,INK,al,900);
-    if(S.who==='other')textBlock(EXTRA_OTHER,'600 58px "Noto Naskh Arabic"',H*.68,100,GOLD,al*.95,900);
+    const E=P.e;
+    if(gr)textBlock(gr,E?PF(500,60):'600 72px "Noto Naskh Arabic"',H*.20,100,SOFT,al,900,E?'ltr':undefined);
+    textBlock(E?E.label:f.label,E?PF(600,110):'700 120px "Reem Kufi"',H*.34,140,GOLD,al,900,E?'ltr':undefined);
+    textBlock(E?E.open:f.open,E?PF(500,54):'500 62px "IBM Plex Sans Arabic"',H*.50,E?84:112,INK,al,940,E?'ltr':undefined);
+    if(S.who==='other')textBlock(E?EXTRA_OTHER_EN:EXTRA_OTHER,E?PF(500,48):'600 58px "Noto Naskh Arabic"',H*.68,E?76:100,GOLD,al*.95,940,E?'ltr':undefined);
   }
   // النشيد: الاسم + سطر إنجليزي + ترجمته العربية
   al=fade(t,tl.intro,tl.nEnd,.8,1.2);
   if(al>0){
     textBlock(a.name,'700 220px "Reem Kufi"',H*.26,200,GOLD,al,950);
-    textBlock(a.tagline,'400 50px "IBM Plex Sans Arabic"',H*.37,84,SOFT,al*.9,960);
+    if(P.e)textBlock(EN_TAG[a.id],PF(400,40),H*.37,62,SOFT,al*.9,960,'ltr');else textBlock(a.tagline,'400 50px "IBM Plex Sans Arabic"',H*.37,84,SOFT,al*.9,960);
     const lt=t-tl.intro,EN='600 60px Poppins,Arial,sans-serif',AR='600 72px Cairo,"Noto Naskh Arabic"';
     clip.lines.forEach((l,i)=>{
       // افتتاحية الاسم المغنّاة بالعربي (مثل «يا وَلِيّ») قبل السطر الإنجليزي: تملأ الفراغ بين الأسطر
@@ -211,28 +258,34 @@ function frame(t,P,clip,tl){
   // الرسالة
   al=fade(t,tl.nEnd,tl.mEnd,.7,.7);
   if(al>0){
-    textBlock('رسالة','600 52px "Reem Kufi"',H*.22,80,GOLD,al);
-    textBlock(f.message,'500 64px "IBM Plex Sans Arabic"',H*.46,112,INK,al,960);
+    if(P.e){textBlock('Message',PF(600,52),H*.22,80,GOLD,al,900,'ltr');textBlock(P.e.message,PF(500,54),H*.46,86,INK,al,960,'ltr')}
+    else{textBlock('رسالة','600 52px "Reem Kufi"',H*.22,80,GOLD,al);
+    textBlock(f.message,'500 64px "IBM Plex Sans Arabic"',H*.46,112,INK,al,960)}
   }
   // الآية
   al=fade(t,tl.mEnd,tl.aEnd,.7,.7);
   if(al>0){
     textBlock('﴿ '+f.ayah.text+' ﴾','400 80px "Amiri Quran","Amiri Quran Local","Noto Naskh Arabic"',H*.42,168,INK,al,960);
-    textBlock('سورة '+f.ayah.surah+'، الآية '+AR(f.ayah.num),'400 46px "IBM Plex Sans Arabic"',H*.64,80,SOFT,al,960);
+    if(P.e){textBlock(P.e.ayahTr,PF(500,46),H*.62,70,INK,al,960,'ltr');textBlock(P.e.surah,PF(400,36),H*.74,60,SOFT,al,960,'ltr')}
+    else textBlock('سورة '+f.ayah.surah+'، الآية '+AR(f.ayah.num),'400 46px "IBM Plex Sans Arabic"',H*.64,80,SOFT,al,960);
   }
   // الدعاء
   al=fade(t,tl.aEnd,tl.dEnd,.6,.6);
   if(al>0){
     const long=P.duaText.length>110;
-    textBlock('دعاء','600 52px "Reem Kufi"',H*.20,80,GOLD,al);
+    if(P.e){const lg=P.duaText.length>110;textBlock("Du'a",PF(600,52),H*.20,80,GOLD,al,900,'ltr');
+      textBlock('“'+P.duaText+'”',PF(500,lg?50:60),H*.42,lg?80:94,INK,al,960,'ltr');
+      textBlock(P.duaSrc,PF(400,34),H*.72,56,SOFT,al*.85,940,'ltr')}
+    else{textBlock('دعاء','600 52px "Reem Kufi"',H*.20,80,GOLD,al);
     textBlock('«'+P.duaText+'»',long?'600 62px "Noto Naskh Arabic"':'600 76px "Noto Naskh Arabic"',H*.42,long?116:140,INK,al,960);
-    textBlock(P.duaSrc,'400 42px "IBM Plex Sans Arabic"',H*.72,72,SOFT,al*.85,940);
+    textBlock(P.duaSrc,'400 42px "IBM Plex Sans Arabic"',H*.72,72,SOFT,al*.85,940)}
   }
   // اليوم
   al=P.act?fade(t,tl.dEnd,tl.cEnd,.6,.6):0;
   if(al>0){
-    textBlock('اليوم','600 56px "Reem Kufi"',H*.36,80,GOLD,al);
-    textBlock(P.act,'500 72px "IBM Plex Sans Arabic"',H*.48,124,INK,al,940);
+    if(P.e){textBlock('Today',PF(600,56),H*.36,80,GOLD,al,900,'ltr');textBlock(P.act,PF(500,58),H*.48,92,INK,al,940,'ltr')}
+    else{textBlock('اليوم','600 56px "Reem Kufi"',H*.36,80,GOLD,al);
+    textBlock(P.act,'500 72px "IBM Plex Sans Arabic"',H*.48,124,INK,al,940)}
   }
   // التوقيع
   al=fade(t,tl.cEnd,tl.total,.6,.01);
@@ -248,7 +301,7 @@ async function drawStill(){
   $('status').textContent='مدة الفيديو ≈ '+Math.round(tl.total)+' ث';
 }
 function fontsReady(){
-  return Promise.all(['700 40px "Reem Kufi"','400 40px "Amiri Quran"','500 30px "IBM Plex Sans Arabic"','600 30px "Noto Naskh Arabic"','500 30px Inter','600 30px Poppins','600 30px Cairo'].map(f=>document.fonts.load(f,'تجليات Ya Allah'))).catch(()=>{});
+  return Promise.all(['700 40px "Reem Kufi"','400 40px "Amiri Quran"','500 30px "IBM Plex Sans Arabic"','600 30px "Noto Naskh Arabic"','500 30px Inter','600 30px Poppins','400 30px Poppins','500 30px Poppins','600 30px Cairo'].map(f=>document.fonts.load(f,'تجليات Ya Allah'))).catch(()=>{});
 }
 /* ---- الصوت: نشيد + موج البحر (يُستخدم في المعاينة والتصدير) ---- */
 async function loadAudio(ctx,clip){
@@ -316,9 +369,9 @@ async function exportMp4(){
     const pcm=await OC.startRendering();
     const rms=rmsOf(pcm);diag('pcm rms '+rms.toFixed(4));
     if(rms<.002)throw new Error('الصوت المركَّب فارغ');
-    const budget=13.5e6*8,abps=96000;let vbps=Math.max(8e5,Math.min(3e6,Math.floor(budget/tl.total)-abps));
+    const budget=(S.q==='high'?22e6:13.5e6)*8,abps=96000;let vbps=Math.max(8e5,Math.min(S.q==='high'?6e6:3e6,Math.floor(budget/tl.total)-abps));
     let okSize=false;
-    for(const [w,h] of [[720,1280],[540,960],[480,854],[360,640]]){if(await MB.canEncodeVideo('avc',{width:w,height:h,bitrate:Math.min(vbps,w*h*3)})){OW=w;OH=h;okSize=true;break}}
+    for(const [w,h] of QS[S.q]){if(await MB.canEncodeVideo('avc',{width:w,height:h,bitrate:Math.min(vbps,w*h*3)})){OW=w;OH=h;okSize=true;break}}
     if(!okSize){
       let pr=[];try{for(const c of ['avc1.42001f','avc1.4d001f','avc1.64001f'])pr.push(c.slice(5,9)+':'+((await VideoEncoder.isConfigSupported({codec:c,width:540,height:960,bitrate:1e6})).supported?'y':'n'))}catch(e){pr.push('?')}
       diag('لا يوجد مرمِّز H.264 في هذا المتصفح ('+pr.join(' ')+')');throw new Error('H264')}
@@ -417,6 +470,11 @@ $('gseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   $('gseg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('result').style.display='none';drawStill();
 });
+document.querySelectorAll('[data-opt]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(run)return;S[g.dataset.opt]=b.dataset.v;
+  g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('result').style.display='none';drawStill();
+}));
 $('pname').addEventListener('input',e=>{S.name=e.target.value;if(!run)drawStill()});
 (function(){
   const m=/(?:Chrome|CriOS)\/(\d+)/.exec(navigator.userAgent),v=m?+m[1]:0;
