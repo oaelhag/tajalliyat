@@ -43,7 +43,7 @@ canvas{width:100%;height:100%;display:block}
 <div id="result"></div>
 
 <script src="data.js"></script>
-<script src="assets/lib/mp4-muxer.js"></script>
+<script type="importmap">{"imports":{"mediabunny":"./assets/lib/mediabunny.min.js","@mediabunny/aac-encoder":"./assets/lib/mediabunny-aac-encoder.min.js"}}</script>
 <script>
 const PAIRS=[
   {feel:'anxious', clip:'wakil',  name:'wakil',  act:2},
@@ -151,7 +151,7 @@ function frame(t,P,clip,tl){
     clip.lines.forEach(l=>{
       const la=fade(lt,l.t0,Math.max(l.t1,l.t0+1.8),.4,.5);
       if(la>0&&l.en){
-        textBlock(l.en,'500 52px Inter,Arial,sans-serif',H*.56,76,INK,la*al,900,'ltr');
+        textBlock(l.en,'500 46px Inter,Arial,sans-serif',H*.56,76,INK,la*al,900,'ltr');
         if(l.tr)textBlock(l.tr,'600 58px "Noto Naskh Arabic"',H*.64,100,GOLD,la*al,900);
       }
     });
@@ -236,53 +236,53 @@ async function preview(){
   raf=requestAnimationFrame(loop);
 }
 /* ---- تصدير MP4 (H.264 + AAC) بلا زمن حقيقي ---- */
-const canMp4=()=>window.VideoEncoder&&window.AudioEncoder&&window.AudioData&&window.Mp4Muxer;
+const canMp4=()=>!!(window.VideoEncoder&&window.AudioBuffer&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap'));
+let MBp=null;
+function loadMB(){
+  return MBp||(MBp=(async()=>{
+    const MB=await import('mediabunny');
+    // الواتساب يحتاج AAC. لو المتصفح لا يدعمه نستخدم مرمِّز WASM
+    if(!(await MB.canEncodeAudio('aac'))){const X=await import('@mediabunny/aac-encoder');X.registerAacEncoder()}
+    return MB;
+  })());
+}
 async function exportMp4(){
   stop();await fontsReady();
   const P=pair(cur),clip=await loadClip(P.p.clip),tl=makeTL(P,clip),SR=44100;
   $('rec').disabled=true;$('play').disabled=true;$('result').style.display='none';
   let cancelled=false;run={cancel(){cancelled=true}};
   try{
-    // 1) الصوت: نُركّبه دفعة واحدة
-    $('status').textContent='تجهيز الصوت…';
+    $('status').textContent='تجهيز المكتبات والصوت…';
+    const MB=await loadMB();
     const OC=new OfflineAudioContext(2,Math.ceil(tl.total*SR),SR);
     const [buf,wbuf]=await loadAudio(OC,clip);
     mix(OC,[OC.destination],buf,wbuf,0,tl);
     const pcm=await OC.startRendering();
-    // 2) المرمِّزات
     const budget=13.5e6*8,abps=96000,vbps=Math.max(8e5,Math.min(3e6,Math.floor(budget/tl.total)-abps));
-    const vcfg={codec:'avc1.4d001f',width:OW,height:OH,bitrate:vbps,framerate:FPS};
-    if(!(await VideoEncoder.isConfigSupported(vcfg)).supported)throw new Error('H264');
-    let acodec='aac',acfg={codec:'mp4a.40.2',sampleRate:SR,numberOfChannels:2,bitrate:abps};
-    if(!(await AudioEncoder.isConfigSupported(acfg)).supported){acodec='opus';acfg={codec:'opus',sampleRate:SR,numberOfChannels:2,bitrate:abps}}
-    const muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:OW,height:OH},audio:{codec:acodec,numberOfChannels:2,sampleRate:SR},fastStart:'in-memory'});
-    let err=null;
-    const venc=new VideoEncoder({output:(c,m)=>muxer.addVideoChunk(c,m),error:e=>err=e});venc.configure(vcfg);
-    const aenc=new AudioEncoder({output:(c,m)=>muxer.addAudioChunk(c,m),error:e=>err=e});aenc.configure(acfg);
-    // 3) الصوت
-    const L=pcm.getChannelData(0),R=pcm.getChannelData(1),CH=4096;
-    for(let o=0;o<L.length;o+=CH){
-      const n=Math.min(CH,L.length-o),d=new Float32Array(n*2);d.set(L.subarray(o,o+n),0);d.set(R.subarray(o,o+n),n);
-      const ad=new AudioData({format:'f32-planar',sampleRate:SR,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(o/SR*1e6),data:d});
-      aenc.encode(ad);ad.close();
-    }
-    // 4) الصور
+    if(!(await MB.canEncodeVideo('avc',{width:OW,height:OH,bitrate:vbps})))throw new Error('H264');
     const out=document.createElement('canvas');out.width=OW;out.height=OH;const ox=out.getContext('2d');
-    const N=Math.ceil(tl.total*FPS);
+    const output=new MB.Output({format:new MB.Mp4OutputFormat({fastStart:'in-memory'}),target:new MB.BufferTarget()});
+    const vs=new MB.CanvasSource(out,{codec:'avc',bitrate:vbps,keyFrameInterval:2});
+    const as=new MB.AudioBufferSource({codec:'aac',bitrate:abps});
+    output.addVideoTrack(vs,{frameRate:FPS});output.addAudioTrack(as);
+    await output.start();
+    const L=pcm.getChannelData(0),R=pcm.getChannelData(1),N=Math.ceil(tl.total*FPS);
+    let aPos=0;
     for(let i=0;i<N;i++){
-      if(cancelled||err)throw err||new Error('cancel');
+      if(cancelled)throw new Error('cancel');
+      if(i%FPS===0){ // نغذّي الصوت ثانية بثانية بالتوازي مع الصور
+        const n=Math.min(SR,L.length-aPos);
+        if(n>0){const ab=new AudioBuffer({length:n,numberOfChannels:2,sampleRate:SR});ab.copyToChannel(L.subarray(aPos,aPos+n),0);ab.copyToChannel(R.subarray(aPos,aPos+n),1);await as.add(ab);aPos+=n}
+        $('status').textContent='جارٍ التصدير… '+Math.round(i/N*100)+'%';
+      }
       frame(i/FPS,P,clip,tl);ox.drawImage(cv,0,0,OW,OH);
-      const vf=new VideoFrame(out,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});
-      venc.encode(vf,{keyFrame:i%(FPS*2)===0});vf.close();
-      while(venc.encodeQueueSize>8)await new Promise(r=>setTimeout(r,5));
-      if(i%10===0){$('status').textContent='جارٍ التصدير… '+Math.round(i/N*100)+'%';await new Promise(r=>setTimeout(r));}
+      await vs.add(i/FPS,1/FPS);
     }
-    await venc.flush();await aenc.flush();muxer.finalize();
-    if(err)throw err;
-    const blob=new Blob([muxer.target.buffer],{type:'video/mp4'});
-    showResult(blob,'mp4',P,acodec==='aac'?'':' (الصوت Opus لأن المتصفح لا يدعم AAC؛ قد لا يقبله واتساب)');
+    while(aPos<L.length){const n=Math.min(SR,L.length-aPos);const ab=new AudioBuffer({length:n,numberOfChannels:2,sampleRate:SR});ab.copyToChannel(L.subarray(aPos,aPos+n),0);ab.copyToChannel(R.subarray(aPos,aPos+n),1);await as.add(ab);aPos+=n}
+    await output.finalize();
+    showResult(new Blob([output.target.buffer],{type:'video/mp4'}),'mp4',P,'');
   }catch(e){
-    if(e&&e.message!=='cancel'){console.error(e);$('status').textContent='تعذّر تصدير MP4 على هذا المتصفح، سأسجّل مباشرة بدلاً منه…';await new Promise(r=>setTimeout(r,1200));run=null;return recordLive()}
+    if(e&&e.message!=='cancel'){console.error(e);window.__err=String(e&&e.stack||e);$('status').textContent='تعذّر تصدير MP4 على هذا المتصفح، سأسجّل مباشرة بدلاً منه (قد لا يقبله واتساب)…';await new Promise(r=>setTimeout(r,1500));run=null;return recordLive()}
   }
   run=null;$('rec').disabled=false;$('play').disabled=false;
 }
