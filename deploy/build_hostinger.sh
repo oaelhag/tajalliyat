@@ -49,12 +49,12 @@ if [ "${STATS:-1}" = 1 ]; then
 fi
 # الصفحة الإنجليزية: تُنشر فقط إذا كانت كل وحداتها معتمدة؛ EN_PREVIEW=1 يولّدها كمسودة noindex للمراجعة
 python3 "$(dirname "$0")/gen_en.py" "$OUT" ${EN_PREVIEW:+--preview}
-# صفحة الفيديو التجريبية غير المعلنة (video.html + videos/exp) من فرع video-draft: تُضاف كل بناء حتى لا يمسحها النشر
+# صفحة الفيديو التجريبية غير المعلنة (video.html + videos/exp + assets/lib) من فرع video-draft: تُضاف كل بناء حتى لا يمسحها النشر
 # VIDEO_DRAFT=0 لإيقافها، VIDEO_REF لتثبيت مرجع بعينه (مثلاً commit)
 if [ "${VIDEO_DRAFT:-1}" = 1 ]; then
-  VREF="${VIDEO_REF:-dc4169f}"   # المرجع الموافَق عليه؛ يُحدَّث يدوياً بعد كل موافقة (لا يدخل أي commit جديد تلقائياً)
+  VREF="${VIDEO_REF:-630806a}"   # المرجع الموافَق عليه؛ يُحدَّث يدوياً بعد كل موافقة (لا يدخل أي commit جديد تلقائياً)
   if git rev-parse --verify -q "$VREF" >/dev/null; then
-    git archive "$VREF" video.html videos/exp | tar -x -C "$OUT"
+    git archive "$VREF" video.html videos/exp assets/lib | tar -x -C "$OUT"
     grep -q '^Disallow: /video.html' "$OUT/robots.txt" || printf 'Disallow: /video.html\n' >> "$OUT/robots.txt"
     grep -q 'name="robots" content="noindex' "$OUT/video.html" || { echo "ERROR: video.html بلا noindex" >&2; exit 1; }
     echo "video-draft: video.html + videos/exp added from $(git rev-parse --short "$VREF") (unlisted, noindex)"
