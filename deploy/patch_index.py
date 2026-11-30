@@ -59,6 +59,26 @@ function shareRowFull(text,ref,kind,meta,mini){
   return h('div',{class:'share'+(mini?' mini':'')},cp,wa,cd);}"""
 s = s[:_m.start()] + SHARE_FULL + s[_m.end():]
 sub(OLD_SHARE_ITEM, NEW_SHARE_ITEM)
+# مشاركة الفيديوهات القصيرة: نسخ الرابط / واتساب / تنزيل الفيديو (الرابط لصفحة الاسم ليظهر لها معاينة مناسبة)
+VIDEO_SHARE = r"""const ICO_DL=ICO('<path d="M12 3.5v11m0 0l-4-4m4 4l4-4"/><path d="M5 19.5h14"/>');
+function videoShare(id,t){
+  const n=byId[id],text='فيديو قصير: '+t+(n?' — من تدبّر اسم الله '+n.plain:'')+'\n\nتجليات الأسماء\n'+SITE_URL+'n/'+id+'/';
+  const cp=h('button',{type:'button',onclick:async()=>{const ok=await copyText(text);const l=cp.querySelector('.lbl');l.textContent=ok?'تم النسخ ✓':'تعذّر النسخ';setTimeout(()=>l.textContent='نسخ الرابط',1800);}});
+  cp.innerHTML=ICO_COPY+'<span class="lbl">نسخ الرابط</span>';
+  const wa=h('a',{href:'https://wa.me/?text='+encodeURIComponent(text),target:'_blank',rel:'noopener'});wa.innerHTML=ICO_WA+'<span class="lbl">واتساب</span>';
+  const dl=h('a',{href:'videos/'+id+'.mp4',download:'tajalliyat-'+id+'.mp4'});dl.innerHTML=ICO_DL+'<span class="lbl">تنزيل الفيديو</span>';
+  const menu=h('div',{class:'share mini shmenu','aria-label':'خيارات مشاركة الفيديو'},cp,wa,dl);
+  const btn=h('button',{type:'button',class:'shbtn','aria-label':'مشاركة الفيديو','aria-haspopup':'true','aria-expanded':'false'});btn.innerHTML=SHICON;
+  const wrap=h('div',{class:'shwrap vshare'},btn,menu);
+  btn.addEventListener('click',e=>{e.stopPropagation();const was=openShare&&openShare.wrap===wrap;closeShare();if(!was){wrap.classList.add('open');btn.setAttribute('aria-expanded','true');openShare={wrap,btn,menu};fitMenu(menu,btn);}});
+  menu.addEventListener('click',e=>{if(e.target.closest('button,a'))setTimeout(closeShare,e.target.closest('a')?0:900);});
+  return wrap;}
+function shareItem(t,n,kind){"""
+sub("function shareItem(t,n,kind){", VIDEO_SHARE)
+sub("h('p',{class:'muted'},'شاهد المقطع، ثم شاركه مع من تحب.'))):null,", "h('p',{class:'muted'},'شاهد المقطع، ثم شاركه مع من تحب.'),videoShare(id,VIDEOS[id]))):null,")
+sub("h('figcaption',{},h('b',{},byId[id].plain),' · ',t)", "h('figcaption',{},h('b',{},byId[id].plain),' · ',t,videoShare(id,t))")
+# بطاقة المشاركة المرسومة: رابط الموقع تحت الشعار
+sub("c.fillText('✦  اقرأ · تأمّل · جرّب  ✦',W/2,H-120);", "c.fillText('✦  اقرأ · تأمّل · جرّب  ✦',W/2,H-120);c.fillStyle='rgba(244,239,226,.55)';c.font='500 24px \"IBM Plex Sans Arabic\",system-ui,sans-serif';c.fillText('tajalliyat.com',W/2,H-78);")
 sub("h('p',{class:'tajalli'},taj+'.'),shareRow(taj+'.','','taj',nmeta(n,'تجلّي اليوم')),",
     "h('div',{class:'rowshare'},h('p',{class:'tajalli'},taj+'.'),shareRow(taj+'.','','taj',nmeta(n,'تجلّي اليوم'))),")
 sub("h('p',{},q),shareRow(q,'','q',nmeta(n,'سؤال اليوم'),true)",
@@ -83,6 +103,7 @@ CSS = """
 .shwrap .shmenu button,.shwrap .shmenu a{display:flex;align-items:center;gap:10px}
 .shwrap .shmenu svg{flex:none;width:20px;height:20px;color:var(--gold-text)}
 .shwrap .shmenu{min-width:178px}
+.vids figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.vids figcaption .shwrap{margin-inline-start:auto}.split .vshare{margin-top:6px}
 .rowshare{display:flex;align-items:flex-start;gap:8px}
 .rowshare>p{flex:1;min-width:0}
 .rowshare>.shwrap{margin-top:4px}

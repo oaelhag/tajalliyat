@@ -20,6 +20,7 @@ const jobs = {
   'appicons/icon-maskable-512.png': [512, 512, `<img src="${dataUri('logo/app-icon-maskable.svg')}" width=512>`],
   'appicons/icon-maskable-192.png': [192, 192, `<img src="${dataUri('logo/app-icon-maskable.svg')}" width=192>`],
   'appicons/apple-touch-icon.png': [180, 180, `<img src="${dataUri('logo/app-icon-maskable.svg')}" width=180>`],
+  'watermark/wm-video.png': [1080, 140, `<img src="${dataUri('logo/tajalliyat-ar-on-dark.svg')}" width=400>`, 'body{background:transparent}'],
   'logo/png/app-icon-512.png': [512, 512, `<img src="${dataUri('logo/app-icon.svg')}" width=512>`, 'body{background:transparent}'],
 };
 (async () => {
