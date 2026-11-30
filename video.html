@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>فيديو تجريبي — تجليات الأسماء</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{--bg:#0e1420;--ink:#f3ead7;--soft:#b9b3a4;--gold:#d9b46a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 14px 40px}
+h1{font-family:"Reem Kufi",serif;font-weight:700;font-size:26px;margin:8px 0 2px;color:var(--gold)}
+.note{color:var(--soft);font-size:14px;margin:0 0 14px;text-align:center;max-width:460px;line-height:1.8}
+.feels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:460px;margin-bottom:12px}
+.feels button{background:#18202f;color:var(--ink);border:1px solid #2c3750;border-radius:14px;padding:12px 4px;font:600 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.feels button small{display:block;font-weight:400;color:var(--soft);font-size:12px;margin-top:2px}
+.feels button[aria-pressed=true]{border-color:var(--gold);background:#222c40}
+.stage{width:min(100%,360px);aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 10px 40px #0008}
+canvas{width:100%;height:100%;display:block}
+.bar{display:flex;gap:10px;margin:14px 0 6px;flex-wrap:wrap;justify-content:center}
+.bar button,.bar a{background:var(--gold);color:#1b1608;border:0;border-radius:12px;padding:12px 20px;font:600 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-decoration:none}
+.bar button.sec{background:#222c40;color:var(--ink);border:1px solid #2c3750}
+.bar button:disabled{opacity:.5}
+#status{color:var(--soft);font-size:14px;min-height:22px;text-align:center}
+#result{margin-top:10px;display:none;flex-direction:column;align-items:center;gap:8px}
+#result video{width:min(100%,260px);border-radius:12px}
+</style>
+</head>
+<body>
+<h1>فيديو تجريبي</h1>
+<p class="note">اختر شعورك، شاهد المعاينة، ثم اضغط «سجّل وحمّل» ليُنشأ الفيديو على جهازك. نسخة تجريبية غير مرتبطة بالموقع.</p>
+<div class="feels" id="feels"></div>
+<div class="stage"><canvas id="cv" width="1080" height="1920"></canvas></div>
+<div class="bar">
+  <button id="play">▶ معاينة</button>
+  <button id="rec" class="sec">⬇ سجّل وحمّل</button>
+</div>
+<div id="status"></div>
+<div id="result"></div>
+
+<script src="data.js"></script>
+<script>
+const PAIRS=[
+  {feel:'anxious', clip:'wakil',  name:'wakil',  act:2},
+  {feel:'lonely',  clip:'wali',   name:'wali',   act:0},
+  {feel:'tired',   clip:'rauf',   name:'rauf',   act:2},
+  {feel:'grateful',clip:'shakur', name:'shakur', act:0}
+];
+// الملفات الصوتية: wakil, wali, rauf, shakur (اسم الملف shakur.mp3 في المجلد shakur)
+const FILE={wakil:'wakil',wali:'wali',rauf:'rauf',shakur:'shakur'};
+const HUE={ // [أعلى، أسفل، توهّج]
+  gold:['#1a1a2e','#2c2416','#d9b46a'],
+  lapis:['#0b1630','#14304f','#6fa3d9'],
+  green:['#0c2018','#17382a','#7fc79a']
+};
+const W=1080,H=1920,cv=document.getElementById('cv'),cx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const INTRO=5,AYAH=6,DUA=4,ACT=5,END=3;
+let cur=0,run=null,clipData={};
+
+function pair(i){
+  const p=PAIRS[i],f=FEEL.find(x=>x.id===p.feel),a=ASMA.find(x=>x.id===p.name);
+  const dua=f.dua.text.length<=90?f.dua.text:null;
+  return {p,f,a,dua,act:f.now[p.act].replace(/^قل:\s*/,'')};
+}
+function buildButtons(){
+  const el=$('feels');
+  PAIRS.forEach((p,i)=>{
+    const f=FEEL.find(x=>x.id===p.feel),a=ASMA.find(x=>x.id===p.name);
+    const b=document.createElement('button');
+    b.innerHTML=f.label+'<small>'+a.plain+'</small>';
+    b.setAttribute('aria-pressed',i===cur);
+    b.onclick=()=>{stop();cur=i;[...el.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i));drawStill();};
+    el.appendChild(b);
+  });
+}
+async function loadClip(id){
+  if(clipData[id])return clipData[id];
+  const j=await (await fetch('videos/exp/'+id+'.json')).json();
+  j.url='videos/exp/'+id+'.mp3';
+  return clipData[id]=j;
+}
+/* ---- رسم ---- */
+function wrap(text,font,maxW,dir){
+  cx.font=font;cx.direction=dir||'rtl';
+  const words=text.split(/\s+/),lines=[];let line='';
+  for(const w of words){
+    const t=line?line+' '+w:w;
+    if(cx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t;
+  }
+  if(line)lines.push(line);return lines;
+}
+function textBlock(text,font,cy,lh,color,alpha,maxW,dir){
+  const L=wrap(text,font,maxW||880,dir);
+  const y0=cy-(L.length-1)*lh/2;
+  cx.save();cx.globalAlpha=Math.max(0,Math.min(1,alpha));cx.fillStyle=color;
+  cx.font=font;cx.direction=dir||'rtl';cx.textAlign='center';cx.textBaseline='middle';
+  cx.shadowColor='#0009';cx.shadowBlur=18;
+  L.forEach((l,i)=>cx.fillText(l,W/2,y0+i*lh));
+  cx.restore();
+}
+function fade(t,a,b,fi=.5,fo=.5){ // شفافية داخل نافذة [a,b]
+  if(t<a||t>b)return 0;return Math.min(1,(t-a)/fi,(b-t)/fo);
+}
+function background(t,hue){
+  const [c1,c2,gl]=HUE[hue]||HUE.gold;
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,c1);g.addColorStop(1,c2);
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  // أمواج هادئة
+  for(let k=0;k<4;k++){
+    cx.beginPath();cx.moveTo(0,H);
+    const base=H*(.70+k*.07),amp=26+k*10,sp=.35+k*.12,ph=k*1.7;
+    for(let x=0;x<=W;x+=24){cx.lineTo(x,base+Math.sin(x/190+t*sp+ph)*amp+Math.sin(x/90+t*sp*1.6)*amp*.35)}
+    cx.lineTo(W,H);cx.closePath();cx.fillStyle=gl;cx.globalAlpha=.07+k*.02;cx.fill();cx.globalAlpha=1;
+  }
+  // توهّج
+  const r=cx.createRadialGradient(W/2,H*.34,40,W/2,H*.34,760);
+  r.addColorStop(0,gl+'55');r.addColorStop(1,gl+'00');cx.fillStyle=r;cx.fillRect(0,0,W,H);
+  // جسيمات
+  cx.fillStyle=gl;
+  for(let i=0;i<26;i++){
+    const x=(i*397%W),y=(H-((i*211+t*(14+i%5*5))%H)),s=2+(i%3);
+    cx.globalAlpha=.10+((i%4)*.04);cx.beginPath();cx.arc(x,y,s,0,7);cx.fill();
+  }
+  cx.globalAlpha=1;
+}
+const GOLD='#e4c27c',INK='#f6efdf',SOFT='#cfc7b4';
+function frame(t,P,clip,tl){
+  const hue=P.f.hue;
+  background(t,hue);
+  const {a,f}=P;
+  // 1) المقدمة
+  let al=fade(t,0,tl.intro,.6,.6);
+  if(al>0){
+    textBlock(f.label,'700 120px "Reem Kufi"',H*.36,140,GOLD,al,900);
+    textBlock(f.open,'500 54px "IBM Plex Sans Arabic"',H*.52,100,INK,al,880);
+  }
+  // 2) النشيد
+  al=fade(t,tl.intro,tl.nEnd,.8,1.2);
+  if(al>0){
+    textBlock(a.name,'700 220px "Reem Kufi"',H*.30,200,GOLD,al,950);
+    textBlock(a.tagline,'400 46px "IBM Plex Sans Arabic"',H*.43,80,SOFT,al*.9,860);
+    const lt=t-tl.intro;
+    clip.lines.forEach(l=>{
+      const la=fade(lt,l.t0,Math.max(l.t1,l.t0+1.8),.4,.5);
+      if(la>0&&l.en)textBlock(l.en,'500 54px "Noto Sans","Helvetica Neue",Arial,sans-serif',H*.62,78,INK,la*al,900,'ltr');
+    });
+  }
+  // 3) الآية
+  al=fade(t,tl.nEnd,tl.aEnd,.7,.7);
+  if(al>0){
+    textBlock('﴿ '+f.ayah.text+' ﴾','400 70px "Amiri Quran","Amiri Quran Local","Noto Naskh Arabic"',H*.42,150,INK,al,900);
+    textBlock('سورة '+f.ayah.surah+'، الآية '+AR(f.ayah.num),'400 38px "IBM Plex Sans Arabic"',H*.62,70,SOFT,al,900);
+  }
+  // 4) الدعاء
+  if(P.dua){
+    al=fade(t,tl.aEnd,tl.dEnd,.6,.6);
+    if(al>0){
+      textBlock('دعاء','600 44px "IBM Plex Sans Arabic"',H*.34,70,GOLD,al);
+      textBlock('«'+P.dua+'»','600 64px "Noto Naskh Arabic"',H*.46,120,INK,al,900);
+    }
+  }
+  // 5) اليوم
+  al=fade(t,tl.dEnd,tl.cEnd,.6,.6);
+  if(al>0){
+    textBlock('اليوم','600 56px "Reem Kufi"',H*.36,80,GOLD,al);
+    textBlock(P.act,'500 62px "IBM Plex Sans Arabic"',H*.48,110,INK,al,880);
+  }
+  // 6) التوقيع
+  al=fade(t,tl.cEnd,tl.total,.6,.01);
+  if(al>0){
+    textBlock('تجليات الأسماء','700 110px "Reem Kufi"',H*.42,120,GOLD,al);
+    textBlock('tajalliyat.com','400 44px "Noto Sans",Arial,sans-serif',H*.50,70,SOFT,al,900,'ltr');
+  }
+}
+function makeTL(P,clip){
+  const intro=INTRO,nEnd=intro+clip.duration,aEnd=nEnd+AYAH,dEnd=aEnd+(P.dua?DUA:0),cEnd=dEnd+ACT,total=cEnd+END;
+  return {intro,nEnd,aEnd,dEnd,cEnd,total};
+}
+async function drawStill(){
+  await fontsReady();
+  const P=pair(cur),clip=await loadClip(P.p.clip),tl=makeTL(P,clip);
+  frame(tl.intro+2,P,clip,tl);
+  $('status').textContent='مدة الفيديو ≈ '+Math.round(tl.total)+' ث';
+}
+function fontsReady(){
+  return Promise.all(['700 40px "Reem Kufi"','400 40px "Amiri Quran"','500 30px "IBM Plex Sans Arabic"','600 30px "Noto Naskh Arabic"'].map(f=>document.fonts.load(f,'تجليات'))).catch(()=>{});
+}
+/* ---- تشغيل / تسجيل ---- */
+function stop(){if(run){run.cancel();run=null}$('play').textContent='▶ معاينة';$('rec').disabled=false;$('play').disabled=false}
+async function go(record){
+  stop();
+  await fontsReady();
+  const P=pair(cur),clip=await loadClip(P.p.clip),tl=makeTL(P,clip);
+  const AC=new (window.AudioContext||window.webkitAudioContext)();
+  await AC.resume();
+  const buf=await AC.decodeAudioData(await (await fetch(clip.url)).arrayBuffer());
+  const dest=AC.createMediaStreamDestination(),src=AC.createBufferSource();
+  src.buffer=buf;src.connect(AC.destination);src.connect(dest);
+  let rec=null,chunks=[],mime='';
+  if(record){
+    if(!window.MediaRecorder){$('status').textContent='متصفحك لا يدعم التسجيل. جرّب Chrome أو Safari حديث.';AC.close();return}
+    const st=cv.captureStream(30);dest.stream.getAudioTracks().forEach(t=>st.addTrack(t));
+    mime=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+    rec=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:5e6}:{});
+    rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  }
+  let cancelled=false,raf=0;
+  const done=new Promise(res=>{
+    run={cancel(){cancelled=true;cancelAnimationFrame(raf);try{src.stop()}catch(e){};try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){};AC.close();res()}};
+    if(rec)rec.onstop=()=>res();
+  });
+  $('play').textContent='■ إيقاف';$('play').onclick=()=>stop();
+  $('rec').disabled=true;if(record)$('play').disabled=true;
+  $('result').style.display='none';
+  if(rec)rec.start(500);
+  const t0=AC.currentTime+.15;src.start(t0+tl.intro);
+  const loop=()=>{
+    if(cancelled)return;
+    const t=Math.max(0,AC.currentTime-t0);
+    frame(t,P,clip,tl);
+    $('status').textContent=(record?'جارٍ التسجيل… ':'معاينة… ')+Math.min(Math.round(t),Math.round(tl.total))+' / '+Math.round(tl.total)+' ث';
+    if(t>=tl.total){
+      cancelAnimationFrame(raf);
+      if(rec&&rec.state!=='inactive')rec.stop();else {run&&run.cancel()}
+      return;
+    }
+    raf=requestAnimationFrame(loop);
+  };
+  raf=requestAnimationFrame(loop);
+  await done;
+  if(!cancelled)AC.close();
+  run=null;$('play').textContent='▶ معاينة';$('play').onclick=()=>go(false);$('play').disabled=false;$('rec').disabled=false;
+  if(record&&chunks.length&&!cancelled){
+    const type=(rec.mimeType||mime||'video/webm').split(';')[0],ext=type.includes('mp4')?'mp4':'webm';
+    const blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob),name='tajalli-'+P.p.name+'.'+ext;
+    const R=$('result');R.style.display='flex';
+    R.innerHTML='<video controls playsinline src="'+url+'"></video><div class="bar"><a download="'+name+'" href="'+url+'">⬇ حمّل '+ext.toUpperCase()+'</a></div>';
+    if(navigator.canShare&&navigator.canShare({files:[new File([blob],name,{type})]})){
+      const b=document.createElement('button');b.className='sec';b.textContent='مشاركة';
+      b.onclick=()=>navigator.share({files:[new File([blob],name,{type})]}).catch(()=>{});
+      R.querySelector('.bar').appendChild(b);
+    }
+    $('status').textContent='تم. الحجم '+(blob.size/1048576).toFixed(1)+' م.ب';
+  }
+}
+$('play').onclick=()=>go(false);
+$('rec').onclick=()=>go(true);
+buildButtons();drawStill();
+</script>
+</body>
+</html>
