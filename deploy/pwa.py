@@ -86,7 +86,8 @@ if missing:
     die('pwa.js not linked in ' + ', '.join(missing))
 
 # ───────────── 4) sw.js بإصدار من هاش الملفات ─────────────
-fonts = sorted(f.name for f in (OUT / 'assets' / 'fonts').iterdir() if f.is_file())
+# خطوط صفحة الفيديو التجريبية (Cairo/Poppins) وملفات التراخيص لا تدخل الكاش المسبق للتطبيق
+fonts = sorted(f.name for f in (OUT / 'assets' / 'fonts').iterdir() if f.is_file() and not f.name.startswith(('cairo-', 'poppins-', 'OFL-')))
 CORE = [BASE] + ([BASE + 'guide.html'] if GUIDE_REAL else []) + [BASE + 'athar.html', BASE + 'offline.html', BASE + 'manifest.webmanifest', BASE + 'pwa.js',
         BASE + 'icon.svg', BASE + 'favicon-48.png', BASE + 'apple-touch-icon.png', BASE + 'icon-192.png', BASE + 'icon-512.png'] + \
        [BASE + 'assets/fonts/' + f for f in fonts]
