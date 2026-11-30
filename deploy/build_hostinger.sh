@@ -49,6 +49,19 @@ if [ "${STATS:-1}" = 1 ]; then
 fi
 # الصفحة الإنجليزية: تُنشر فقط إذا كانت كل وحداتها معتمدة؛ EN_PREVIEW=1 يولّدها كمسودة noindex للمراجعة
 python3 "$(dirname "$0")/gen_en.py" "$OUT" ${EN_PREVIEW:+--preview}
+# صفحة الفيديو التجريبية غير المعلنة (video.html + videos/exp) من فرع video-draft: تُضاف كل بناء حتى لا يمسحها النشر
+# VIDEO_DRAFT=0 لإيقافها، VIDEO_REF لتثبيت مرجع بعينه (مثلاً commit)
+if [ "${VIDEO_DRAFT:-1}" = 1 ]; then
+  VREF="${VIDEO_REF:-origin/video-draft}"
+  if git rev-parse --verify -q "$VREF" >/dev/null; then
+    git archive "$VREF" video.html videos/exp | tar -x -C "$OUT"
+    grep -q '^Disallow: /video.html' "$OUT/robots.txt" || printf 'Disallow: /video.html\n' >> "$OUT/robots.txt"
+    grep -q 'name="robots" content="noindex' "$OUT/video.html" || { echo "ERROR: video.html بلا noindex" >&2; exit 1; }
+    echo "video-draft: video.html + videos/exp added from $(git rev-parse --short "$VREF") (unlisted, noindex)"
+  else
+    echo "WARNING: $VREF غير موجود: لا صفحة فيديو تجريبية" >&2
+  fi
+fi
 # اسم الموقع على الفيديوهات (WATERMARK=0 لإيقافه)
 if [ "${WATERMARK:-1}" = 1 ] && [ -d "$OUT/videos" ]; then python3 "$(dirname "$0")/watermark.py" "$OUT"; fi
 # الهوية البصرية: صفحة /brand/ دائماً (مغلقة أمام الفهرسة)، وتطبيقها على الموقع BRAND=1 (معاينة فقط حتى الاعتماد)
