@@ -52,7 +52,7 @@ python3 "$(dirname "$0")/gen_en.py" "$OUT" ${EN_PREVIEW:+--preview}
 # صفحة الفيديو التجريبية غير المعلنة (video.html + videos/exp + assets/lib) من فرع video-draft: تُضاف كل بناء حتى لا يمسحها النشر
 # VIDEO_DRAFT=0 لإيقافها، VIDEO_REF لتثبيت مرجع بعينه (مثلاً commit)
 if [ "${VIDEO_DRAFT:-1}" = 1 ]; then
-  VREF="${VIDEO_REF:-d7c95c1}"   # المرجع الموافَق عليه؛ يُحدَّث يدوياً بعد كل موافقة (لا يدخل أي commit جديد تلقائياً)
+  VREF="${VIDEO_REF:-7bc771e}"   # المرجع الموافَق عليه؛ يُحدَّث يدوياً بعد كل موافقة (لا يدخل أي commit جديد تلقائياً)
   if git rev-parse --verify -q "$VREF" >/dev/null; then
     git archive "$VREF" video.html videos/exp assets/lib 'assets/fonts/cairo-*' 'assets/fonts/poppins-*' assets/fonts/OFL-Poppins.txt | tar -x -C "$OUT"
     cp "$(dirname "$0")/fonts/video/OFL-Cairo.txt" "$OUT/assets/fonts/OFL-Cairo.txt"
