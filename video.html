@@ -186,12 +186,18 @@ function frame(t,P,clip,tl){
   if(al>0){
     textBlock(a.name,'700 220px "Reem Kufi"',H*.26,200,GOLD,al,950);
     textBlock(a.tagline,'400 46px "IBM Plex Sans Arabic"',H*.38,80,SOFT,al*.9,860);
-    const lt=t-tl.intro;
-    clip.lines.forEach(l=>{
+    const lt=t-tl.intro,EN='500 46px Inter,Arial,sans-serif',AR='600 58px "Noto Naskh Arabic"';
+    clip.lines.forEach((l,i)=>{
+      // افتتاحية الاسم المغنّاة بالعربي (مثل «يا وَلِيّ») قبل السطر الإنجليزي: تملأ الفراغ بين الأسطر
+      if(l.ar){
+        const ps=i>0?clip.lines[i-1].t1+.2:0,s0=Math.max(ps,l.t0-3,0),oa=fade(lt,s0,l.t0+.2,.5,.35);
+        if(oa>0)textBlock(l.ar.replace(/ْ(?=[\s،,.]|$)/g,'').replace(/[،,]\s*$/,''),'700 84px "Reem Kufi"',H*.55,100,GOLD,oa*al,900);
+      }
       const la=fade(lt,l.t0,Math.max(l.t1,l.t0+1.8),.4,.5);
       if(la>0&&l.en){
-        textBlock(l.en,'500 46px Inter,Arial,sans-serif',H*.56,76,INK,la*al,900,'ltr');
-        if(l.tr)textBlock(l.tr,'600 58px "Noto Naskh Arabic"',H*.64,100,GOLD,la*al,900);
+        const n=wrap(l.en,EN,900,'ltr').length,y0=H*.52,yAr=y0+(n-1)*70+110;
+        textBlock(l.en,EN,y0+(n-1)*35,70,INK,la*al,900,'ltr');
+        if(l.tr)textBlock(l.tr,AR,yAr,90,GOLD,la*al,900);
       }
     });
   }
@@ -251,7 +257,7 @@ function mix(ctx,outs,buf,wbuf,t0,tl){
   wg.gain.setValueAtTime(HI,t0+tl.intro-.8);wg.gain.linearRampToValueAtTime(LO,t0+tl.intro+.4);
   wg.gain.setValueAtTime(LO,t0+tl.nEnd-2);wg.gain.linearRampToValueAtTime(HI,t0+tl.nEnd+.6);
   wg.gain.setValueAtTime(HI,t0+tl.total-2.5);wg.gain.linearRampToValueAtTime(0,t0+tl.total);
-  src.start(t0+tl.intro);wsrc.start(t0);
+  wsrc.loop=true;src.start(t0+tl.intro);wsrc.start(t0);
   return [src,wsrc];
 }
 /* ---- معاينة مباشرة ---- */
