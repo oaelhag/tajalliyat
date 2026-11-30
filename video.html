@@ -7,6 +7,9 @@
 <title>فيديو تجريبي — تجليات الأسماء</title>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
 :root{--bg:#0e1420;--ink:#f3ead7;--soft:#b9b3a4;--gold:#d9b46a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 14px 40px}
@@ -145,7 +148,7 @@ function frame(t,P,clip,tl){
     const lt=t-tl.intro;
     clip.lines.forEach(l=>{
       const la=fade(lt,l.t0,Math.max(l.t1,l.t0+1.8),.4,.5);
-      if(la>0&&l.en)textBlock(l.en,'500 54px "Noto Sans","Helvetica Neue",Arial,sans-serif',H*.62,78,INK,la*al,900,'ltr');
+      if(la>0&&l.en)textBlock(l.en,'500 54px Inter,Arial,sans-serif',H*.62,78,INK,la*al,900,'ltr');
     });
   }
   // 3) الآية
@@ -172,7 +175,7 @@ function frame(t,P,clip,tl){
   al=fade(t,tl.cEnd,tl.total,.6,.01);
   if(al>0){
     textBlock('تجليات الأسماء','700 110px "Reem Kufi"',H*.42,120,GOLD,al);
-    textBlock('tajalliyat.com','400 44px "Noto Sans",Arial,sans-serif',H*.50,70,SOFT,al,900,'ltr');
+    textBlock('tajalliyat.com','400 44px Inter,Arial,sans-serif',H*.50,70,SOFT,al,900,'ltr');
   }
 }
 function makeTL(P,clip){
@@ -186,7 +189,7 @@ async function drawStill(){
   $('status').textContent='مدة الفيديو ≈ '+Math.round(tl.total)+' ث';
 }
 function fontsReady(){
-  return Promise.all(['700 40px "Reem Kufi"','400 40px "Amiri Quran"','500 30px "IBM Plex Sans Arabic"','600 30px "Noto Naskh Arabic"'].map(f=>document.fonts.load(f,'تجليات'))).catch(()=>{});
+  return Promise.all(['700 40px "Reem Kufi"','400 40px "Amiri Quran"','500 30px "IBM Plex Sans Arabic"','600 30px "Noto Naskh Arabic"','500 30px Inter'].map(f=>document.fonts.load(f,'تجليات Ya Allah'))).catch(()=>{});
 }
 /* ---- تشغيل / تسجيل ---- */
 function stop(){if(run){run.cancel();run=null}$('play').textContent='▶ معاينة';$('rec').disabled=false;$('play').disabled=false}
@@ -199,6 +202,9 @@ async function go(record){
   const buf=await AC.decodeAudioData(await (await fetch(clip.url)).arrayBuffer());
   const dest=AC.createMediaStreamDestination(),src=AC.createBufferSource();
   src.buffer=buf;src.connect(AC.destination);src.connect(dest);
+  const wbuf=await AC.decodeAudioData(await (await fetch('videos/exp/waves.mp3')).arrayBuffer());
+  const wsrc=AC.createBufferSource(),wg=AC.createGain();
+  wsrc.buffer=wbuf;wsrc.connect(wg);wg.connect(AC.destination);wg.connect(dest);
   let rec=null,chunks=[],mime='';
   if(record){
     if(!window.MediaRecorder){$('status').textContent='متصفحك لا يدعم التسجيل. جرّب Chrome أو Safari حديث.';AC.close();return}
@@ -209,7 +215,7 @@ async function go(record){
   }
   let cancelled=false,raf=0;
   const done=new Promise(res=>{
-    run={cancel(){cancelled=true;cancelAnimationFrame(raf);try{src.stop()}catch(e){};try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){};AC.close();res()}};
+    run={cancel(){cancelled=true;cancelAnimationFrame(raf);try{src.stop()}catch(e){};try{wsrc.stop()}catch(e){};try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){};AC.close();res()}};
     if(rec)rec.onstop=()=>res();
   });
   $('play').textContent='■ إيقاف';$('play').onclick=()=>stop();
@@ -217,6 +223,13 @@ async function go(record){
   $('result').style.display='none';
   if(rec)rec.start(500);
   const t0=AC.currentTime+.15;src.start(t0+tl.intro);
+  // موج البحر: عالٍ خارج النشيد، خافت تحته
+  const HI=1.4,LO=.14;
+  wg.gain.setValueAtTime(0,t0);wg.gain.linearRampToValueAtTime(HI,t0+1);
+  wg.gain.setValueAtTime(HI,t0+tl.intro-.8);wg.gain.linearRampToValueAtTime(LO,t0+tl.intro+.4);
+  wg.gain.setValueAtTime(LO,t0+tl.nEnd-2);wg.gain.linearRampToValueAtTime(HI,t0+tl.nEnd+.6);
+  wg.gain.setValueAtTime(HI,t0+tl.total-2.5);wg.gain.linearRampToValueAtTime(0,t0+tl.total);
+  wsrc.start(t0);
   const loop=()=>{
     if(cancelled)return;
     const t=Math.max(0,AC.currentTime-t0);
