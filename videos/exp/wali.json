@@ -1,0 +1,33 @@
+{
+ "id": "wali",
+ "song": 7,
+ "name": "الولي",
+ "duration": 26.6,
+ "src_start": 209.0,
+ "lines": [
+  {
+   "t0": 0,
+   "t1": 4.2,
+   "ar": "يَا وَلِيّ",
+   "en": "You looked after me when I was weak,"
+  },
+  {
+   "t0": 7.02,
+   "t1": 11.3,
+   "ar": "يَا وَلِيّ",
+   "en": "You answered what I was too tired to speak,"
+  },
+  {
+   "t0": 11.3,
+   "t1": 17.88,
+   "ar": "",
+   "en": "You bring me the right ones, and keep the wrong ones from me,"
+  },
+  {
+   "t0": 22.42,
+   "t1": 25.4,
+   "ar": "يَا وَلِيّ، يَا وَلِيّ",
+   "en": "You're the Friend that I seek."
+  }
+ ]
+}
