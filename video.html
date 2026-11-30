@@ -83,7 +83,7 @@ const W=1080,H=1920,cv=document.getElementById('cv'),cx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const INTRO=5,AYAH=6,ACT=5,END=3;
-const OW=720,OH=1280,FPS=30; // مقاس التصدير (يناسب واتساب)
+let OW=720,OH=1280;const FPS=30; // مقاس التصدير (يناسب واتساب)
 let cur=0,run=null,clipData={},LITE=false;
 function setScale(sc){cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);cx.setTransform(sc,0,0,sc,0,0)}
 const S={who:'me',g:'m',name:''};
@@ -183,28 +183,28 @@ function frame(t,P,clip,tl){
   let al=fade(t,0,tl.intro,.6,.6);
   if(al>0){
     const gr=greeting();
-    if(gr)textBlock(gr,'600 64px "Noto Naskh Arabic"',H*.20,90,SOFT,al,900);
+    if(gr)textBlock(gr,'600 72px "Noto Naskh Arabic"',H*.20,100,SOFT,al,900);
     textBlock(f.label,'700 120px "Reem Kufi"',H*.34,140,GOLD,al,900);
-    textBlock(f.open,'500 54px "IBM Plex Sans Arabic"',H*.50,100,INK,al,880);
-    if(S.who==='other')textBlock(EXTRA_OTHER,'600 50px "Noto Naskh Arabic"',H*.68,90,GOLD,al*.95,880);
+    textBlock(f.open,'500 62px "IBM Plex Sans Arabic"',H*.50,112,INK,al,900);
+    if(S.who==='other')textBlock(EXTRA_OTHER,'600 58px "Noto Naskh Arabic"',H*.68,100,GOLD,al*.95,900);
   }
   // النشيد: الاسم + سطر إنجليزي + ترجمته العربية
   al=fade(t,tl.intro,tl.nEnd,.8,1.2);
   if(al>0){
     textBlock(a.name,'700 220px "Reem Kufi"',H*.26,200,GOLD,al,950);
-    textBlock(a.tagline,'400 46px "IBM Plex Sans Arabic"',H*.38,80,SOFT,al*.9,860);
-    const lt=t-tl.intro,EN='600 44px Poppins,Arial,sans-serif',AR='600 56px Cairo,"Noto Naskh Arabic"';
+    textBlock(a.tagline,'400 50px "IBM Plex Sans Arabic"',H*.37,84,SOFT,al*.9,960);
+    const lt=t-tl.intro,EN='600 60px Poppins,Arial,sans-serif',AR='600 72px Cairo,"Noto Naskh Arabic"';
     clip.lines.forEach((l,i)=>{
       // افتتاحية الاسم المغنّاة بالعربي (مثل «يا وَلِيّ») قبل السطر الإنجليزي: تملأ الفراغ بين الأسطر
       if(l.ar){
         const ps=i>0?clip.lines[i-1].t1+.2:0,s0=Math.max(ps,l.t0-3,0),oa=fade(lt,s0,l.t0+.2,.5,.35);
-        if(oa>0)textBlock(l.ar.replace(/ْ(?=[\s،,.]|$)/g,'').replace(/[،,]\s*$/,''),'700 84px "Reem Kufi"',H*.55,100,GOLD,oa*al,900);
+        if(oa>0)textBlock(l.ar.replace(/ْ(?=[\s،,.]|$)/g,'').replace(/[،,]\s*$/,''),'700 100px "Reem Kufi"',H*.55,120,GOLD,oa*al,940);
       }
       const la=fade(lt,l.t0,Math.max(l.t1,l.t0+1.8),.4,.5);
       if(la>0&&l.en){
-        const n=wrap(l.en,EN,900,'ltr').length,y0=H*.52,yAr=y0+(n-1)*70+110;
-        textBlock(l.en,EN,y0+(n-1)*35,70,INK,la*al,900,'ltr');
-        if(l.tr)textBlock(l.tr,AR,yAr,90,GOLD,la*al,900);
+        const n=wrap(l.en,EN,960,'ltr').length,m=l.tr?wrap(l.tr,AR,960,'rtl').length:0,top=H*.47;
+        textBlock(l.en,EN,top+n*43,86,INK,la*al,960,'ltr');
+        if(l.tr)textBlock(l.tr,AR,top+n*86+36+m*56,112,GOLD,la*al,960);
       }
     });
   }
@@ -212,33 +212,33 @@ function frame(t,P,clip,tl){
   al=fade(t,tl.nEnd,tl.mEnd,.7,.7);
   if(al>0){
     textBlock('رسالة','600 52px "Reem Kufi"',H*.22,80,GOLD,al);
-    textBlock(f.message,'500 52px "IBM Plex Sans Arabic"',H*.46,92,INK,al,900);
+    textBlock(f.message,'500 64px "IBM Plex Sans Arabic"',H*.46,112,INK,al,960);
   }
   // الآية
   al=fade(t,tl.mEnd,tl.aEnd,.7,.7);
   if(al>0){
-    textBlock('﴿ '+f.ayah.text+' ﴾','400 70px "Amiri Quran","Amiri Quran Local","Noto Naskh Arabic"',H*.42,150,INK,al,900);
-    textBlock('سورة '+f.ayah.surah+'، الآية '+AR(f.ayah.num),'400 38px "IBM Plex Sans Arabic"',H*.62,70,SOFT,al,900);
+    textBlock('﴿ '+f.ayah.text+' ﴾','400 80px "Amiri Quran","Amiri Quran Local","Noto Naskh Arabic"',H*.42,168,INK,al,960);
+    textBlock('سورة '+f.ayah.surah+'، الآية '+AR(f.ayah.num),'400 46px "IBM Plex Sans Arabic"',H*.64,80,SOFT,al,960);
   }
   // الدعاء
   al=fade(t,tl.aEnd,tl.dEnd,.6,.6);
   if(al>0){
     const long=P.duaText.length>110;
     textBlock('دعاء','600 52px "Reem Kufi"',H*.20,80,GOLD,al);
-    textBlock('«'+P.duaText+'»',long?'600 52px "Noto Naskh Arabic"':'600 66px "Noto Naskh Arabic"',H*.42,long?96:124,INK,al,900);
-    textBlock(P.duaSrc,'400 34px "IBM Plex Sans Arabic"',H*.70,60,SOFT,al*.85,880);
+    textBlock('«'+P.duaText+'»',long?'600 62px "Noto Naskh Arabic"':'600 76px "Noto Naskh Arabic"',H*.42,long?116:140,INK,al,960);
+    textBlock(P.duaSrc,'400 42px "IBM Plex Sans Arabic"',H*.72,72,SOFT,al*.85,940);
   }
   // اليوم
   al=P.act?fade(t,tl.dEnd,tl.cEnd,.6,.6):0;
   if(al>0){
     textBlock('اليوم','600 56px "Reem Kufi"',H*.36,80,GOLD,al);
-    textBlock(P.act,'500 62px "IBM Plex Sans Arabic"',H*.48,110,INK,al,880);
+    textBlock(P.act,'500 72px "IBM Plex Sans Arabic"',H*.48,124,INK,al,940);
   }
   // التوقيع
   al=fade(t,tl.cEnd,tl.total,.6,.01);
   if(al>0){
     textBlock('تجليات الأسماء','700 110px "Reem Kufi"',H*.42,120,GOLD,al);
-    textBlock('tajalliyat.com','400 44px Inter,Arial,sans-serif',H*.50,70,SOFT,al,900,'ltr');
+    textBlock('tajalliyat.com','400 52px Inter,Arial,sans-serif',H*.50,80,SOFT,al,900,'ltr');
   }
 }
 async function drawStill(){
@@ -316,8 +316,13 @@ async function exportMp4(){
     const pcm=await OC.startRendering();
     const rms=rmsOf(pcm);diag('pcm rms '+rms.toFixed(4));
     if(rms<.002)throw new Error('الصوت المركَّب فارغ');
-    const budget=13.5e6*8,abps=96000,vbps=Math.max(8e5,Math.min(3e6,Math.floor(budget/tl.total)-abps));
-    if(!(await MB.canEncodeVideo('avc',{width:OW,height:OH,bitrate:vbps})))throw new Error('H264');
+    const budget=13.5e6*8,abps=96000;let vbps=Math.max(8e5,Math.min(3e6,Math.floor(budget/tl.total)-abps));
+    let okSize=false;
+    for(const [w,h] of [[720,1280],[540,960],[480,854],[360,640]]){if(await MB.canEncodeVideo('avc',{width:w,height:h,bitrate:Math.min(vbps,w*h*3)})){OW=w;OH=h;okSize=true;break}}
+    if(!okSize){
+      let pr=[];try{for(const c of ['avc1.42001f','avc1.4d001f','avc1.64001f'])pr.push(c.slice(5,9)+':'+((await VideoEncoder.isConfigSupported({codec:c,width:540,height:960,bitrate:1e6})).supported?'y':'n'))}catch(e){pr.push('?')}
+      diag('لا يوجد مرمِّز H.264 في هذا المتصفح ('+pr.join(' ')+')');throw new Error('H264')}
+    vbps=Math.min(vbps,OW*OH*3);
     const out=document.createElement('canvas');out.width=OW;out.height=OH;const ox=out.getContext('2d');
     const output=new MB.Output({format:new MB.Mp4OutputFormat({fastStart:'in-memory'}),target:new MB.BufferTarget()});
     const vs=new MB.CanvasSource(out,{codec:'avc',bitrate:vbps,keyFrameInterval:2});
@@ -349,7 +354,7 @@ async function exportMp4(){
     if(isFinite(dur)){diag('pcm rms '+rms.toFixed(4)+' | duration '+dur.toFixed(1)+'/'+tl.total.toFixed(1));if(dur<tl.total-2)dnote=' · ⚠ المدة '+Math.round(dur)+' ث أقل من المتوقع '+Math.round(tl.total)+' ث، جرّب «تسجيل مباشر» أدناه'}
     showResult(blob,'mp4',P,(chk?' · '+chk:'')+dnote);
   }catch(e){
-    if(e&&e.message!=='cancel'){console.error(e);window.__err=String(e&&e.stack||e);diag('MP4 error: '+String(e&&e.message||e).slice(0,120));$('status').textContent='تعذّر تصدير MP4 على هذا المتصفح، سأسجّل مباشرة بدلاً منه (قد لا يقبله واتساب)…';await new Promise(r=>setTimeout(r,1500));run=null;return recordLive()}
+    if(e&&e.message!=='cancel'){console.error(e);window.__err=String(e&&e.stack||e);if(e.message!=='H264')diag('MP4 error: '+String(e&&e.message||e).slice(0,120));$('status').textContent='تعذّر تصدير MP4 على هذا المتصفح، سأسجّل مباشرة بدلاً منه (قد لا يقبله واتساب)…';await new Promise(r=>setTimeout(r,1500));run=null;return recordLive()}
   }
   run=null;$('rec').disabled=false;$('play').disabled=false;
 }
