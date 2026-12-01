@@ -1,0 +1,37 @@
+{
+ "id": "nasir",
+ "song": 11,
+ "name": "النصير",
+ "duration": 29.8,
+ "src_start": 216.7,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 6.7,
+   "ar": "يَا نَصِيرْ",
+   "en": "when I'm weak, You are the help that will remain,",
+   "tr": "حين أضعف، أنت العون الذي يبقى،"
+  },
+  {
+   "t0": 7.5,
+   "t1": 13.7,
+   "ar": "يَا نَصِيرْ",
+   "en": "when I'm wronged, I bring You all my pain,",
+   "tr": "حين أُظلم، أحمل إليك كل ألمي،"
+  },
+  {
+   "t0": 13.8,
+   "t1": 20.5,
+   "ar": "",
+   "en": "help comes in the way, and the time, that You know is best,",
+   "tr": "العون يأتي بالطريقة والوقت اللذين تعلم أنهما الأفضل،"
+  },
+  {
+   "t0": 21.1,
+   "t1": 28.3,
+   "ar": "يَا نَصِيرْ، يَا نَصِيرْ",
+   "en": "I'll stay with the truth, and I'll refrain.",
+   "tr": "سأبقى مع الحق، وأمتنع عن الظلم."
+  }
+ ]
+}

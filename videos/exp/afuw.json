@@ -1,0 +1,37 @@
+{
+ "id": "afuw",
+ "song": 6,
+ "name": "العفو",
+ "duration": 29.5,
+ "src_start": 199.7,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 5.7,
+   "ar": "يَا عَفُوّ",
+   "en": "You wipe the page I thought was permanent,",
+   "tr": "تمحو الصفحة التي ظننتها دائمة،"
+  },
+  {
+   "t0": 7.3,
+   "t1": 12.5,
+   "ar": "يَا عَفُوّ",
+   "en": "You taught me letting go is not losing,",
+   "tr": "علّمتني أن التخلّي ليس خسارة،"
+  },
+  {
+   "t0": 14.3,
+   "t1": 18.1,
+   "ar": "",
+   "en": "You are the One who frees the one who forgives,",
+   "tr": "أنت الذي تحرّر من يعفو،"
+  },
+  {
+   "t0": 20.1,
+   "t1": 27.9,
+   "ar": "يَا عَفُوّ، يَا عَفُوّ",
+   "en": "widen my heart enough to forgive.",
+   "tr": "وسّع قلبي حتى أعفو."
+  }
+ ]
+}

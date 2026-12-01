@@ -1,0 +1,37 @@
+{
+ "id": "hakim",
+ "song": 1,
+ "name": "الحكيم",
+ "duration": 22.3,
+ "src_start": 115.3,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 6.0,
+   "ar": "",
+   "en": "Ya Hakeem, You set each moment in its perfect place,",
+   "tr": "يا حكيم، تضع كل لحظة في موضعها الأتم،"
+  },
+  {
+   "t0": 6.2,
+   "t1": 10.7,
+   "ar": "",
+   "en": "What feels like waiting is Your wisdom, moving at its pace,",
+   "tr": "ما يبدو انتظارًا هو حكمتك تمضي بخطاها،"
+  },
+  {
+   "t0": 10.9,
+   "t1": 14.8,
+   "ar": "",
+   "en": "Nothing is wasted, nothing lost without a trace,",
+   "tr": "لا شيء يضيع، ولا شيء يُفقد بلا أثر،"
+  },
+  {
+   "t0": 14.9,
+   "t1": 20.7,
+   "ar": "",
+   "en": "Ya Hakeem, I trust Your timing, I trust Your grace.",
+   "tr": "يا حكيم، أثق بتوقيتك، وأثق بفضلك."
+  }
+ ]
+}

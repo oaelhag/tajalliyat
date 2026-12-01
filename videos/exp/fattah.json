@@ -1,0 +1,37 @@
+{
+ "id": "fattah",
+ "song": 3,
+ "name": "الفتّاح",
+ "duration": 16.6,
+ "src_start": 194.8,
+ "lines": [
+  {
+   "t0": 0.6,
+   "t1": 3.2,
+   "ar": "",
+   "en": "Ya Fattaah, open what is closed,",
+   "tr": "يا فتّاح، افتح ما أُغلق،"
+  },
+  {
+   "t0": 3.9,
+   "t1": 7.0,
+   "ar": "",
+   "en": "Ya Fattaah, from where I never thought,",
+   "tr": "يا فتّاح، من حيث لم أحتسب،"
+  },
+  {
+   "t0": 7.2,
+   "t1": 10.8,
+   "ar": "",
+   "en": "You open hearts and doors I never knocked on,",
+   "tr": "تفتح القلوب والأبواب التي لم أطرقها،"
+  },
+  {
+   "t0": 11.2,
+   "t1": 15.2,
+   "ar": "",
+   "en": "Ya Fattaah, Ya Fattaah, open a way for me.",
+   "tr": "يا فتّاح، يا فتّاح، افتح لي طريقًا."
+  }
+ ]
+}
