@@ -23,7 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans A
 h1{font-family:"Reem Kufi",serif;font-weight:700;font-size:26px;margin:8px 0 2px;color:var(--gold)}
 .note{color:var(--soft);font-size:14px;margin:0 0 14px;text-align:center;max-width:460px;line-height:1.8}
 .feels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:460px;margin-bottom:12px}
-.feels button{background:#18202f;color:var(--ink);border:1px solid #2c3750;border-radius:14px;padding:12px 4px;font:600 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.feels button{background:#18202f;color:var(--ink);border:1px solid #2c3750;border-radius:14px;padding:16px 4px;font:600 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .feels button small{display:block;font-weight:400;color:var(--soft);font-size:12px;margin-top:2px}
 .feels button[aria-pressed=true]{border-color:var(--gold);background:#222c40}
 .stage{width:min(100%,360px);aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 10px 40px #0008}
@@ -40,7 +40,7 @@ canvas{width:100%;height:100%;display:block}
 .adv summary{cursor:pointer;font:600 15px "IBM Plex Sans Arabic",sans-serif;color:var(--gold)}
 .adv .lbl{display:block;color:var(--soft);font-size:13px;margin:12px 0 6px}
 .adv .seg{flex-wrap:wrap}.adv .seg button{font-size:14px;min-width:30%}
-.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:460px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:460px;margin:22px 0 14px;padding-top:16px;border-top:1px solid #222c40}
 .chips .capt{flex:0 0 100%;text-align:center;font:400 13px "IBM Plex Sans Arabic",sans-serif;color:#9aa6bd;margin-bottom:2px}
 .chips button{background:#18202f;color:var(--ink);border:1px solid #2c3750;border-radius:999px;padding:7px 12px;font:500 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .chips button[aria-pressed=true]{border-color:var(--gold);background:#222c40}
@@ -88,7 +88,7 @@ canvas{width:100%;height:100%;display:block}
 
 <script>
 const CLIPOF={anxious:'wakil',lonely:'wali',tired:'rauf',grateful:'shakur',rizq:'razzaq',angry:'halim',wronged:'nasir'}; // المشاعر التي لها مقطع نشيد
-const CLIPS=new Set(['wakil','wali','rauf','shakur','jabbar','fattah','hafiz','wadud','barr','hamid','halim','afuw','sabur','samibasir','razzaq','wahhab','latif','hakim','hayyqayyum','samad','nasir','ghanihamid']); // الأسماء التي لها مقطع نشيد
+const CLIPS=new Set(['wakil','wali','rauf','shakur','jabbar','fattah','hafiz','wadud','barr','hamid','halim','afuw','sabur','samibasir','razzaq','wahhab','latif','hakim','hayyqayyum','samad','nasir','ghanihamid','satir','ghafurrahim']); // الأسماء التي لها مقطع نشيد
 const PAIRS=FEEL.map(f=>{const nm=CLIPOF[f.id]||f.names.find(n=>CLIPS.has(n))||f.names[0];return {feel:f.id,clip:CLIPS.has(nm)?nm:null,name:nm}});
 // الملفات الصوتية: wakil, wali, rauf, shakur (اسم الملف shakur.mp3 في المجلد shakur)
 const FILE={wakil:'wakil',wali:'wali',rauf:'rauf',shakur:'shakur'};
@@ -170,7 +170,7 @@ function buildButtons(){
   PAIRS.forEach((p,i)=>{
     const f=FEEL.find(x=>x.id===p.feel),a=ASMA.find(x=>x.id===(S.nameBy[p.feel]||p.name));
     const b=document.createElement('button');
-    b.innerHTML=f.label+'<small>'+a.plain+'</small>';
+    b.textContent=f.label;
     b.setAttribute('aria-pressed',i===cur);
     b.onclick=()=>{stop();cur=i;[...el.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i));buildNames();drawStill();};
     el.appendChild(b);
@@ -183,7 +183,7 @@ function buildNames(){
   f.names.forEach(id=>{const a=ASMA.find(x=>x.id===id);if(!a)return;
     const b=document.createElement('button');b.textContent=a.plain;if(CLIPS.has(id))b.className='nash';b.title=CLIPS.has(id)?'له مقطع نشيد':'بلا نشيد بعد';
     b.setAttribute('aria-pressed',id===P.a.id);
-    b.onclick=()=>{if(run)return;S.nameBy[f.id]=id;const sm=$('feels').children[cur].querySelector('small');if(sm)sm.textContent=a.plain;buildNames();$('result').style.display='none';drawStill()};
+    b.onclick=()=>{if(run)return;S.nameBy[f.id]=id;buildNames();$('result').style.display='none';drawStill()};
     el.appendChild(b)});
 }
 async function getClip(P){

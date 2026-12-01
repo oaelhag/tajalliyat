@@ -1,0 +1,37 @@
+{
+ "id": "ghafurrahim",
+ "song": 12,
+ "name": "الغفور الرحيم",
+ "duration": 31.1,
+ "src_start": 173.9,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 5.9,
+   "ar": "يَا غَفُورْ يَا رَحِيمْ",
+   "en": "You forgive what haunts my mind,",
+   "tr": "تغفر ما يطاردني في ذهني،"
+  },
+  {
+   "t0": 6.3,
+   "t1": 13.9,
+   "ar": "يَا غَفُورْ يَا رَحِيمْ",
+   "en": "and after the pardon, You are kind,",
+   "tr": "وبعد المغفرة تكون لطيفًا بي،"
+  },
+  {
+   "t0": 14.1,
+   "t1": 18.4,
+   "ar": "",
+   "en": "pardon is only where Your kindness starts,",
+   "tr": "المغفرة هي بداية لطفك فقط،"
+  },
+  {
+   "t0": 18.4,
+   "t1": 29.5,
+   "ar": "يَا غَفُورْ يَا رَحِيمْ، يَا غَفُورْ يَا رَحِيمْ",
+   "en": "I leave the weight behind.",
+   "tr": "أترك خلفي الثِّقل."
+  }
+ ]
+}
