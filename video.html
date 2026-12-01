@@ -67,6 +67,8 @@ canvas{width:100%;height:100%;display:block}
     <small>العادية مناسبة لواتساب (حوالي 4 م.ب). العالية حجمها أكبر وقد لا يقبلها واتساب. لو جهازك لا يدعم مقاساً تنزل الصفحة تلقائياً لمقاس أصغر.</small>
     <span class="lbl">٢. الخلفية</span>
     <div class="seg" data-opt="bg"><button data-v="auto" aria-pressed="true">حسب الشعور</button><button data-v="lapis" aria-pressed="false">ليل أزرق</button><button data-v="gold" aria-pressed="false">ذهبي دافئ</button><button data-v="green" aria-pressed="false">أخضر</button><button data-v="dark" aria-pressed="false">داكن هادئ</button></div>
+    <span class="lbl" style="font-size:13px;opacity:.85">أو خلفية مصوّرة:</span>
+    <div class="seg" data-opt="bg"><button data-v="photo" aria-pressed="false">صورة تناسب الشعور</button><button data-v="img:rain" aria-pressed="false">مطر على زجاج</button><button data-v="img:lake" aria-pressed="false">بحيرة ليلًا</button><button data-v="img:lamp" aria-pressed="false">سراج صغير</button><button data-v="img:grove" aria-pressed="false">غابة وضباب</button><button data-v="img:lantern" aria-pressed="false">ورق: ليل وفانوس</button><button data-v="img:dawn" aria-pressed="false">ورق: فجر</button><button data-v="img:dusk" aria-pressed="false">ورق: غروب</button></div>
     <div id="langbox" style="display:none"><span class="lbl">٣. لغة الرسالة</span>
     <div class="seg" data-opt="lang"><button data-v="ar" aria-pressed="true">العربية</button><button data-v="en" aria-pressed="false">English</button></div>
     <small>الإنجليزية مخفية حتى يعتمدها المراجع الشرعي (تظهر بإضافة ‎?lang‎ إلى الرابط للتجربة فقط).</small></div>
@@ -238,7 +240,30 @@ function textBlock(text,font,cy,lh,color,alpha,maxW,dir){
   cx.restore();
 }
 function fade(t,a,b,fi=.5,fo=.5){if(t<a||t>b)return 0;return Math.min(1,(t-a)/fi,(b-t)/fo)}
-function background(t,hue){
+/* ---- خلفيات مصوّرة (assets/bg) ---- */
+const BGIMG={rain:{dim:.30},lake:{dim:.28},lamp:{dim:.18},grove:{dim:.52},lantern:{dim:.18,top:.62},dawn:{dim:.36,top:.55},dusk:{dim:.26}};
+const FEELBG={sad:'rain',worried:'rain',anxious:'lake',afraid:'lantern',lonely:'lamp',weak:'lamp',tired:'grove',confused:'grove',guilty:'dawn',grateful:'dawn',rizq:'dawn',angry:'dusk',wronged:'dusk'};
+const bgCache={};
+function bgId(feel){const v=S.bg;if(v==='photo')return FEELBG[feel]||null;if(v&&v.startsWith('img:')&&BGIMG[v.slice(4)])return v.slice(4);return null}
+function loadBgImg(id){
+  if(!id)return Promise.resolve(null);
+  if(bgCache[id])return bgCache[id].p;
+  const im=new Image(),p=new Promise(res=>{im.onload=()=>res(im);im.onerror=()=>{delete bgCache[id];res(null)};im.src='assets/bg/'+id+'.jpg'});
+  bgCache[id]={im,p};return p;
+}
+function drawPhotoBg(id,t){
+  const c=bgCache[id];if(!c||!c.im.complete||!c.im.naturalWidth)return false;
+  const im=c.im,z=1+Math.min(.035,t*.0006),sw=im.naturalWidth/z,sh=im.naturalHeight/z,r=Math.max(W/sw,H/sh),
+        w=sw*r,h=sh*r;
+  cx.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,0,0,W,H);
+  const d=BGIMG[id].dim,g=cx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'rgba(0,0,0,'+(d*.9).toFixed(3)+')');g.addColorStop(.5,'rgba(0,0,0,'+d.toFixed(3)+')');g.addColorStop(1,'rgba(0,0,0,'+(d*1.1).toFixed(3)+')');
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  if(BGIMG[id].top){const k=cx.createLinearGradient(0,0,0,H*.46);k.addColorStop(0,'rgba(0,0,0,'+BGIMG[id].top+')');k.addColorStop(.7,'rgba(0,0,0,'+(BGIMG[id].top*.7).toFixed(3)+')');k.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=k;cx.fillRect(0,0,W,H*.46)}
+  return true;
+}
+function background(t,hue,feel){
+  const pid=bgId(feel);if(pid&&drawPhotoBg(pid,t))return;
   const [c1,c2,gl]=HUE[hue]||HUE.gold;
   const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,c1);g.addColorStop(1,c2);
   cx.fillStyle=g;cx.fillRect(0,0,W,H);
@@ -267,7 +292,7 @@ function makeTL(P,clip){
 }
 function frame(t,P,clip,tl){
   const {a,f}=P;
-  background(t,S.bg==='auto'?f.hue:S.bg);
+  background(t,(S.bg==='auto'||S.bg==='photo'||S.bg.startsWith('img:'))?f.hue:S.bg,f.id);
   let al=fade(t,0,tl.intro,.6,.6);
   if(al>0){
     const gr=greeting();
@@ -350,7 +375,7 @@ async function drawStill(){
   $('status').textContent='مدة الفيديو ≈ '+Math.round(tl.total)+' ث';
 }
 function fontsReady(){
-  return Promise.all(['700 40px "Reem Kufi"','400 40px "Amiri Quran"','500 30px "IBM Plex Sans Arabic"','600 30px "Noto Naskh Arabic"','500 30px Inter','600 30px Poppins','400 30px Poppins','500 30px Poppins','600 30px Cairo'].map(f=>document.fonts.load(f,'تجليات Ya Allah'))).catch(()=>{});
+  return Promise.all([loadBgImg(bgId(pair(cur).f.id)),...['700 40px "Reem Kufi"','400 40px "Amiri Quran"','500 30px "IBM Plex Sans Arabic"','600 30px "Noto Naskh Arabic"','500 30px Inter','600 30px Poppins','400 30px Poppins','500 30px Poppins','600 30px Cairo'].map(f=>document.fonts.load(f,'تجليات Ya Allah'))]).catch(()=>{});
 }
 /* ---- الصوت: نشيد + موج البحر (يُستخدم في المعاينة والتصدير) ---- */
 async function loadAudio(ctx,clip){
@@ -547,7 +572,7 @@ $('gseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
 });
 document.querySelectorAll('[data-opt]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
   if(run)return;S[g.dataset.opt]=b.dataset.v;
-  g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('[data-opt="'+g.dataset.opt+'"] button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('result').style.display='none';drawStill();
 }));
 $('share').onclick=async()=>{
@@ -562,7 +587,7 @@ function applyURL(){
   if(i>=0){cur=i;const fe=FEEL[i],nm=q.get('name');if(nm&&fe.names.includes(nm))S.nameBy[fe.id]=nm}
   if(q.get('who')==='other')S.who='other';if(q.get('g')==='f')S.g='f';
   if(['low','mid','high'].includes(q.get('q')))S.q=q.get('q');
-  if(['auto','lapis','gold','green','dark','red'].includes(q.get('bg')))S.bg=q.get('bg');
+  {const b=q.get('bg');if(['auto','lapis','gold','green','dark','red','photo'].includes(b)||(b&&b.startsWith('img:')&&BGIMG[b.slice(4)]))S.bg=b}
   if(q.get('n'))S.name=q.get('n').slice(0,24);
   $('pname').value=S.name;
   document.querySelectorAll('#who button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.who===S.who));
