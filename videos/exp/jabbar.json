@@ -1,0 +1,37 @@
+{
+ "id": "jabbar",
+ "song": 3,
+ "name": "الجبّار",
+ "duration": 30.0,
+ "src_start": 134.2,
+ "lines": [
+  {
+   "t0": 0.6,
+   "t1": 4.6,
+   "ar": "",
+   "en": "Ya Jabbaar, mend what has been broken,",
+   "tr": "يا جبّار، اجبر ما انكسر،"
+  },
+  {
+   "t0": 8.2,
+   "t1": 12.6,
+   "ar": "",
+   "en": "Ya Jabbaar, make up for what I've lost,",
+   "tr": "يا جبّار، عوّضني عمّا فقدت،"
+  },
+  {
+   "t0": 13.6,
+   "t1": 19.2,
+   "ar": "",
+   "en": "You set the broken, and You comfort the tired,",
+   "tr": "تجبر الكسير وتواسي المتعَب،"
+  },
+  {
+   "t0": 23.2,
+   "t1": 28.6,
+   "ar": "",
+   "en": "Ya Jabbaar, Ya Jabbaar, fill the empty place with Your peace.",
+   "tr": "يا جبّار، يا جبّار، املأ الفراغ بسكينتك."
+  }
+ ]
+}

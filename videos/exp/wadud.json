@@ -1,0 +1,37 @@
+{
+ "id": "wadud",
+ "song": 7,
+ "name": "الودود",
+ "duration": 28.7,
+ "src_start": 137.3,
+ "lines": [
+  {
+   "t0": 0.6,
+   "t1": 5.7,
+   "ar": "يَا وَدُودْ",
+   "en": "You loved me when I was small,",
+   "tr": "أحببتَني حين كنتُ صغيرًا،"
+  },
+  {
+   "t0": 6.1,
+   "t1": 12.3,
+   "ar": "يَا وَدُودْ",
+   "en": "You love me when I have nothing at all,",
+   "tr": "تحبني حين لا أملك شيئًا،"
+  },
+  {
+   "t0": 12.8,
+   "t1": 18.1,
+   "ar": "",
+   "en": "You never asked me to be easy to love,",
+   "tr": "لم تطلب مني أن أكون سهل الحب،"
+  },
+  {
+   "t0": 20.5,
+   "t1": 27.3,
+   "ar": "يَا وَدُودْ، يَا وَدُودْ",
+   "en": "I'm not alone at all.",
+   "tr": "لستُ وحدي أبدًا."
+  }
+ ]
+}

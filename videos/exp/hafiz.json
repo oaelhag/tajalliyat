@@ -1,0 +1,37 @@
+{
+ "id": "hafiz",
+ "song": 5,
+ "name": "الحفيظ",
+ "duration": 16.3,
+ "src_start": 139.3,
+ "lines": [
+  {
+   "t0": 0.6,
+   "t1": 3.7,
+   "ar": "",
+   "en": "Ya Hafeez, You guard what I don't know to guard,",
+   "tr": "يا حفيظ، تحفظ ما لا أعرف كيف أحفظه،"
+  },
+  {
+   "t0": 3.7,
+   "t1": 7.1,
+   "ar": "",
+   "en": "Ya Hafeez, You were guarding me before I knew,",
+   "tr": "يا حفيظ، كنتَ تحفظني قبل أن أعلم،"
+  },
+  {
+   "t0": 7.1,
+   "t1": 10.3,
+   "ar": "",
+   "en": "You turned me away from what I never saw,",
+   "tr": "صرفتَني عمّا لم أره قط،"
+  },
+  {
+   "t0": 10.5,
+   "t1": 14.9,
+   "ar": "",
+   "en": "Ya Hafeez, Ya Hafeez, keep me from what I cannot see.",
+   "tr": "يا حفيظ، يا حفيظ، احفظني مما لا أراه."
+  }
+ ]
+}

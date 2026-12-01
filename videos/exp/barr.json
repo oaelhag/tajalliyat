@@ -1,0 +1,37 @@
+{
+ "id": "barr",
+ "song": 10,
+ "name": "البرّ",
+ "duration": 27.3,
+ "src_start": 58.3,
+ "lines": [
+  {
+   "t0": 0.6,
+   "t1": 5.2,
+   "ar": "يَا بَرّ",
+   "en": "You were kind before I knew,",
+   "tr": "كنتَ بارًّا بي قبل أن أعلم،"
+  },
+  {
+   "t0": 7.9,
+   "t1": 12.5,
+   "ar": "يَا بَرّ",
+   "en": "You gave before I asked, and You still do,",
+   "tr": "أعطيتَ قبل أن أسأل، ولا تزال،"
+  },
+  {
+   "t0": 13.7,
+   "t1": 17.7,
+   "ar": "",
+   "en": "You never waited for me to deserve it,",
+   "tr": "لم تنتظر أن أستحق،"
+  },
+  {
+   "t0": 17.9,
+   "t1": 25.9,
+   "ar": "يَا بَرّ، يَا بَرّ",
+   "en": "the first of everything came from You.",
+   "tr": "أولُ كل شيء جاء منك."
+  }
+ ]
+}
