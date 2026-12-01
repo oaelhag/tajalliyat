@@ -210,11 +210,14 @@ function wrap(text,font,maxW,dir){
   }
   if(line)lines.push(line);return lines;
 }
-function scrim(cy,h,a){
-  const t=cy-h/2-70,g=cx.createLinearGradient(0,t,0,cy+h/2+70),k=(.34*Math.max(0,Math.min(1,a))).toFixed(3);
-  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.2,'rgba(0,0,0,'+k+')');g.addColorStop(.8,'rgba(0,0,0,'+k+')');g.addColorStop(1,'rgba(0,0,0,0)');
-  cx.save();cx.fillStyle=g;cx.fillRect(0,t,W,h+140);cx.restore();
+function panelAt(top,bot,a){ // مربع شبه شفاف خلف النص ليفصله عن الخلفية
+  const x=46,w=W-92,r=52,y=top,h=bot-top,k=Math.max(0,Math.min(1,a));if(k<=0||h<=0)return;
+  cx.save();cx.globalAlpha=k;cx.beginPath();
+  cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();
+  cx.fillStyle='rgba(8,12,22,'+PANEL_A+')';cx.fill();cx.lineWidth=2;cx.strokeStyle='rgba(255,255,255,.10)';cx.stroke();cx.restore();
 }
+const PANEL_A=.56;
+function scrim(cy,h,a){panelAt(cy-h/2-60,cy+h/2+60,a)}
 function revealBlock(text,font,cy,lh,color,alpha,maxW,dir,prog){ // تظهر الكلمات واحدة بعد الأخرى مع القراءة
   const L=wrap(text,font,maxW||880,dir),rtl=(dir||'rtl')==='rtl',y0=cy-(L.length-1)*lh/2,Nw=L.reduce((n,l)=>n+l.split(' ').length,0);
   cx.save();cx.fillStyle=color;cx.font=font;cx.direction=dir||'rtl';cx.textBaseline='middle';cx.textAlign=rtl?'right':'left';
@@ -243,7 +246,7 @@ function textBlock(text,font,cy,lh,color,alpha,maxW,dir){
 }
 function fade(t,a,b,fi=.5,fo=.5){if(t<a||t>b)return 0;return Math.min(1,(t-a)/fi,(b-t)/fo)}
 /* ---- خلفيات مصوّرة (assets/bg) ---- */
-const BGIMG={rain:{dim:.30},lake:{dim:.28},lamp:{dim:.18},grove:{dim:.52},lantern:{dim:.18,top:.62},dawn:{dim:.36,top:.55},dusk:{dim:.26}};
+const BGIMG={rain:{dim:.30},lake:{dim:.28},lamp:{dim:.18},grove:{dim:.40},lantern:{dim:.14,top:.30},dawn:{dim:.24,top:.30},dusk:{dim:.26}};
 /* لكل شعور خلفية مختلفة في كل نمط (غيّر الأسماء هنا فقط عند إضافة صور جديدة) */
 const FEELPHOTO={sad:'rain',worried:'rain',wronged:'rain',anxious:'lake',tired:'lake',weak:'lake',lonely:'lamp',afraid:'lamp',angry:'lamp',confused:'grove',guilty:'grove',grateful:'grove',rizq:'grove'};
 const FEELPAPER={sad:'lantern',lonely:'lantern',tired:'lantern',weak:'lantern',anxious:'lantern',angry:'dusk',wronged:'dusk',worried:'dusk',afraid:'dusk',guilty:'dawn',confused:'dawn',grateful:'dawn',rizq:'dawn'};
@@ -301,7 +304,11 @@ function frame(t,P,clip,tl){
   if(al>0){
     const gr=greeting();
     const E=P.e;
-    if(gr)textBlock(gr,E?PF(500,60):'600 72px "Noto Naskh Arabic"',H*.20,100,SOFT,al,900,E?'ltr':undefined);
+    {const FO=E?PF(500,54):'500 62px "IBM Plex Sans Arabic"',nO=wrap(E?E.open:f.open,FO,940,E?'ltr':undefined).length;
+     let bot=H*.50+nO*(E?42:56)+60;
+     if(S.who==='other'){const FX=E?PF(500,48):'600 58px "Noto Naskh Arabic"',nx=wrap(E?EXTRA_OTHER_EN:EXTRA_OTHER,FX,940,E?'ltr':undefined).length;bot=H*.68+nx*(E?38:50)+60}
+     panelAt(gr?H*.20-110:H*.34-130,bot,al)}
+    if(gr)textBlock(gr,E?PF(700,84):'700 104px "Noto Naskh Arabic"',H*.20,120,INK,al,900,E?'ltr':undefined);
     textBlock(E?E.label:f.label,E?PF(600,110):'700 120px "Reem Kufi"',H*.34,140,GOLD,al,900,E?'ltr':undefined);
     textBlock(E?E.open:f.open,E?PF(500,54):'500 62px "IBM Plex Sans Arabic"',H*.50,E?84:112,INK,al,940,E?'ltr':undefined);
     if(S.who==='other')textBlock(E?EXTRA_OTHER_EN:EXTRA_OTHER,E?PF(500,48):'600 58px "Noto Naskh Arabic"',H*.68,E?76:100,GOLD,al*.95,940,E?'ltr':undefined);
@@ -310,19 +317,22 @@ function frame(t,P,clip,tl){
   al=fade(t,tl.intro,tl.nEnd,.8,1.2);
   if(al>0){
     {cx.save();cx.font='700 220px "Reem Kufi"';const nw=cx.measureText(a.name).width;cx.restore();const px=Math.max(120,Math.min(220,Math.floor(220*940/Math.max(nw,1))));
+    const nT=P.e?1:wrap(a.tagline,'400 50px "IBM Plex Sans Arabic"',960).length;panelAt(H*.26-px*.62-24,H*.37+(P.e?31:nT*42)+44,al);
     textBlock(a.name,'700 '+px+'px "Reem Kufi"',H*.26,px*.9,GOLD,al,950)}
     if(P.e)textBlock(EN_TAG[a.id],PF(400,40),H*.37,62,SOFT,al*.9,960,'ltr');else textBlock(a.tagline,'400 50px "IBM Plex Sans Arabic"',H*.37,84,SOFT,al*.9,960);
-    if(clip.noClip&&P.how){const F='500 60px "IBM Plex Sans Arabic"',n=wrap(P.how,F,960).length;scrim(H*.62,n*104,al);textBlock('كيف يتجلّى لك','600 48px "Reem Kufi"',H*.47,80,GOLD,al,900);revealBlock(P.how,F,H*.62,104,INK,al,960,'rtl',prog(t,tl.intro,tl.nEnd))}
+    if(clip.noClip&&P.how){const F='500 60px "IBM Plex Sans Arabic"',n=wrap(P.how,F,960).length;panelAt(H*.47-90,H*.62+n*52+60,al);textBlock('كيف يتجلّى لك','600 48px "Reem Kufi"',H*.47,80,GOLD,al,900);revealBlock(P.how,F,H*.62,104,INK,al,960,'rtl',prog(t,tl.intro,tl.nEnd))}
     const lt=t-tl.intro,EN='600 60px Poppins,Arial,sans-serif',AR='600 72px Cairo,"Noto Naskh Arabic"';
     clip.lines.forEach((l,i)=>{
       // افتتاحية الاسم المغنّاة بالعربي (مثل «يا وَلِيّ») قبل السطر الإنجليزي: تملأ الفراغ بين الأسطر
       if(l.ar){
         const ps=i>0?clip.lines[i-1].t1+.6:0,s0=Math.max(ps,l.t0-3,0),oa=fade(lt,s0,l.t0+.2,.5,.35);
+        if(oa>0)panelAt(H*.55-100,H*.55+100,oa*al);
         if(oa>0)textBlock(l.ar.replace(/ْ(?=[\s،,.]|$)/g,'').replace(/[،,]\s*$/,''),'700 100px "Reem Kufi"',H*.55,120,GOLD,oa*al,940);
       }
       const la=fade(lt,l.t0,Math.max(l.t1,l.t0+1.8),.4,.5);
       if(la>0&&l.en){
         const n=wrap(l.en,EN,960,'ltr').length,m=l.tr?wrap(l.tr,AR,960,'rtl').length:0,top=H*.47;
+        panelAt(top-50,top+n*86+(l.tr?36+m*112:0)+40,la*al);
         textBlock(l.en,EN,top+n*43,86,INK,la*al,960,'ltr');
         if(l.tr)textBlock(l.tr,AR,top+n*86+36+m*56,112,GOLD,la*al,960);
       }
@@ -331,13 +341,14 @@ function frame(t,P,clip,tl){
   // الرسالة
   al=fade(t,tl.nEnd,tl.mEnd,.7,.7);
   if(al>0){
-    if(P.e){textBlock('Message',PF(600,52),H*.22,80,GOLD,al,900,'ltr');textBlock(P.e.message,PF(500,54),H*.46,86,INK,al,960,'ltr')}
-    else{const F='500 64px "IBM Plex Sans Arabic"',n=wrap(f.message,F,960).length;scrim(H*.46,n*112,al);textBlock('رسالة','600 52px "Reem Kufi"',H*.22,80,GOLD,al);
+    if(P.e){panelAt(H*.22-70,H*.46+wrap(P.e.message,PF(500,54),960,'ltr').length*43+60,al);textBlock('Message',PF(600,52),H*.22,80,GOLD,al,900,'ltr');textBlock(P.e.message,PF(500,54),H*.46,86,INK,al,960,'ltr')}
+    else{const F='500 64px "IBM Plex Sans Arabic"',n=wrap(f.message,F,960).length;panelAt(H*.22-70,H*.46+n*56+60,al);textBlock('رسالة','600 52px "Reem Kufi"',H*.22,80,GOLD,al);
     revealBlock(f.message,F,H*.46,112,INK,al,960,'rtl',prog(t,tl.nEnd,tl.mEnd))}
   }
   // الآية
   al=fade(t,tl.mEnd,tl.aEnd,.7,.7);
   if(al>0){
+    {const nA=wrap('﴿ '+f.ayah.text+' ﴾','400 80px "Amiri Quran","Amiri Quran Local","Noto Naskh Arabic"',960).length;panelAt(H*.42-nA*84-50,(P.e?H*.74:H*.64)+70,al)}
     textBlock('﴿ '+f.ayah.text+' ﴾','400 80px "Amiri Quran","Amiri Quran Local","Noto Naskh Arabic"',H*.42,168,INK,al,960);
     if(P.e){textBlock(P.e.ayahTr,PF(500,46),H*.62,70,INK,al,960,'ltr');textBlock(P.e.surah,PF(400,36),H*.74,60,SOFT,al,960,'ltr')}
     else textBlock('سورة '+f.ayah.surah+'، الآية '+AR(f.ayah.num),'400 46px "IBM Plex Sans Arabic"',H*.64,80,SOFT,al,960);
@@ -346,20 +357,20 @@ function frame(t,P,clip,tl){
   al=fade(t,tl.aEnd,tl.dEnd,.6,.6);
   if(al>0){
     const long=P.duaText.length>110;
-    if(P.e){const lg=P.duaText.length>110;textBlock("Du'a",PF(600,52),H*.20,80,GOLD,al,900,'ltr');
+    if(P.e){const lg=P.duaText.length>110;panelAt(H*.20-70,H*.42+wrap('“'+P.duaText+'”',PF(500,lg?50:60),960,'ltr').length*(lg?40:47)+60,al);panelAt(H*.72-55,H*.72+55,al*.85);textBlock("Du'a",PF(600,52),H*.20,80,GOLD,al,900,'ltr');
       textBlock('“'+P.duaText+'”',PF(500,lg?50:60),H*.42,lg?80:94,INK,al,960,'ltr');
       textBlock(P.duaSrc,PF(400,34),H*.72,56,SOFT,al*.85,940,'ltr')}
-    else{const F=long?'600 62px "Noto Naskh Arabic"':'600 76px "Noto Naskh Arabic"',lh=long?116:140,n=wrap('«'+P.duaText+'»',F,960).length;scrim(H*.42,n*lh,al);textBlock('دعاء','600 52px "Reem Kufi"',H*.20,80,GOLD,al);
+    else{const F=long?'600 62px "Noto Naskh Arabic"':'600 76px "Noto Naskh Arabic"',lh=long?116:140,n=wrap('«'+P.duaText+'»',F,960).length;panelAt(H*.20-70,H*.42+n*lh/2+60,al);panelAt(H*.72-60,H*.72+60,al*.85);textBlock('دعاء','600 52px "Reem Kufi"',H*.20,80,GOLD,al);
     revealBlock('«'+P.duaText+'»',F,H*.42,lh,INK,al,960,'rtl',prog(t,tl.aEnd,tl.dEnd));
     textBlock(P.duaSrc,'400 42px "IBM Plex Sans Arabic"',H*.72,72,SOFT,al*.85,940)}
   }
   // اليوم: كل الأفعال الثلاثة
   al=P.acts?fade(t,tl.dEnd,tl.cEnd,.6,.6):0;
   if(al>0){
-    if(P.e){textBlock('Today',PF(600,56),H*.36,80,GOLD,al,900,'ltr');textBlock(P.acts[0],PF(500,58),H*.48,92,INK,al,940,'ltr')}
+    if(P.e){panelAt(H*.36-80,H*.48+wrap(P.acts[0],PF(500,58),940,'ltr').length*46+60,al);textBlock('Today',PF(600,56),H*.36,80,GOLD,al,900,'ltr');textBlock(P.acts[0],PF(500,58),H*.48,92,INK,al,940,'ltr')}
     else{
       const F='500 56px "IBM Plex Sans Arabic"',items=P.acts.map((x,k)=>AR(k+1)+'. '+x),ns=items.map(x=>wrap(x,F,900).length),tot=ns.reduce((a,b)=>a+b,0)*96+(items.length-1)*44;
-      scrim(H*.5,tot,al);textBlock('اليوم','600 56px "Reem Kufi"',H*.5-tot/2-90,80,GOLD,al);
+      panelAt(H*.5-tot/2-160,H*.5+tot/2+60,al);textBlock('اليوم','600 56px "Reem Kufi"',H*.5-tot/2-90,80,GOLD,al);
       let y=H*.5-tot/2;
       items.forEach((x,k)=>{textBlock(x,F,y+ns[k]*48,96,INK,al,900);y+=ns[k]*96+44});
     }
@@ -367,6 +378,7 @@ function frame(t,P,clip,tl){
   // التوقيع
   al=fade(t,tl.cEnd,tl.total,.6,.01);
   if(al>0){
+    {const nS=P.e?0:wrap('«تجليات» جمع «تجلٍّ»، ومعناه في اللغة أن يظهر الشيء ويتّضح بعد خفاء. ونقصد هنا آثار أسماء الله الحسنى التي نلاحظها في تفاصيل أيامنا، وكيف نعيشها.','400 46px "IBM Plex Sans Arabic"',900).length;panelAt(H*.36-110,P.e?H*.43+90:H*.58+nS*41+60,al)}
     textBlock('تجليات الأسماء','700 110px "Reem Kufi"',H*.36,120,GOLD,al);
     textBlock('tajalliyat.com','400 52px Inter,Arial,sans-serif',H*.43,80,SOFT,al,900,'ltr');
     if(!P.e)textBlock('«تجليات» جمع «تجلٍّ»، ومعناه في اللغة أن يظهر الشيء ويتّضح بعد خفاء. ونقصد هنا آثار أسماء الله الحسنى التي نلاحظها في تفاصيل أيامنا، وكيف نعيشها.','400 46px "IBM Plex Sans Arabic"',H*.58,82,SOFT,al*.92,900);
