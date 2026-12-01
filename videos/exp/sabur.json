@@ -1,0 +1,37 @@
+{
+ "id": "sabur",
+ "song": 4,
+ "name": "الصبور",
+ "duration": 28.6,
+ "src_start": 82.4,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 5.6,
+   "ar": "",
+   "en": "Ya Saboor, You never rush my tears,",
+   "tr": "يا صبور، لا تستعجل دموعي،"
+  },
+  {
+   "t0": 5.8,
+   "t1": 12.8,
+   "ar": "",
+   "en": "Ya Saboor, You hold my slow letting go,",
+   "tr": "يا صبور، تُمسك بي وأنا أتخلّى ببطء،"
+  },
+  {
+   "t0": 13.2,
+   "t1": 17.8,
+   "ar": "",
+   "en": "You never ask me to be fine by morning,",
+   "tr": "لا تطلب مني أن أكون بخير مع الصباح،"
+  },
+  {
+   "t0": 20.0,
+   "t1": 27.0,
+   "ar": "",
+   "en": "Ya Saboor, Ya Saboor, teach me to be steady.",
+   "tr": "يا صبور، يا صبور، علّمني الثبات."
+  }
+ ]
+}

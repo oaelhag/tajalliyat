@@ -1,0 +1,37 @@
+{
+ "id": "wahhab",
+ "song": 9,
+ "name": "الوهّاب",
+ "duration": 27.7,
+ "src_start": 164.5,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 6.8,
+   "ar": "يَا وَهَّابْ",
+   "en": "You gave me more than I had hoped for,",
+   "tr": "أعطيتَني أكثر مما رجوت،"
+  },
+  {
+   "t0": 8.1,
+   "t1": 12.7,
+   "ar": "يَا وَهَّابْ",
+   "en": "and You gave it long before,",
+   "tr": "وأعطيتَ قبل ذلك بزمن،"
+  },
+  {
+   "t0": 13.1,
+   "t1": 19.1,
+   "ar": "",
+   "en": "gifts I never counted on, from where I never looked,",
+   "tr": "عطايا لم أحسب لها حسابًا، من حيث لم أنظر،"
+  },
+  {
+   "t0": 20.4,
+   "t1": 26.1,
+   "ar": "يَا وَهَّابْ، يَا وَهَّابْ",
+   "en": "and You still give more.",
+   "tr": "وما زلتَ تعطي."
+  }
+ ]
+}

@@ -86,8 +86,8 @@ canvas{width:100%;height:100%;display:block}
 <script src="data.js"></script>
 
 <script>
-const CLIPOF={anxious:'wakil',lonely:'wali',tired:'rauf',grateful:'shakur'}; // المشاعر التي لها مقطع نشيد
-const CLIPS=new Set(['wakil','wali','rauf','shakur','jabbar','fattah','hafiz','wadud','barr','hamid']); // الأسماء التي لها مقطع نشيد
+const CLIPOF={anxious:'wakil',lonely:'wali',tired:'rauf',grateful:'shakur',rizq:'razzaq',angry:'halim'}; // المشاعر التي لها مقطع نشيد
+const CLIPS=new Set(['wakil','wali','rauf','shakur','jabbar','fattah','hafiz','wadud','barr','hamid','halim','afuw','sabur','samibasir','razzaq','wahhab']); // الأسماء التي لها مقطع نشيد
 const PAIRS=FEEL.map(f=>{const nm=CLIPOF[f.id]||f.names.find(n=>CLIPS.has(n))||f.names[0];return {feel:f.id,clip:CLIPS.has(nm)?nm:null,name:nm}});
 // الملفات الصوتية: wakil, wali, rauf, shakur (اسم الملف shakur.mp3 في المجلد shakur)
 const FILE={wakil:'wakil',wali:'wali',rauf:'rauf',shakur:'shakur'};
@@ -278,7 +278,8 @@ function frame(t,P,clip,tl){
   // النشيد: الاسم + سطر إنجليزي + ترجمته العربية
   al=fade(t,tl.intro,tl.nEnd,.8,1.2);
   if(al>0){
-    textBlock(a.name,'700 220px "Reem Kufi"',H*.26,200,GOLD,al,950);
+    {cx.save();cx.font='700 220px "Reem Kufi"';const nw=cx.measureText(a.name).width;cx.restore();const px=Math.max(120,Math.min(220,Math.floor(220*940/Math.max(nw,1))));
+    textBlock(a.name,'700 '+px+'px "Reem Kufi"',H*.26,px*.9,GOLD,al,950)}
     if(P.e)textBlock(EN_TAG[a.id],PF(400,40),H*.37,62,SOFT,al*.9,960,'ltr');else textBlock(a.tagline,'400 50px "IBM Plex Sans Arabic"',H*.37,84,SOFT,al*.9,960);
     if(clip.noClip&&P.how){const F='500 60px "IBM Plex Sans Arabic"',n=wrap(P.how,F,960).length;scrim(H*.62,n*104,al);textBlock('كيف يتجلّى لك','600 48px "Reem Kufi"',H*.47,80,GOLD,al,900);revealBlock(P.how,F,H*.62,104,INK,al,960,'rtl',prog(t,tl.intro,tl.nEnd))}
     const lt=t-tl.intro,EN='600 60px Poppins,Arial,sans-serif',AR='600 72px Cairo,"Noto Naskh Arabic"';
