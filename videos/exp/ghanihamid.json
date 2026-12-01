@@ -1,0 +1,37 @@
+{
+ "id": "ghanihamid",
+ "song": 9,
+ "name": "الغني",
+ "duration": 31.4,
+ "src_start": 228.1,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 6.3,
+   "ar": "يَا غَنِيّ",
+   "en": "You need no one, and nothing at all,",
+   "tr": "لا تحتاج أحدًا، ولا شيئًا،"
+  },
+  {
+   "t0": 7.1,
+   "t1": 13.5,
+   "ar": "يَا غَنِيّ",
+   "en": "let me turn to You alone when I call,",
+   "tr": "دعني أتوجّه إليك وحدك حين أدعو،"
+  },
+  {
+   "t0": 15.2,
+   "t1": 21.7,
+   "ar": "",
+   "en": "let the wealth be in my heart, my hands be light,",
+   "tr": "ليكن الغنى في قلبي، وتكن يداي خفيفتين،"
+  },
+  {
+   "t0": 22.2,
+   "t1": 29.9,
+   "ar": "يَا غَنِيّ، يَا غَنِيّ",
+   "en": "what comes from You is never small.",
+   "tr": "ما يأتي منك ليس قليلًا أبدًا."
+  }
+ ]
+}
