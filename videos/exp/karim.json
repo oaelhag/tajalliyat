@@ -1,0 +1,37 @@
+{
+ "id": "karim",
+ "song": 14,
+ "name": "الكريم",
+ "duration": 28.5,
+ "src_start": 197.7,
+ "lines": [
+  {
+   "t0": 2.4,
+   "t1": 5.7,
+   "ar": "يَا كَرِيمْ",
+   "en": "You gave me far more than I was ever told,",
+   "tr": "أعطيتَني أكثر بكثير مما قيل لي،"
+  },
+  {
+   "t0": 7.9,
+   "t1": 12.8,
+   "ar": "يَا كَرِيمْ",
+   "en": "empty hands, and still there is something to hold,",
+   "tr": "أيدٍ فارغة، ومع ذلك يبقى في يدي شيء،"
+  },
+  {
+   "t0": 12.8,
+   "t1": 17.9,
+   "ar": "",
+   "en": "no account kept, and no counting of what I owe,",
+   "tr": "لا تحتفظ بحساب، ولا تعدّ ما أدين به،"
+  },
+  {
+   "t0": 24.0,
+   "t1": 27.3,
+   "ar": "يَا كَرِيمْ، يَا كَرِيمْ",
+   "en": "Your giving never grows old.",
+   "tr": "وعطاؤك لا ينقطع أبدًا."
+  }
+ ]
+}

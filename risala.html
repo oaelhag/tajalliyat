@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>رسالة تجلّي — فيديو قصير باسم من أسماء الله على قدر ما تشعر به</title>
+<title>إليك — فيديو قصير باسم من أسماء الله على قدر ما تشعر به</title>
 <meta name="description" content="اختر شعورك، فيصلك اسم من أسماء الله مع رسالة ودعاء ونشيد، في فيديو قصير تحمّله على جهازك وترسله لمن تحب.">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
@@ -43,6 +43,11 @@ details p{margin:8px 0 0;color:var(--soft);font-size:15.5px}
 .note{color:var(--soft);font-size:14.5px}
 footer{padding:30px 0 60px;text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 footer .m{max-width:34em;margin:8px auto;font-size:15px;color:var(--ink)}
+
+.shots{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+.shots figure{flex:0 0 170px;margin:0;scroll-snap-align:start;text-align:center}
+.shots img{width:170px;height:auto;aspect-ratio:9/16;border-radius:14px;border:1px solid #222c40;display:block;background:#0b1020}
+.shots figcaption{font-size:13px;color:var(--soft,#9aa6bd);margin-top:6px}
 </style>
 </head>
 <body>
@@ -51,7 +56,7 @@ footer .m{max-width:34em;margin:8px auto;font-size:15px;color:var(--ink)}
 <div class="draft">هذه صفحة تعريف مسودة للتجربة الشخصية. نصوص الفيديو (الرسالة، الدعاء، الترجمة) لم يعتمدها المراجع الشرعي بعد، ولذلك الصفحة غير معلنة.</div>
 
 <div class="hero">
-  <h1 data-svc>رسالة تجلّي</h1>
+  <h1 data-svc>إليك</h1>
   <p class="sub">قل لنا ماذا تشعر به، فيصلك اسمٌ من أسماء الله يناسب حالك، مع رسالة ودعاء ونشيد، في فيديو قصير تحمّله وترسله لمن تحب.</p>
   <p class="small">مجاني، يعمل على جهازك، ولا يحفظ شيئًا عنك.</p>
   <a class="btn" href="video.html">ابدأ الآن</a><a class="btn sec" href="#how">كيف تعمل؟</a>
@@ -64,6 +69,17 @@ footer .m{max-width:34em;margin:8px auto;font-size:15px;color:var(--ink)}
     <li><b>شاهد المعاينة</b><span>يظهر الاسم وتجلّيه في حياتك، ثم رسالة وآية ودعاء وثلاثة أفعال صغيرة لهذا اليوم، على صوت نشيد أو موج البحر.</span></li>
     <li><b>حمّله وأرسله</b><span>يُنشأ فيديو MP4 على جهازك بصيغة تقبلها واتساب عادةً (لم نجرّبها بعد على كل الأجهزة). أو أرسل رابطًا يفتح لصاحبه الفيديو نفسه.</span></li>
   </ol>
+</section>
+
+<section>
+  <h2>كيف يبدو الفيديو؟</h2>
+  <div class="shots">
+    <figure><img src="assets/landing/f1.jpg" alt="لقطة الافتتاحية: تحية باسم المستلم ثم الشعور" loading="lazy"><figcaption>افتتاحية باسمك</figcaption></figure>
+    <figure><img src="assets/landing/f2.jpg" alt="لقطة النشيد: اسم الله وسطر من النشيد مع ترجمته" loading="lazy"><figcaption>الاسم ونشيده</figcaption></figure>
+    <figure><img src="assets/landing/f3.jpg" alt="لقطة الرسالة" loading="lazy"><figcaption>الرسالة</figcaption></figure>
+    <figure><img src="assets/landing/f4.jpg" alt="لقطة الدعاء" loading="lazy"><figcaption>الدعاء</figcaption></figure>
+  </div>
+  <p class="note">لقطات حقيقية من فيديو شعور «قلق» باسم «أحمد».</p>
 </section>
 
 <section>
@@ -114,7 +130,7 @@ footer .m{max-width:34em;margin:8px auto;font-size:15px;color:var(--ink)}
 </div>
 <script>
 // اسم الخدمة في مكان واحد: غيّر النص هنا فيتغير في الصفحة
-var SERVICE='رسالة تجلّي';
+var SERVICE='إليك';
 document.querySelectorAll('[data-svc]').forEach(function(e){e.textContent=SERVICE});
 document.title=SERVICE+' — فيديو قصير باسم من أسماء الله على قدر ما تشعر به';
 </script>

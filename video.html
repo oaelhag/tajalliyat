@@ -88,7 +88,7 @@ canvas{width:100%;height:100%;display:block}
 
 <script>
 const CLIPOF={anxious:'wakil',lonely:'wali',tired:'rauf',grateful:'shakur',rizq:'razzaq',angry:'halim',wronged:'nasir'}; // المشاعر التي لها مقطع نشيد
-const CLIPS=new Set(['wakil','wali','rauf','shakur','jabbar','fattah','hafiz','wadud','barr','hamid','halim','afuw','sabur','samibasir','razzaq','wahhab','latif','hakim','hayyqayyum','samad','nasir','ghanihamid','satir','ghafurrahim']); // الأسماء التي لها مقطع نشيد
+const CLIPS=new Set(['wakil','wali','rauf','shakur','jabbar','fattah','hafiz','wadud','barr','hamid','halim','afuw','sabur','samibasir','razzaq','wahhab','latif','hakim','hayyqayyum','samad','nasir','ghanihamid','satir','ghafurrahim','tawwab','rahman','wasi','karim','qarib','mujib']); // الأسماء التي لها مقطع نشيد
 const PAIRS=FEEL.map(f=>{const nm=CLIPOF[f.id]||f.names.find(n=>CLIPS.has(n))||f.names[0];return {feel:f.id,clip:CLIPS.has(nm)?nm:null,name:nm}});
 // الملفات الصوتية: wakil, wali, rauf, shakur (اسم الملف shakur.mp3 في المجلد shakur)
 const FILE={wakil:'wakil',wali:'wali',rauf:'rauf',shakur:'shakur'};
