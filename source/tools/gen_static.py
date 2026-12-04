@@ -72,6 +72,7 @@ ol.l{padding:0 24px}ol.l li{margin:9px 0}.kolb{display:grid;gap:12px}.kolb h4{fo
 .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0}.note p{margin:4px 0 0}
 .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.imgs img{width:100%%;height:auto;border-radius:10px;display:block}
 video{width:100%%;border-radius:12px;background:#000}ol.days{padding:0 22px}ol.days li{margin:8px 0}
+.draft{background:#8F600F;color:#fff;text-align:center;font:600 15px/1.6 Plex;padding:8px 12px;margin:-28px -18px 18px}.help{border:1.5px solid var(--gt)}.help h2{margin-top:0}details.fq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:8px 0}details.fq summary{cursor:pointer;font:600 17px Plex;min-height:44px;display:flex;align-items:center}details.fq p{margin:0 0 10px}
 #bkc{display:flex;gap:8px;flex-wrap:wrap}#bkc button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 18px;min-height:44px;border-radius:999px;font:500 16px Plex;cursor:pointer}#bkc button[aria-pressed=true]{background:var(--gt);color:var(--on);border-color:var(--gt)}.nojs{display:block}.js .nojs{display:none}.bchap{display:grid;gap:8px;margin-top:10px}.bname{border-top:1px solid var(--line);padding-top:8px}.bname summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:44px}.bname .tg{font:500 14px Plex;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}.bname ul{padding-inline-start:20px;margin:8px 0}.bname .here{opacity:.8}.bq{font-weight:600}
 .shwrap{position:relative;flex:none}.shbtn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:1px solid var(--line);background:var(--card);color:var(--ink);opacity:.8;border-radius:999px;cursor:pointer}.shbtn:hover,.shbtn[aria-expanded=true]{border-color:var(--gold);opacity:1}
 .shmenu{display:none;position:absolute;inset-inline-end:0;top:calc(100%% + 4px);z-index:4;flex-direction:column;gap:2px;padding:6px;min-width:178px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18)}.shwrap.open .shmenu{display:flex}.shmenu.up{top:auto;bottom:calc(100%% + 4px)}
@@ -91,7 +92,7 @@ t.addEventListener('keydown',function(ev){var j=ev.key==='ArrowLeft'?i+1:ev.key=
 
 SHARE_JS='''<script>(function(){
 var h=document.getElementById('nm')||document.getElementById('fl');if(!h)return;
-var isN=h.id==='nm',id=h.dataset.id,plain=h.dataset.plain,name=h.dataset.name,base=new URL('../../',location.href).href,url=base+(isN?'n/':'feel/')+id+'/';
+var isN=h.id==='nm',id=h.dataset.id,plain=h.dataset.plain,name=h.dataset.name,base=new URL(h.dataset.r||'../../',location.href).href,url=base+(isN?'n/':'feel/')+id+'/';
 function full(t,ref){return t+(ref?'\\n'+ref:'')+(isN?'\\n«من تدبّر اسم الله: '+plain+'»':'')+'\\n\\nتجليات الأسماء\\n'+url}
 function el(t,a,k){var e=document.createElement(t);for(var x in a||{})e.setAttribute(x,a[x]);(k||[]).forEach(function(c){e.append(c)});return e}
 function copy(t){try{return navigator.clipboard.writeText(t).then(function(){return true},function(){return false})}catch(e){return Promise.resolve(false)}}
@@ -147,12 +148,12 @@ else{var a=document.getElementById('ay');if(a)a.append(row(a.dataset.t,'',a.data
 
 BOOK_JS='''<script>(function(){
 var s=document.getElementById('bk');if(!s)return;
-var NM=JSON.parse(s.dataset.names),FN=JSON.parse(s.dataset.fnames),fid=s.dataset.f;
+var NM=JSON.parse(s.dataset.names),FN=JSON.parse(s.dataset.fnames),fid=s.dataset.f,R=s.dataset.r||'../../';
 var BO=[['youth','كتاب الشاب'],['father','كتاب الأب'],['mother','كتاب الأم']],AM={youngman:'youth',father:'father',mother:'mother'};
 var cur=null;try{cur=AM[JSON.parse(localStorage.getItem('aud'))]||null}catch(e){}
 var chips=document.getElementById('bkc'),out=document.getElementById('bkb'),loading=null;
 function el(t,a,k){var e=document.createElement(t);for(var x in a||{})e.setAttribute(x,a[x]);(k||[]).forEach(function(c){e.append(c)});return e}
-function load(){if(window.BOOKX)return Promise.resolve();if(loading)return loading;loading=new Promise(function(ok,no){var sc=document.createElement('script');sc.src='../../bookx.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)});return loading}
+function load(){if(window.BOOKX)return Promise.resolve();if(loading)return loading;loading=new Promise(function(ok,no){var sc=document.createElement('script');sc.src=R+'bookx.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)});return loading}
 function render(){
  [].slice.call(chips.children).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.b===cur))});
  out.replaceChildren();if(!cur){out.append(el('p',{'class':'hint'},['اختر كتاباً لترى مواقف من الحياة تشبه حالك.']));return}
@@ -165,7 +166,7 @@ function render(){
   ids.forEach(function(i){var r=X.n[cur][i];if(!NM[i])return;
    var sm=el('summary',{},[el('b',{},[NM[i]])]);if(FN.indexOf(i)>=0)sm.append(el('span',{'class':'tg'},['يرافق شعورك']));
    var ul=el('ul',{},r.s.map(function(x){return el('li',{},[el('b',{},[x[0]+': ']),x[1],el('span',{'class':'here'},[' الاسم هنا: '+x[2]])])}));
-   box.append(el('details',{'class':'bname'},[sm,el('p',{},[r.m]),ul,el('p',{'class':'bq'},[r.q]),el('p',{},[el('a',{href:'../../n/'+i+'/'},['صفحة الاسم'])])]))});
+   box.append(el('details',{'class':'bname'},[sm,el('p',{},[r.m]),ul,el('p',{'class':'bq'},[r.q]),el('p',{},[el('a',{href:R+'n/'+i+'/'},['صفحة الاسم'])])]))});
   out.append(box)}).catch(function(){out.replaceChildren(el('p',{'class':'hint'},['تعذّر تحميل الكتب الآن. جرّب لاحقاً.']))})}
 BO.forEach(function(b){var x=el('button',{type:'button','data-b':b[0],'aria-pressed':'false'},[b[1]]);x.onclick=function(){cur=b[0];render()};chips.append(x)});
 render()})()</script>'''
@@ -303,6 +304,60 @@ def feel_page(f):
 '''
     return h+body+FOOT+SHARE_JS+BOOK_JS+'</body></html>'
 
+PAGES_DIR=pathlib.Path(__file__).resolve().parents[1]/'pages'
+def load_pages():
+    d=PAGES_DIR/'feel';out={}
+    if d.exists():
+        for f in sorted(d.glob('*.json')):
+            p=json.loads(f.read_text(encoding='utf-8'));out[p['id']]=p
+    return out
+SITE_TEXTS=json.loads((PAGES_DIR/'site_texts.json').read_text(encoding='utf-8')) if (PAGES_DIR/'site_texts.json').exists() else {}
+def ay_html(a,cls='box ay sm'):
+    pre='من ' if a.get('partial') else ''
+    return f"<div class='{cls}'>﴿{e(a['text'])}﴾<small>{pre}سورة {e(a['surah'])}، الآية {e(a['num'])}</small></div>"
+def feel_page_new(p,r,draft):
+    fid=p['id'];by={m['id']:m for m in A};final=f'{BASE}feel/{fid}/';url=(BASE+f'draft/feel/{fid}/') if draft else final
+    title=f"أسماء الله الحسنى عند {p['topic']}: كلمة وآية ودعاء وخطوات | {SITE}"
+    nm=[by[x]['plain'] for x in p['names'][:3]]
+    desc=f"{p['open']} آية ودعاء وخطوات صغيرة مع أسماء الله: {nm[0]} "+' '.join('و'+x for x in nm[1:])+'.'
+    refs=p['ayah']
+    bc=[('الرئيسية',BASE),('قلبي الآن',BASE+'feel/'),(p['label'],final)]
+    ld={'@context':'https://schema.org','@graph':[{'@type':'WebPage','name':title,'description':desc,'url':final,'inLanguage':'ar','image':f'{BASE}og/feel-{fid}.jpg','isPartOf':{'@type':'WebSite','name':SITE,'url':BASE},'publisher':{'@type':'Organization','name':SITE,'url':BASE}},crumb_ld(bc)]}
+    h=head(title,desc,url,f'{BASE}og/feel-{fid}.jpg',f"بطاقة: أسماء الله الحسنى عند {p['topic']}",ld,r,'article')
+    if draft:h=h.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">',1)
+    st=''
+    for s_ in p['stories']:
+        st+=f"<h3>{e(s_['title'])}</h3><p>{e(s_['text'])}</p>"+''.join(ay_html(a) for a in s_['ayat'])
+        for hd in s_['hadith']:st+=f"<blockquote class='had'>{e(hd['text'])}<small>{e(hd['src'])}</small></blockquote>"
+    steps=''.join(f'<li>{e(t)}</li>' for t in p['steps'])
+    cards=''.join(f"<a class=\"box\" href=\"{r}n/{x}/\"><b>{e(by[x]['plain'])}</b> — {e(by[x]['tagline'])}<p style=\"margin:6px 0 0\">{e(p['how'][x])}</p>"+(ay_html(p['name_ayat'][x],'ay sm') if x in p.get('name_ayat',{}) else '')+"</a>" for x in p['names'])
+    duas=''.join(f"<div class=\"had\">{e(d['text'])}<small>{e(d['src'])}</small></div>" for d in p['dua'])
+    comp=''.join(f'<li>{e(t)}</li>' for t in p['companion'])
+    faq=''.join(f"<details class='fq'><summary>{e(q['q'])}</summary><p>{e(q['a'])}</p></details>" for q in p['faq'])
+    hp=SITE_TEXTS.get('help',{})
+    chips=''.join(f"<a href='{r}feel/{g['id']}/'{' aria-current=page' if g['id']==fid else ''}>{e(g['label'])}</a>" for g in F)
+    banner='<div class="draft">مسودة قيد المراجعة الشرعية، غير منشورة</div>' if draft else ''
+    names_json=e(json.dumps({m['id']:m['name'] for m in A},ensure_ascii=False))
+    fn_json=e(json.dumps(p['names']))
+    body=f'''{banner}{crumbs(r,[('الرئيسية',r),('قلبي الآن',r+'feel/'),(p['label'],None)])}
+<header class="hero" id="fl" data-id="{fid}" data-r="{r}">{STAR}<div class="kick">{SITE} · قلبي الآن</div><h1 class="sm">أسماء الله الحسنى عند {e(p['topic'])}</h1><p class="tag">{e(p['open'])}</p></header>
+<section><h2>ما يحدث في القلب</h2><div class="box"><p style="margin:0">{e(p['inside'])}</p></div></section>
+<section><h2>آية</h2><div class="box ay" id="ay" data-t="{e(refs['text'])}" data-ref="[ {e(refs['surah'])}: {arn(refs['num'])} ]">﴿{e(refs['text'])}﴾<small>سورة {e(refs['surah'])}، الآية {e(refs['num'])}</small></div></section>
+<section><h2>حزن الأنبياء وكلامهم مع الله</h2>{st}</section>
+<section><h2>كلمة للقلب</h2><div class="box"><p style="margin:0">{e(p['comfort'])}</p></div>{ay_html(p['comfort_ayah'])}</section>
+<section><h2>الآن، في دقائق</h2><ol class="st">{steps}</ol></section>
+<section><h2>أسماء ترافقك في هذا الشعور</h2><div class="cards">{cards}</div></section>
+<section><h2>دعاء</h2>{duas}</section>
+<section><h2>إن كان من تحب حزيناً</h2><ul>{comp}</ul></section>
+<section><h2>أسئلة يسألها الحزين</h2>{faq}</section>
+<section class="box help"><h2>{e(hp.get('title',''))}</h2><p style="margin:0">{e(hp.get('text',''))}</p></section>
+<section id="bk" data-f="{fid}" data-r="{r}" data-names="{names_json}" data-fnames="{fn_json}"><h2>مواقف تشبه حالك</h2><p class="hint">من الكتب المجانية: مواقف من الحياة وأين يظهر الاسم فيها.</p><div id="bkc"></div><div id="bkb"></div><p class="nojs"><a href="{r}books/">اقرأ الكتب المجانية: دليل الشاب والأب والأم</a></p></section>
+<div class="cta"><a class="btn" href="{r}#journey">رحلة الأسبوع</a><a class="btn g" href="{r}feel/">كل المشاعر</a></div>
+<section><h2>مشاعر أخرى</h2><div class="row">{chips}</div></section>
+'''
+    return h+body+FOOT+SHARE_JS+BOOK_JS+'</body></html>'
+
+
 def feel_hub():
     url=f'{BASE}feel/';title=f'قلبي الآن: بماذا تشعر؟ أسماء الله الحسنى لكل حال | {SITE}'
     desc='اختر ما تشعر به: حزن، قلق، وحدة، ذنب، غضب، ظلم، تعب، حيرة، خوف أو ضعف. ستجد كلمة تطمئنك وآية ودعاءً وخطوات صغيرة والأسماء التي ترافقك.'
@@ -386,13 +441,19 @@ for n in A:
 today=datetime.date.today().isoformat()
 (OUT/'feel').mkdir(exist_ok=True)
 (OUT/'feel'/'index.html').write_text(feel_hub(),encoding='utf-8')
+PG=load_pages()
 for f in F:
+    pg=PG.get(f['id'])
+    if pg and pg.get('status')!='approved':
+        d=OUT/'draft'/'feel'/f['id'];d.mkdir(parents=True,exist_ok=True)
+        (d/'index.html').write_text(feel_page_new(pg,'../../../',True),encoding='utf-8')
+        pg=None
     d=OUT/'feel'/f['id'];d.mkdir(parents=True,exist_ok=True)
-    (d/'index.html').write_text(feel_page(f),encoding='utf-8')
+    (d/'index.html').write_text(feel_page_new(pg,'../../',False) if pg else feel_page(f),encoding='utf-8')
 urls=[BASE,BASE+'athar.html']+[BASE+x for x in ('books/','books/youth/','books/father/','books/mother/') if (OUT/x/'index.html').exists()]
 urls+=[BASE+'feel/']+[f"{BASE}feel/{f['id']}/" for f in F]+[f"{BASE}n/{n['id']}/" for n in A]
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
-(OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /print/\nSitemap: {BASE}sitemap.xml\n')
+(OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /print/\nDisallow: /draft/\nSitemap: {BASE}sitemap.xml\n')
 (OUT/'404.html').write_text(f'<!doctype html><meta charset=utf-8><meta http-equiv=refresh content="0;url={BASE}"><title>{SITE}</title><a href="{BASE}">{SITE}</a>')
 json.dump([{'id':n['id'],'name':n['name'],'plain':n['plain'],'tagline':n['tagline']} for n in A],open(OUT/'og_list.json','w'),ensure_ascii=False)
 print('pages',len(A),'print',len(A)*6)
