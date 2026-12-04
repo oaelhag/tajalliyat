@@ -3,3 +3,4 @@ vendor/
 out/
 *.wav
 source/dist/
+__pycache__/
