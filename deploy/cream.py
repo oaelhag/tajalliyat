@@ -4,9 +4,21 @@
 import sys, pathlib
 
 OUT = pathlib.Path(sys.argv[1])
+# الخلفية والخطوط
 SWAP = [('#F1F2F5', '#F8F4EA'),      # الخلفية
         ('#D9DCE5', '#E4DCC8'),      # خطوط التطبيق
         ('#d9dce4', '#E4DCC8')]      # خطوط الصفحات الثابتة
+# صناديق وبطاقات وأزرار: ألوان دافئة تناسب الكريمي، مع حفظ تباين النص (WCAG AA ≥ 4.5)
+SWAP += [('--leaf:#FFFFFF', '--leaf:#FFFDF7'),               # البطاقات: أبيض دافئ
+         ('--lapis-soft:#E3E8F4', '--lapis-soft:#E8E9F2'),   # بطاقة لازوردية أقل برودة
+         ('--gold-soft:#F5EAD3', '--gold-soft:#F4E7C8'),     # كانت قريبة جداً من الكريمي فتختفي
+         ('--rose-soft:#F6E3E1', '--rose-soft:#F6E3DD'),
+         ('--sage-soft:#E2EFE6', '--sage-soft:#E5ECDE'),
+         ('--gold-text:#8F600F', '--gold-text:#80560C'),     # نص ذهبي أغمق قليلاً على الخلفيات الدافئة
+         ('--ink-soft:#4A5470', '--ink-soft:#474D66'),
+         ('--done:#2F7A55', '--done:#2A7350'),
+         ('--card:#fff', '--card:#FFFDF7'),                  # الصفحات الثابتة
+         ('--gt:#8F600F', '--gt:#80560C')]
 files = [OUT / 'index.html', OUT / 'athar.html', OUT / 'guide.html'] + sorted((OUT / 'feel').rglob('*.html')) + sorted((OUT / 'n').rglob('*.html'))
 n = 0
 for p in files:
