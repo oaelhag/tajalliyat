@@ -72,6 +72,9 @@ ol.l{padding:0 24px}ol.l li{margin:9px 0}.kolb{display:grid;gap:12px}.kolb h4{fo
 .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0}.note p{margin:4px 0 0}
 .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.imgs img{width:100%%;height:auto;border-radius:10px;display:block}
 video{width:100%%;border-radius:12px;background:#000}ol.days{padding:0 22px}ol.days li{margin:8px 0}
+#bkc{display:flex;gap:8px;flex-wrap:wrap}#bkc button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 18px;min-height:44px;border-radius:999px;font:500 16px Plex;cursor:pointer}#bkc button[aria-pressed=true]{background:var(--gt);color:var(--on);border-color:var(--gt)}.nojs{display:block}.js .nojs{display:none}.bchap{display:grid;gap:8px;margin-top:10px}.bname{border-top:1px solid var(--line);padding-top:8px}.bname summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:44px}.bname .tg{font:500 14px Plex;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}.bname ul{padding-inline-start:20px;margin:8px 0}.bname .here{opacity:.8}.bq{font-weight:600}.ay .share{justify-content:center;margin-top:8px}
+.share{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0}.share button,.share a{font:500 14px Plex;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 12px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer;text-decoration:none}.share button:hover,.share a:hover{border-color:var(--gold)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,8,18,.82);display:grid;place-items:center;padding:16px;overflow-y:auto;overscroll-behavior:contain}.mbox{background:var(--card);border-radius:18px;padding:14px;max-width:420px;width:100%%;display:grid;gap:12px;max-height:94vh;overflow:auto}.mbox img{width:100%%;height:auto;border-radius:12px;display:block}.mbox .hint{margin:0}
 </style>'''
 JS_HEAD="<script>document.documentElement.className+=' js'</script>"
 TAB_JS='''<script>(function(){var tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]')),ps=[].slice.call(document.querySelectorAll('.gp'));if(!tabs.length)return;
@@ -83,6 +86,76 @@ show(k,false);
 tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t.getAttribute('data-g'),true);try{history.replaceState(null,'','#g-'+t.getAttribute('data-g'))}catch(e){}});
 t.addEventListener('keydown',function(ev){var j=ev.key==='ArrowLeft'?i+1:ev.key==='ArrowRight'?i-1:-1;if(j<0||j>=tabs.length)return;ev.preventDefault();tabs[j].focus();tabs[j].click()})})})()</script>'''
 
+SHARE_JS='''<script>(function(){
+var h=document.getElementById('nm')||document.getElementById('fl');if(!h)return;
+var isN=h.id==='nm',id=h.dataset.id,plain=h.dataset.plain,name=h.dataset.name,base=new URL('../../',location.href).href,url=base+(isN?'n/':'feel/')+id+'/';
+function full(t,ref){return t+(ref?'\\n'+ref:'')+(isN?'\\n«من تدبّر اسم الله: '+plain+'»':'')+'\\n\\nتجليات الأسماء\\n'+url}
+function el(t,a,k){var e=document.createElement(t);for(var x in a||{})e.setAttribute(x,a[x]);(k||[]).forEach(function(c){e.append(c)});return e}
+function copy(t){try{return navigator.clipboard.writeText(t).then(function(){return true},function(){return false})}catch(e){return Promise.resolve(false)}}
+function wrap(c,text,mw){var out=[];text.split('\\n').forEach(function(p){var line='';p.split(' ').forEach(function(w){var t=line?line+' '+w:w;if(c.measureText(t).width>mw&&line){out.push(line);line=w}else line=t});out.push(line)});return out}
+function card(text,label,ref,ay){
+ var ld=function(f){return document.fonts?document.fonts.load(f).catch(function(){}):Promise.resolve()};
+ return Promise.all([ld('700 80px Kufi'),ld('400 48px Quran'),ld('600 40px Naskh'),ld('500 30px Plex')]).then(function(){
+  var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');c.direction='rtl';c.textAlign='center';c.textBaseline='middle';
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0E1324');g.addColorStop(1,'#1F2A4F');c.fillStyle=g;c.fillRect(0,0,W,H);
+  var rg=c.createRadialGradient(W/2,H*.42,0,W/2,H*.42,720);rg.addColorStop(0,'rgba(227,180,92,.22)');rg.addColorStop(1,'rgba(227,180,92,0)');c.fillStyle=rg;c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(227,180,92,.55)';c.lineWidth=3;c.strokeRect(48,48,W-96,H-96);c.strokeStyle='rgba(227,180,92,.25)';c.lineWidth=1.5;c.strokeRect(66,66,W-132,H-132);
+  c.fillStyle='#E3B45C';c.font='500 40px Plex,system-ui,sans-serif';c.fillText('تجليات الأسماء',W/2,132);
+  var fam=ay?'Quran,serif':'Naskh,serif',wt=ay?400:600,body=ay?'﴿ '+text+' ﴾':text,size=ay?88:68,lines,lim=isN?H-760:H-520;
+  for(;size>34;size-=2){c.font=wt+' '+size+'px '+fam;lines=wrap(c,body,W-240);if(lines.length*size*1.9<lim)break}
+  var lh=size*1.9,y0=(isN?H/2-70:H/2)-(lines.length-1)*lh/2-20;
+  if(label){c.fillStyle='#A9B3D0';c.font='500 34px Plex,system-ui,sans-serif';c.fillText(label,W/2,222)}
+  c.fillStyle='#F4EFE2';c.shadowColor='rgba(227,180,92,.35)';c.shadowBlur=18;c.font=wt+' '+size+'px '+fam;lines.forEach(function(l,i){c.fillText(l,W/2,y0+i*lh)});c.shadowBlur=0;
+  if(ref){c.fillStyle='#A9B3D0';c.font='500 30px Plex,system-ui,sans-serif';c.fillText(ref,W/2,isN?H-390:H-190)}
+  if(isN){c.fillStyle='rgba(227,180,92,.4)';c.fillRect(W/2-60,H-345,120,3);c.fillStyle='#A9B3D0';c.font='500 30px Plex,system-ui,sans-serif';c.fillText('من تدبّر اسم الله',W/2,H-295);
+   c.fillStyle='#E3B45C';c.font='700 96px Kufi,Naskh,serif';c.fillText(name,W/2,H-215)}
+  c.fillStyle='rgba(227,180,92,.8)';c.font='500 26px Plex,system-ui,sans-serif';c.fillText('✦  اقرأ · تأمّل · جرّب  ✦',W/2,H-120);
+  return new Promise(function(r){cv.toBlob(function(b){r({blob:b,url:cv.toDataURL('image/png')})},'image/png')})})}
+function modal(u){
+ var opener=document.activeElement,po=document.body.style.overflow,m;
+ function close(){document.removeEventListener('keydown',key,true);document.body.style.overflow=po;m.remove();if(opener&&opener.focus)opener.focus({preventScroll:true})}
+ function key(e){if(e.key==='Escape'){e.preventDefault();close();return}if(e.key!=='Tab')return;var f=[].slice.call(m.querySelectorAll('a[href],button'));if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+ var cl=el('button',{type:'button','class':'btn g'},['إغلاق']);cl.onclick=close;
+ m=el('div',{'class':'modal',role:'dialog','aria-modal':'true','aria-label':'بطاقة للمشاركة'},[el('div',{'class':'mbox'},[el('img',{src:u,alt:'بطاقة'}),el('p',{'class':'hint'},['اضغط مطولاً على الصورة لحفظها أو مشاركتها، أو استعمل زر التنزيل.']),el('div',{'class':'row'},[el('a',{'class':'btn',href:u,download:'tajalliyat.png'},['تنزيل الصورة']),cl])])]);
+ m.onclick=function(e){if(e.target===m)close()};document.body.style.overflow='hidden';document.addEventListener('keydown',key,true);document.body.append(m);m.querySelector('.btn').focus()}
+function shareCard(text,label,ref,ay){return card(text,label,ref,ay).then(function(r){var f=new File([r.blob],'tajalliyat.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],text:full(text,ref)}).catch(function(e){if(!e||e.name!=='AbortError')modal(r.url)});modal(r.url)})}
+function row(text,label,ref,ay){
+ var cp=el('button',{type:'button'},['نسخ']);cp.onclick=function(){copy(full(text,ref)).then(function(ok){cp.textContent=ok?'تم النسخ ✓':'تعذّر النسخ';setTimeout(function(){cp.textContent='نسخ'},1800)})};
+ var wa=el('a',{href:'https://wa.me/?text='+encodeURIComponent(full(text,ref)),target:'_blank',rel:'noopener'},['واتساب']);
+ var bc=el('button',{type:'button'},['بطاقة للمشاركة']);bc.onclick=function(){shareCard(text,label,ref,ay)};
+ return el('div',{'class':'share'},[cp,wa,bc])}
+if(isN){[].slice.call(document.querySelectorAll('.gp')).forEach(function(p){var ols=p.querySelectorAll('ol.l');
+ [['تجلٍّ للتأمل','.'],['سؤال للتأمل','']].forEach(function(k,i){if(!ols[i])return;[].slice.call(ols[i].children).forEach(function(li){var t=li.textContent.trim();li.append(row(t+k[1],k[0]))})})})}
+else{var a=document.getElementById('ay');if(a)a.append(row(a.dataset.t,'',a.dataset.ref,true))}
+})()</script>'''
+
+BOOK_JS='''<script>(function(){
+var s=document.getElementById('bk');if(!s)return;
+var NM=JSON.parse(s.dataset.names),FN=JSON.parse(s.dataset.fnames),fid=s.dataset.f;
+var BO=[['youth','كتاب الشاب'],['father','كتاب الأب'],['mother','كتاب الأم']],AM={youngman:'youth',father:'father',mother:'mother'};
+var cur=null;try{cur=AM[JSON.parse(localStorage.getItem('aud'))]||null}catch(e){}
+var chips=document.getElementById('bkc'),out=document.getElementById('bkb'),loading=null;
+function el(t,a,k){var e=document.createElement(t);for(var x in a||{})e.setAttribute(x,a[x]);(k||[]).forEach(function(c){e.append(c)});return e}
+function load(){if(window.BOOKX)return Promise.resolve();if(loading)return loading;loading=new Promise(function(ok,no){var sc=document.createElement('script');sc.src='../../bookx.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)});return loading}
+function render(){
+ [].slice.call(chips.children).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.b===cur))});
+ out.replaceChildren();if(!cur){out.append(el('p',{'class':'hint'},['اختر كتاباً لترى مواقف من الحياة تشبه حالك.']));return}
+ out.append(el('p',{'class':'hint'},['جارٍ التحميل…']));
+ load().then(function(){var X=window.BOOKX,chs=((X.map[fid]||{})[cur])||[];out.replaceChildren();
+  if(!chs.length){out.append(el('p',{'class':'hint'},['لا مواقف مرتبطة بهذا الشعور في هذا الكتاب.']));return}
+  var ids=[];chs.forEach(function(c){Object.keys(X.n[cur]).filter(function(i){return X.n[cur][i].c===c&&ids.indexOf(i)<0}).forEach(function(i){ids.push(i)})});
+  ids.sort(function(a,b){return (FN.indexOf(b)>=0?1:0)-(FN.indexOf(a)>=0?1:0)});
+  var box=el('div',{'class':'bchap'});
+  ids.forEach(function(i){var r=X.n[cur][i];if(!NM[i])return;
+   var sm=el('summary',{},[el('b',{},[NM[i]])]);if(FN.indexOf(i)>=0)sm.append(el('span',{'class':'tg'},['يرافق شعورك']));
+   var ul=el('ul',{},r.s.map(function(x){return el('li',{},[el('b',{},[x[0]+': ']),x[1],el('span',{'class':'here'},[' الاسم هنا: '+x[2]])])}));
+   box.append(el('details',{'class':'bname'},[sm,el('p',{},[r.m]),ul,el('p',{'class':'bq'},[r.q]),el('p',{},[el('a',{href:'../../n/'+i+'/'},['صفحة الاسم'])])]))});
+  out.append(box)}).catch(function(){out.replaceChildren(el('p',{'class':'hint'},['تعذّر تحميل الكتب الآن. جرّب لاحقاً.']))})}
+BO.forEach(function(b){var x=el('button',{type:'button','data-b':b[0],'aria-pressed':'false'},[b[1]]);x.onclick=function(){cur=b[0];render()};chips.append(x)});
+render()})()</script>'''
+
+def arn(x):return str(x).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
 def head(title,desc,url,img,imgalt,ld,r,typ):
     t=e(title);d=e(desc)
     return f'''<!doctype html>
@@ -156,7 +229,7 @@ def name_page(n,idx):
     tabs=''.join(f'<button type="button" role="tab" id="t-{g}" data-g="{g}" aria-controls="g-{g}" aria-selected="false">{lab}</button>' for g,lab in GL.items())
     panels=''.join(group_panel(n,g) for g in GL)
     body=f'''{crumbs('../../',[('الرئيسية','../../'),('الأسماء','../../#names'),(n['plain'],None)])}
-<header class="hero">{STAR}<div class="kick">{SITE} · اسم من أسماء الله الحسنى</div><h1>{e(n['name'])}</h1><p class="tag">{e(n['tagline'])}</p></header>
+<header class="hero" id="nm" data-id="{pid}" data-plain="{e(n['plain'])}" data-name="{e(n['name'])}">{STAR}<div class="kick">{SITE} · اسم من أسماء الله الحسنى</div><h1>{e(n['name'])}</h1><p class="tag">{e(n['tagline'])}</p></header>
 <section><h2>المعنى</h2><div class="box"><p style="margin:0">{e(n['simple'])}</p></div></section>
 <section><h2>آية الاسم</h2><div class="box ay">{e(ay['text'])}<small>﴿{e(ay['surah'])}: {e(ay['num'])}﴾</small></div></section>
 <section><h2>المعنى العميق</h2><p>{e(n['deep'])}</p></section>
@@ -187,7 +260,7 @@ def name_page(n,idx):
     if rel:
         by={m['id']:m for m in A}
         body+='<section><h2>أسماء تجتمع معه في «قلبي الآن»</h2><div class="row">'+''.join(f"<a href='../{x}/'>{e(by[x]['plain'])}</a>" for x in rel)+f"<a href='../../#names'>كل الأسماء</a></div></section>\n"
-    return h+body+FOOT+TAB_JS+'</body></html>'
+    return h+body+FOOT+TAB_JS+SHARE_JS+'</body></html>'
 
 def feel_page(f):
     fid=f['id'];url=f'{BASE}feel/{fid}/';by={m['id']:m for m in A}
@@ -202,17 +275,18 @@ def feel_page(f):
     now=''.join(f'<li>{e(t)}</li>' for t in f['now'])
     chips=''.join(f"<a href='../{g['id']}/'{' aria-current=page' if g['id']==fid else ''}>{e(g['label'])}</a>" for g in F)
     body=f'''{crumbs('../../',[('الرئيسية','../../'),('قلبي الآن','../'),(f['label'],None)])}
-<header class="hero">{STAR}<div class="kick">{SITE} · قلبي الآن</div><h1 class="sm">أسماء الله الحسنى عند {e(f['topic'])}</h1><p class="tag">{e(f['open'])}</p></header>
+<header class="hero" id="fl" data-id="{fid}">{STAR}<div class="kick">{SITE} · قلبي الآن</div><h1 class="sm">أسماء الله الحسنى عند {e(f['topic'])}</h1><p class="tag">{e(f['open'])}</p></header>
 <section><h2>كلمة للقلب</h2><div class="box"><p style="margin:0">{e(f['message'])}</p></div></section>
-<section><h2>آية</h2><div class="box ay">﴿{e(ay['text'])}﴾<small>سورة {e(ay['surah'])}، الآية {e(ay['num'])}</small></div></section>
+<section><h2>آية</h2><div class="box ay" id="ay" data-t="{e(ay['text'])}" data-ref="[ {e(ay['surah'])}: {arn(ay['num'])} ]">﴿{e(ay['text'])}﴾<small>سورة {e(ay['surah'])}، الآية {e(ay['num'])}</small></div></section>
 <section><h2>أسماء ترافقك في هذا الشعور</h2><div class="cards">{cards}</div></section>
 <section><h2>الآن، في دقائق</h2><ol class="st">{now}</ol></section>
 <section><h2>دعاء</h2><div class="had">{e(dua['text'])}<small>{e(dua['src'])}</small></div></section>
-<div class="cta"><a class="btn" href="../../#feel-{fid}">افتحها في الموقع التفاعلي</a><a class="btn g" href="../">كل المشاعر</a></div>
+<section id="bk" data-f="{fid}" data-names="{e(json.dumps({m['id']:m['name'] for m in A},ensure_ascii=False))}" data-fnames="{e(json.dumps(f['names']))}"><h2>مواقف تشبه حالك</h2><p class="hint">من الكتب المجانية: مواقف من الحياة وأين يظهر الاسم فيها.</p><div id="bkc"></div><div id="bkb"></div><p class="nojs"><a href="../../books/">اقرأ الكتب المجانية: دليل الشاب والأب والأم</a></p></section>
+<div class="cta"><a class="btn" href="../../#journey">رحلة الأسبوع</a><a class="btn g" href="../">كل المشاعر</a></div>
 <section><h2>مشاعر أخرى</h2><div class="row">{chips}</div></section>
 <p class="care">{CARE}</p>
 '''
-    return h+body+FOOT+'</body></html>'
+    return h+body+FOOT+SHARE_JS+BOOK_JS+'</body></html>'
 
 def feel_hub():
     url=f'{BASE}feel/';title=f'قلبي الآن: بماذا تشعر؟ أسماء الله الحسنى لكل حال | {SITE}'
@@ -222,7 +296,7 @@ def feel_hub():
     h=head(title,desc,url,f'{BASE}og/feel.jpg','بطاقة: قلبي الآن — بماذا تشعر؟',ld,'../','website')
     cards=''.join(f"<a class=\"box\" href=\"{f['id']}/\"><b>{e(f['label'])}</b> — عند {e(f['topic'])}<p style=\"margin:6px 0 0\">{e(f['open'])}</p></a>" for f in F)
     body=f'''{crumbs('../',[('الرئيسية','../'),('قلبي الآن',None)])}
-<header class="hero">{STAR}<div class="kick">{SITE}</div><h1 class="sm">قلبي الآن: بماذا تشعر؟</h1><p class="tag">اختر ما تشعر به، وانظر أي اسم من أسماء الله الحسنى يرافقك فيه.</p></header><section><div class="cards">{cards}</div></section><div class="cta"><a class="btn" href="../#feel">افتحها في الموقع التفاعلي</a></div><p class="care">{CARE}</p>'''
+<header class="hero">{STAR}<div class="kick">{SITE}</div><h1 class="sm">قلبي الآن: بماذا تشعر؟</h1><p class="tag">اختر ما تشعر به، وانظر أي اسم من أسماء الله الحسنى يرافقك فيه.</p></header><section><div class="cards">{cards}</div></section><p class="care">{CARE}</p>'''
     return h+body+FOOT+'</body></html>'
 
 
