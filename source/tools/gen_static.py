@@ -73,7 +73,11 @@ ol.l{padding:0 24px}ol.l li{margin:9px 0}.kolb{display:grid;gap:12px}.kolb h4{fo
 .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.imgs img{width:100%%;height:auto;border-radius:10px;display:block}
 video{width:100%%;border-radius:12px;background:#000}ol.days{padding:0 22px}ol.days li{margin:8px 0}
 .draft{background:#8F600F;color:#fff;text-align:center;font:600 15px/1.6 Plex;padding:8px 12px;margin:-28px -18px 18px}.help{border:1.5px solid var(--gt)}.help h2{margin-top:0}details.fq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:8px 0}details.fq summary{cursor:pointer;font:600 17px Plex;min-height:44px;display:flex;align-items:center}details.fq p{margin:0 0 10px}
-#bkc{display:flex;gap:8px;flex-wrap:wrap}#bkc button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 18px;min-height:44px;border-radius:999px;font:500 16px Plex;cursor:pointer}#bkc button[aria-pressed=true]{background:var(--gt);color:var(--on);border-color:var(--gt)}.nojs{display:block}.js .nojs{display:none}.bchap{display:grid;gap:8px;margin-top:10px}.bname{border-top:1px solid var(--line);padding-top:8px}.bname summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:44px}.bname .tg{font:500 14px Plex;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}.bname ul{padding-inline-start:20px;margin:8px 0}.bname .here{opacity:.8}.bq{font-weight:600}.sit a{color:var(--gt);text-decoration:underline;text-underline-offset:3px}
+#bkc{display:flex;gap:8px;flex-wrap:wrap}#bkc button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 18px;min-height:44px;border-radius:999px;font:500 16px Plex;cursor:pointer}#bkc button[aria-pressed=true]{background:var(--gt);color:var(--on);border-color:var(--gt)}.nojs{display:block}.js .nojs{display:none}.bchap{display:grid;gap:8px;margin-top:10px}.bname{border-top:1px solid var(--line);padding-top:8px}.bname summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:44px}.bname .tg{font:500 14px Plex;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}.bname ul{padding-inline-start:20px;margin:8px 0}.bname .here{opacity:.8}.bq{font-weight:600}.fimgfig{margin:0 0 6px}.fimgfig img{display:block;width:100%%;height:auto;aspect-ratio:4/3;max-height:360px;object-fit:cover;border-radius:16px}
+body.tj .hero{background:radial-gradient(120%% 100%% at 50%% 0%%,#26346A 0%%,#0E1324 66%%);color:#F8F4EA;border-radius:22px;padding:34px 18px 30px;margin-bottom:14px}body.tj .hero h1{color:#E3B45C}body.tj .hero .kick{color:#F1D79B;opacity:1}body.tj .hero .star{color:#E3B45C}
+body.tj .box{border-radius:22px;border-color:#E4DCC8;box-shadow:0 18px 40px -22px rgba(14,19,36,.45)}body.tj h2{font-size:26px;margin-top:38px}body.tj .had{border-inline-start-color:#E3B45C}body.tj .fimgfig img{border-radius:22px}
+@media(prefers-color-scheme:dark){body.tj .box{border-color:#2A3452}}
+.sit a{color:var(--gt);text-decoration:underline;text-underline-offset:3px}
 .shwrap{position:relative;flex:none}.shbtn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:1px solid var(--line);background:var(--card);color:var(--ink);opacity:.8;border-radius:999px;cursor:pointer}.shbtn:hover,.shbtn[aria-expanded=true]{border-color:var(--gold);opacity:1}
 .shmenu{display:none;position:absolute;inset-inline-end:0;top:calc(100%% + 4px);z-index:4;flex-direction:column;gap:2px;padding:6px;min-width:178px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18)}.shwrap.open .shmenu{display:flex}.shmenu.up{top:auto;bottom:calc(100%% + 4px)}
 .shmenu button,.shmenu a{display:flex;align-items:center;gap:10px;width:100%%;min-height:44px;padding:6px 12px;border:0;background:none;color:var(--ink);font:500 16px Plex;text-align:start;text-decoration:none;border-radius:8px;cursor:pointer}.shmenu button:hover,.shmenu a:hover{background:var(--bg)}.shmenu svg{flex:none;color:var(--gt)}
@@ -165,7 +169,7 @@ function render(){
   var box=el('div',{'class':'bchap'});
   ids.forEach(function(i){var r=X.n[cur][i];if(!NM[i])return;
    var sm=el('summary',{},[el('b',{},[NM[i]])]);if(FN.indexOf(i)>=0)sm.append(el('span',{'class':'tg'},['يرافق شعورك']));
-   var ul=el('ul',{},r.s.map(function(x){return el('li',{},[el('b',{},[x[0]+': ']),x[1],el('span',{'class':'here'},[' الاسم هنا: '+x[2]])])}));
+   var ul=el('ul',{},r.s.map(function(x){return el('li',{},[el('b',{},[x[0]+': ']),x[1],el('span',{'class':'here'},[' استشعر الاسم: '+x[2]])])}));
    box.append(el('details',{'class':'bname'},[sm,el('p',{},[r.m]),ul,el('p',{'class':'bq'},[r.q]),el('p',{},[el('a',{href:R+'n/'+i+'/'},['صفحة الاسم'])])]))});
   out.append(box)}).catch(function(){out.replaceChildren(el('p',{'class':'hint'},['تعذّر تحميل الكتب الآن. جرّب لاحقاً.']))})}
 BO.forEach(function(b){var x=el('button',{type:'button','data-b':b[0],'aria-pressed':'false'},[b[1]]);x.onclick=function(){cur=b[0];render()};chips.append(x)});
@@ -292,6 +296,7 @@ def feel_page(f):
     chips=''.join(f"<a href='../{g['id']}/'{' aria-current=page' if g['id']==fid else ''}>{e(g['label'])}</a>" for g in F)
     body=f'''{crumbs('../../',[('الرئيسية','../../'),('قلبي الآن','../'),(f['label'],None)])}
 <header class="hero" id="fl" data-id="{fid}">{STAR}<div class="kick">{SITE} · قلبي الآن</div><h1 class="sm">أسماء الله الحسنى عند {e(f['topic'])}</h1><p class="tag">{e(f['open'])}</p></header>
+{fimg(fid,'../../')}
 <section><h2>كلمة للقلب</h2><div class="box"><p style="margin:0">{e(f['message'])}</p></div></section>
 <section><h2>آية</h2><div class="box ay" id="ay" data-t="{e(ay['text'])}" data-ref="[ {e(ay['surah'])}: {arn(ay['num'])} ]">﴿{e(ay['text'])}﴾<small>سورة {e(ay['surah'])}، الآية {e(ay['num'])}</small></div></section>
 <section><h2>أسماء ترافقك في هذا الشعور</h2><div class="cards">{cards}</div></section>
@@ -304,6 +309,9 @@ def feel_page(f):
 '''
     return h+body+FOOT+SHARE_JS+BOOK_JS+'</body></html>'
 
+FIMG={'angry':'غيوم عاصفة تنفرج عن أفق ذهبي هادئ','anxious':'دوائر ذهبية تهدأ على سطح ماء داكن','guilty':'باب خشبي مفتوح يتسلّل منه ضوء دافئ','lonely':'فانوس ذهبي وحيد على كثبان في ليل مليء بالنجوم','rizq':'نهر من ضوء ذهبي يجري في وادٍ مظلم','sad':'نافذة مضاءة بنور دافئ في مساء ماطر','tired':'طريق حجري يتعرّج في الضباب نحو شروق ذهبي','weak':'غصن صغير ينمو من شق في صخرة نحو شعاع نور','wronged':'ميزان من نور فوق ماء ساكن'}
+def fimg(fid,r):
+    return f'<figure class="fimgfig"><img src="{r}images/feel/{fid}.webp" alt="{e(FIMG[fid])}" width="1200" height="900" loading="lazy" decoding="async"></figure>' if fid in FIMG else ''
 PAGES_DIR=pathlib.Path(__file__).resolve().parents[1]/'pages'
 def load_pages():
     d=PAGES_DIR/'feel';out={}
@@ -324,6 +332,7 @@ def feel_page_new(p,r,draft):
     bc=[('الرئيسية',BASE),('قلبي الآن',BASE+'feel/'),(p['label'],final)]
     ld={'@context':'https://schema.org','@graph':[{'@type':'WebPage','name':title,'description':desc,'url':final,'inLanguage':'ar','image':f'{BASE}og/feel-{fid}.jpg','isPartOf':{'@type':'WebSite','name':SITE,'url':BASE},'publisher':{'@type':'Organization','name':SITE,'url':BASE}},crumb_ld(bc)]}
     h=head(title,desc,url,f'{BASE}og/feel-{fid}.jpg',f"بطاقة: أسماء الله الحسنى عند {p['topic']}",ld,r,'article')
+    h=h.replace('<body><main>','<body class="tj"><main>',1)
     if draft:h=h.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">',1)
     st=''
     for s_ in p['stories']:
@@ -339,9 +348,10 @@ def feel_page_new(p,r,draft):
     banner='<div class="draft">مسودة قيد المراجعة الشرعية، غير منشورة</div>' if draft else ''
     sit=''
     if p.get('situations'):
-        sit='<section><h2>مواقف تشبه حالك</h2><p class="hint">مواقف من الحياة، وأين يظهر الاسم فيها.</p>'+''.join(f"<div class='box sit'><h3>{e(x['title'])}</h3><p>{e(x['scene'])}</p><p><b>الاسم هنا: <a href='{r}n/{x['name']}/'>{e(by[x['name']]['plain'])}</a>.</b> {e(x['here'])}</p><p class='hint' style='margin:0'>خطوة صغيرة: {e(x['act'])}</p></div>" for x in p['situations'])+'</section>'
+        sit='<section><h2>مواقف تشبه حالك</h2><p class="hint">مواقف من الحياة، وأين يظهر الاسم فيها.</p>'+''.join(f"<div class='box sit'><h3>{e(x['title'])}</h3><p>{e(x['scene'])}</p><p><b>استشعر الاسم: <a href='{r}n/{x['name']}/'>{e(by[x['name']]['plain'])}</a>.</b> {e(x['here'])}</p><p class='hint' style='margin:0'>خطوة صغيرة: {e(x['act'])}</p></div>" for x in p['situations'])+'</section>'
     body=f'''{banner}{crumbs(r,[('الرئيسية',r),('قلبي الآن',r+'feel/'),(p['label'],None)])}
 <header class="hero" id="fl" data-id="{fid}" data-r="{r}">{STAR}<div class="kick">{SITE} · قلبي الآن</div><h1 class="sm">أسماء الله الحسنى عند {e(p['topic'])}</h1><p class="tag">{e(p['open'])}</p></header>
+{fimg(fid,r)}
 <section><h2>ما يحدث في القلب</h2><div class="box"><p style="margin:0">{e(p['inside'])}</p></div></section>
 <section><h2>آية</h2><div class="box ay" id="ay" data-t="{e(refs['text'])}" data-ref="[ {e(refs['surah'])}: {arn(refs['num'])} ]">﴿{e(refs['text'])}﴾<small>سورة {e(refs['surah'])}، الآية {e(refs['num'])}</small></div></section>
 <section><h2>حزن الأنبياء وكلامهم مع الله</h2>{st}</section>
@@ -445,6 +455,8 @@ today=datetime.date.today().isoformat()
 PG=load_pages()
 for f in F:
     pg=PG.get(f['id'])
+    if pg and pg.get('status')=='approved':
+        import shutil;shutil.rmtree(OUT/'draft'/'feel'/f['id'],ignore_errors=True)
     if pg and pg.get('status')!='approved':
         d=OUT/'draft'/'feel'/f['id'];d.mkdir(parents=True,exist_ok=True)
         (d/'index.html').write_text(feel_page_new(pg,'../../../',True),encoding='utf-8')
