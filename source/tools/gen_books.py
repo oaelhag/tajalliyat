@@ -3,7 +3,7 @@
 من source/books/book_<id>.md.  التشغيل من جذر المستودع:  python3 source/tools/gen_books.py"""
 import re,json,html,sys,pathlib,markdown
 ROOT=pathlib.Path(__file__).resolve().parents[2]
-SITE='https://oaelhag.github.io/tajalliyat'
+SITE='https://tajalliyat.com'
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 import site_stats  # عدد الأسماء من مصدر واحد: source/tools/site_stats.py
 NP=site_stats.tokens(site_stats.compute()[0])['names.phrase']
@@ -134,8 +134,8 @@ def build_book(bk):
     page=f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{cfg["title"]} | تجليات الأسماء</title>
 <meta name="description" content="{esc(cfg["desc"])} كتاب مجاني للقراءة هنا أو للتنزيل PDF.">
 <link rel="canonical" href="{SITE}/books/{bk}/">
-<meta property="og:type" content="book"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="تجليات الأسماء"><meta property="og:title" content="{cfg["title"]} | تجليات الأسماء"><meta property="og:description" content="{esc(cfg["desc"])}"><meta property="og:image" content="{SITE}/books/img/cover-{bk}.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="book"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="تجليات الأسماء"><meta property="og:title" content="{cfg["title"]} | تجليات الأسماء"><meta property="og:description" content="{esc(cfg["desc"])}"><meta property="og:image" content="{SITE}/og/book-{bk}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{cfg["title"]} — كتاب مجاني من تجليات الأسماء"><meta property="og:url" content="{SITE}/books/{bk}/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{cfg["title"]} | تجليات الأسماء"><meta name="twitter:description" content="{esc(cfg["desc"])}"><meta name="twitter:image" content="{SITE}/og/book-{bk}.jpg"><meta name="twitter:image:alt" content="{cfg["title"]} — كتاب مجاني من تجليات الأسماء">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/fonts/fonts.css"><link rel="stylesheet" href="../reader.css">
 </head><body data-book="{bk}" data-title="{cfg["title"]}" data-pdf="{cfg["pdf"]}">
@@ -157,7 +157,7 @@ def build_library():
         cards+=f'''<article class="bk"><a class="cv" href="{bk}/"><img src="img/cover-{bk}.jpg" alt="غلاف {c["title"]}" width="320" height="456" loading="lazy"></a><div class="bi"><h2><a href="{bk}/">{c["title"]}</a></h2><p>{c["desc"]}</p><p class="row"><a class="btn main" href="{bk}/">اقرأ هنا</a><a class="btn" href="pdf/{c["pdf"]}-screen.pdf" download>تنزيل PDF بالألوان</a><a class="btn" href="pdf/{c["pdf"]}-print.pdf" download>تنزيل PDF للطباعة</a></p><p class="small"><a href="pdf/{c["pdf"]}-screen.pdf" target="_blank" rel="noopener">فتح الـPDF في المتصفح</a></p></div></article>'''
     page=f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>كتب مجانية | تجليات الأسماء</title>
 <meta name="description" content="ثلاثة كتب مجانية من «تجليات الأسماء»: دليل الشاب ودليل الأب ودليل الأم. اقرأها هنا بنسخة تفاعلية تتيح لك التدوين، أو نزّل ملف PDF للقراءة أو الطباعة.">
-<link rel="canonical" href="{SITE}/books/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="تجليات الأسماء"><meta property="og:title" content="كتب مجانية | تجليات الأسماء"><meta property="og:image" content="{SITE}/books/img/cover-youth.jpg">
+<link rel="canonical" href="{SITE}/books/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="تجليات الأسماء"><meta property="og:title" content="كتب مجانية | تجليات الأسماء"><meta property="og:description" content="ثلاثة كتب مجانية من «تجليات الأسماء»: دليل الشاب ودليل الأب ودليل الأم. اقرأها هنا بنسخة تفاعلية تتيح لك التدوين، أو نزّل ملف PDF للقراءة أو الطباعة."><meta property="og:url" content="{SITE}/books/"><meta property="og:image" content="{SITE}/og/books.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="كتب مجانية من تجليات الأسماء"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="كتب مجانية | تجليات الأسماء"><meta name="twitter:description" content="ثلاثة كتب مجانية من «تجليات الأسماء»: دليل الشاب ودليل الأب ودليل الأم. اقرأها هنا بنسخة تفاعلية تتيح لك التدوين، أو نزّل ملف PDF للقراءة أو الطباعة."><meta name="twitter:image" content="{SITE}/og/books.jpg"><meta name="twitter:image:alt" content="كتب مجانية من تجليات الأسماء">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="reader.css"></head>
 <body class="lib"><header class="bar"><a class="bt" href="../"><b>تجليات الأسماء</b></a><span class="sp"></span></header>
 <main id="main"><h1>كتب مجانية</h1><p class="lead">ثلاثة كتب تمشي مع أسماء الله الحسنى في مواقف الحياة. في كل اسم معناه وآيته وحديثه، وموقف وأسئلة وخطوة صغيرة. اقرأ هنا، ودوّن ما يخطر لك (يُحفظ على جهازك فقط)، أو نزّل الملف.</p>{cards}

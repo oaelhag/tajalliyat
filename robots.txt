@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /print/
-Sitemap: https://oaelhag.github.io/tajalliyat/sitemap.xml
+Disallow: /draft/
+Sitemap: https://tajalliyat.com/sitemap.xml

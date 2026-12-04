@@ -15,7 +15,7 @@
 import json, re, sys, glob, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BASE = 'https://oaelhag.github.io/tajalliyat/'
+BASE = 'https://tajalliyat.com/'
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 
 # ── الأعداد بالكلمات (1–99) ───────────────────────────────────────────
@@ -106,7 +106,7 @@ def tokens(st):
 def lists(A):
     return {
         'names': '\n'.join(f"- [{x['plain']}]({BASE}n/{x['id']}/)" for x in A),
-        'site': ''.join(f'<a href="#name-{x["id"]}">{x["plain"]}</a>' for x in A),
+        'site': ''.join(f'<a href="n/{x["id"]}/">{x["plain"]}</a>' for x in A),
     }
 
 
