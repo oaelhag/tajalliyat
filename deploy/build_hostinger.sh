@@ -52,13 +52,15 @@ python3 "$(dirname "$0")/gen_en.py" "$OUT" ${EN_PREVIEW:+--preview}
 # صفحة الفيديو التجريبية غير المعلنة (video.html + videos/exp + assets/lib) من فرع video-draft: تُضاف كل بناء حتى لا يمسحها النشر
 # VIDEO_DRAFT=0 لإيقافها، VIDEO_REF لتثبيت مرجع بعينه (مثلاً commit)
 if [ "${VIDEO_DRAFT:-1}" = 1 ]; then
-  VREF="${VIDEO_REF:-13650a8}"   # المرجع الموافَق عليه؛ يُحدَّث يدوياً بعد كل موافقة (لا يدخل أي commit جديد تلقائياً)
+  VREF="${VIDEO_REF:-2e5258e}"   # المرجع الموافَق عليه؛ يُحدَّث يدوياً بعد كل موافقة (لا يدخل أي commit جديد تلقائياً)
   if git rev-parse --verify -q "$VREF" >/dev/null; then
-    git archive "$VREF" video.html videos/exp assets/lib 'assets/fonts/cairo-*' 'assets/fonts/poppins-*' assets/fonts/OFL-Poppins.txt | tar -x -C "$OUT"
+    git archive "$VREF" video.html risala.html videos/exp assets/lib assets/landing assets/bg 'assets/fonts/cairo-*' 'assets/fonts/poppins-*' assets/fonts/OFL-Poppins.txt | tar -x -C "$OUT"
     cp "$(dirname "$0")/fonts/video/OFL-Cairo.txt" "$OUT/assets/fonts/OFL-Cairo.txt"
-    grep -q '^Disallow: /video.html' "$OUT/robots.txt" || printf 'Disallow: /video.html\n' >> "$OUT/robots.txt"
-    grep -q 'name="robots" content="noindex' "$OUT/video.html" || { echo "ERROR: video.html بلا noindex" >&2; exit 1; }
-    echo "video-draft: video.html + videos/exp added from $(git rev-parse --short "$VREF") (unlisted, noindex)"
+    for pg in video risala; do
+      grep -q "^Disallow: /$pg.html" "$OUT/robots.txt" || printf 'Disallow: /%s.html\n' "$pg" >> "$OUT/robots.txt"
+      grep -q 'name="robots" content="noindex' "$OUT/$pg.html" || { echo "ERROR: $pg.html بلا noindex" >&2; exit 1; }
+    done
+    echo "video-draft: video.html + risala.html + videos/exp + assets/{lib,landing,bg} added from $(git rev-parse --short "$VREF") (unlisted, noindex)"
   else
     echo "WARNING: $VREF غير موجود: لا صفحة فيديو تجريبية" >&2
   fi

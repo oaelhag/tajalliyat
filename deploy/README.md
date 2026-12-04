@@ -18,7 +18,7 @@
 | `PWA_BASE=/pwa-preview/` | بناء لمعاينة داخل مجلد فرعي |
 | `PWA_PREVIEW=1` | `noindex` + `robots Disallow` لنسخ المعاينة |
 | `STATS` (افتراضي 1) | الإحصاء المجهول: `stats.js` وسطر الإفصاح في تذييل الرئيسية (`deploy/stats.py`). النقطتان `hit.php` و`stats.php` في فرع `backend` |
-| `VIDEO_DRAFT` (افتراضي 1) | يضيف صفحة الفيديو التجريبية غير المعلنة `video.html` و`videos/exp/` و`assets/lib/` وخطوطها (Cairo/Poppins) من فرع `video-draft` (noindex + Disallow). `VIDEO_REF` يثبّت commit |
+| `VIDEO_DRAFT` (افتراضي 1) | يضيف الصفحتين التجريبيتين غير المعلنتين `video.html` و`risala.html` مع `videos/exp/` و`assets/lib/` و`assets/landing/` و`assets/bg/` وخطوط Cairo/Poppins من فرع `video-draft` (noindex + Disallow). `VIDEO_REF` يثبّت commit |
 | `BRAND` (افتراضي 1) | تطبيق الهوية: أيقونات التطبيق ورمز الرأس وصورة المشاركة، وصفحة `/brand/` تُنشر دائماً مغلقة الفهرسة (`deploy/brand.py`) |
 | `HERO` (افتراضي 1) | رأس الصفحة الأولى العربية وبطاقة تجلّي اليوم المؤطَّرة (`deploy/hero.py`) |
 | `ABOUT` (افتراضي 1) | شرح معنى «تجليات» في الصفحة الأولى + `meta description` ووصف الـ manifest من النص نفسه (`deploy/about.py`) |
