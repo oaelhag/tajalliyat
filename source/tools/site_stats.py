@@ -106,7 +106,7 @@ def tokens(st):
 def lists(A):
     return {
         'names': '\n'.join(f"- [{x['plain']}]({BASE}n/{x['id']}/)" for x in A),
-        'site': ''.join(f'<a href="#name-{x["id"]}">{x["plain"]}</a>' for x in A),
+        'site': ''.join(f'<a href="n/{x["id"]}/">{x["plain"]}</a>' for x in A),
     }
 
 

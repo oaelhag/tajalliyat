@@ -180,7 +180,7 @@ def name_page(n,idx):
         body+='<section><h2>يرافقك في هذه المشاعر</h2><div class="cards">'+''.join(f"<a class='box' href='../../feel/{f['id']}/'><b>{e(f['label'])}</b><p style='margin:6px 0 0'>{e(f['how'][pid])}</p></a>" for f in fe)+'</div></section>\n'
     if DAYS:
         body+='<section><h2>رحلة الأسبوع مع هذا الاسم</h2><ol class="days">'+''.join(f'<li><b>{e(d[0])}</b>: {e(d[1])}</li>' for d in DAYS)+'</ol></section>\n'
-    body+=f'''<div class="cta"><a class="btn" href="../../#name-{pid}">افتحه في الموقع التفاعلي</a><a class="btn g" href="../../#journey">ابدأ رحلة الأسبوع</a><a class="btn g" href="../../feel/">قلبي الآن</a></div>
+    body+=f'''<div class="cta"><a class="btn" href="../../#journey">ابدأ رحلة الأسبوع</a><a class="btn g" href="../../#names">كل الأسماء</a><a class="btn g" href="../../feel/">قلبي الآن</a></div>
 <section><h2>اطبع الاسم بمعناه وأسئلته وتجلياته (PDF)</h2><div class="row">{prints}</div></section>
 '''
     rel=related_names(pid)
