@@ -12,7 +12,8 @@ def inject(h):
     if 'rel="manifest"' in h: return h
     return h.replace('</head>', INJ + '</head>', 1)
 pages = [p for p in SRC.glob('n/*/index.html')] + [SRC/'feel/index.html'] + list(SRC.glob('feel/*/index.html')) + \
-        [SRC/'books/index.html'] + list(SRC.glob('books/*/index.html'))
+        [SRC/'books/index.html'] + list(SRC.glob('books/*/index.html')) + \
+        [SRC/k/'index.html' for k in ('about','method','privacy','contact') if (SRC/k/'index.html').exists()]
 for p in pages:
     rel = p.relative_to(SRC); out = DST/rel; out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(inject(p.read_text(encoding='utf-8')), encoding='utf-8')
@@ -21,6 +22,7 @@ for f in ['data.js', 'guide.html', 'og_list.json', 'stats.json', 'prod.js', 'new
     shutil.copyfile(SRC/f, DST/f)
 shutil.rmtree(DST/'og', ignore_errors=True); shutil.copytree(SRC/'og', DST/'og')
 shutil.copytree(SRC/'images', DST/'images', dirs_exist_ok=True)
+if (SRC/'books/pdf').exists(): shutil.copytree(SRC/'books/pdf', DST/'books/pdf', dirs_exist_ok=True)
 # خريطة الموقع من main (النطاق نفسه) مع إضافة صفحات en إن وُجدت في خريطة الاستضافة الحالية
 sm = (SRC/'sitemap.xml').read_text(encoding='utf-8')
 old = (DST/'sitemap.xml').read_text(encoding='utf-8') if (DST/'sitemap.xml').exists() else ''
