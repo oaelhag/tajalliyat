@@ -20,6 +20,14 @@ SWAP += [('--leaf:#FFFFFF', '--leaf:#FFFDF7'),               # البطاقات:
          ('--card:#fff', '--card:#FFFDF7'),                  # الصفحات الثابتة
          ('--gt:#8F600F', '--gt:#80560C')]
 files = [OUT / 'index.html', OUT / 'athar.html', OUT / 'guide.html'] + sorted((OUT / 'feel').rglob('*.html')) + sorted((OUT / 'n').rglob('*.html'))
+# عناصر خلفيتها var(--paper) فتختفي على الكريمي (أزرار المشاعر، الوسوم، حقل الكتابة، قائمة المشاركة): نرفعها للأبيض الدافئ وبحدّ أوضح
+L = ':root[data-theme="light"] '   # التطبيق يضبط data-theme دائماً عند التحميل؛ الوضع الليلي لا يُمسّ
+EXTRA = ('<style id="cream-css">'
+         + L + '.fchip,' + L + '.chip,' + L + '.bname .tag{background:var(--leaf);border-color:#D8CDB2}'
+         + L + '.fchip[aria-current="page"],' + L + '.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}'
+         + L + 'textarea{background:var(--leaf);border-color:#D8CDB2}'
+         + L + '.shwrap .shmenu{background:var(--leaf);border-color:#D8CDB2;box-shadow:0 10px 26px -14px rgba(27,35,56,.35)}'
+         '</style>')
 n = 0
 for p in files:
     if not p.exists():
@@ -27,6 +35,8 @@ for p in files:
     s = p.read_text(encoding='utf-8'); o = s
     for a, b in SWAP:
         s = s.replace(a, b)
+    if p.name == 'index.html' and p.parent == OUT:
+        i = s.rfind('</style>') + len('</style>'); s = s[:i] + '\n' + EXTRA + s[i:]
     if s != o:
         p.write_text(s, encoding='utf-8'); n += 1
 print(f'cream: {n} pages (light mode background #F8F4EA)')
