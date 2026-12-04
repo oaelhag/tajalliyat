@@ -35,7 +35,7 @@ for p in files:
     s = p.read_text(encoding='utf-8'); o = s
     for a, b in SWAP:
         s = s.replace(a, b)
-    if p.name == 'index.html' and p.parent == OUT:
+    if p.name == 'index.html' and p.parent == OUT and 'id="cream-css"' not in s:
         i = s.rfind('</style>') + len('</style>'); s = s[:i] + '\n' + EXTRA + s[i:]
     if s != o:
         p.write_text(s, encoding='utf-8'); n += 1
