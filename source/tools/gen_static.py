@@ -73,7 +73,7 @@ ol.l{padding:0 24px}ol.l li{margin:9px 0}.kolb{display:grid;gap:12px}.kolb h4{fo
 .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.imgs img{width:100%%;height:auto;border-radius:10px;display:block}
 video{width:100%%;border-radius:12px;background:#000}ol.days{padding:0 22px}ol.days li{margin:8px 0}
 .draft{background:#8F600F;color:#fff;text-align:center;font:600 15px/1.6 Plex;padding:8px 12px;margin:-28px -18px 18px}.help{border:1.5px solid var(--gt)}.help h2{margin-top:0}details.fq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:8px 0}details.fq summary{cursor:pointer;font:600 17px Plex;min-height:44px;display:flex;align-items:center}details.fq p{margin:0 0 10px}
-#bkc{display:flex;gap:8px;flex-wrap:wrap}#bkc button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 18px;min-height:44px;border-radius:999px;font:500 16px Plex;cursor:pointer}#bkc button[aria-pressed=true]{background:var(--gt);color:var(--on);border-color:var(--gt)}.nojs{display:block}.js .nojs{display:none}.bchap{display:grid;gap:8px;margin-top:10px}.bname{border-top:1px solid var(--line);padding-top:8px}.bname summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:44px}.bname .tg{font:500 14px Plex;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}.bname ul{padding-inline-start:20px;margin:8px 0}.bname .here{opacity:.8}.bq{font-weight:600}
+#bkc{display:flex;gap:8px;flex-wrap:wrap}#bkc button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 18px;min-height:44px;border-radius:999px;font:500 16px Plex;cursor:pointer}#bkc button[aria-pressed=true]{background:var(--gt);color:var(--on);border-color:var(--gt)}.nojs{display:block}.js .nojs{display:none}.bchap{display:grid;gap:8px;margin-top:10px}.bname{border-top:1px solid var(--line);padding-top:8px}.bname summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:44px}.bname .tg{font:500 14px Plex;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}.bname ul{padding-inline-start:20px;margin:8px 0}.bname .here{opacity:.8}.bq{font-weight:600}.sit a{color:var(--gt);text-decoration:underline;text-underline-offset:3px}
 .shwrap{position:relative;flex:none}.shbtn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:1px solid var(--line);background:var(--card);color:var(--ink);opacity:.8;border-radius:999px;cursor:pointer}.shbtn:hover,.shbtn[aria-expanded=true]{border-color:var(--gold);opacity:1}
 .shmenu{display:none;position:absolute;inset-inline-end:0;top:calc(100%% + 4px);z-index:4;flex-direction:column;gap:2px;padding:6px;min-width:178px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18)}.shwrap.open .shmenu{display:flex}.shmenu.up{top:auto;bottom:calc(100%% + 4px)}
 .shmenu button,.shmenu a{display:flex;align-items:center;gap:10px;width:100%%;min-height:44px;padding:6px 12px;border:0;background:none;color:var(--ink);font:500 16px Plex;text-align:start;text-decoration:none;border-radius:8px;cursor:pointer}.shmenu button:hover,.shmenu a:hover{background:var(--bg)}.shmenu svg{flex:none;color:var(--gt)}
@@ -337,8 +337,9 @@ def feel_page_new(p,r,draft):
     hp=SITE_TEXTS.get('help',{})
     chips=''.join(f"<a href='{r}feel/{g['id']}/'{' aria-current=page' if g['id']==fid else ''}>{e(g['label'])}</a>" for g in F)
     banner='<div class="draft">مسودة قيد المراجعة الشرعية، غير منشورة</div>' if draft else ''
-    names_json=e(json.dumps({m['id']:m['name'] for m in A},ensure_ascii=False))
-    fn_json=e(json.dumps(p['names']))
+    sit=''
+    if p.get('situations'):
+        sit='<section><h2>مواقف تشبه حالك</h2><p class="hint">مواقف من الحياة، وأين يظهر الاسم فيها.</p>'+''.join(f"<div class='box sit'><h3>{e(x['title'])}</h3><p>{e(x['scene'])}</p><p><b>الاسم هنا: <a href='{r}n/{x['name']}/'>{e(by[x['name']]['plain'])}</a>.</b> {e(x['here'])}</p><p class='hint' style='margin:0'>خطوة صغيرة: {e(x['act'])}</p></div>" for x in p['situations'])+'</section>'
     body=f'''{banner}{crumbs(r,[('الرئيسية',r),('قلبي الآن',r+'feel/'),(p['label'],None)])}
 <header class="hero" id="fl" data-id="{fid}" data-r="{r}">{STAR}<div class="kick">{SITE} · قلبي الآن</div><h1 class="sm">أسماء الله الحسنى عند {e(p['topic'])}</h1><p class="tag">{e(p['open'])}</p></header>
 <section><h2>ما يحدث في القلب</h2><div class="box"><p style="margin:0">{e(p['inside'])}</p></div></section>
@@ -351,11 +352,11 @@ def feel_page_new(p,r,draft):
 <section><h2>إن كان من تحب حزيناً</h2><ul>{comp}</ul></section>
 <section><h2>أسئلة يسألها الحزين</h2>{faq}</section>
 <section class="box help"><h2>{e(hp.get('title',''))}</h2><p style="margin:0">{e(hp.get('text',''))}</p></section>
-<section id="bk" data-f="{fid}" data-r="{r}" data-names="{names_json}" data-fnames="{fn_json}"><h2>مواقف تشبه حالك</h2><p class="hint">من الكتب المجانية: مواقف من الحياة وأين يظهر الاسم فيها.</p><div id="bkc"></div><div id="bkb"></div><p class="nojs"><a href="{r}books/">اقرأ الكتب المجانية: دليل الشاب والأب والأم</a></p></section>
+{sit}<p class="hint">لمن أراد التوسع: <a href="{r}books/">الكتب المجانية للشاب والأب والأم</a>.</p>
 <div class="cta"><a class="btn" href="{r}#journey">رحلة الأسبوع</a><a class="btn g" href="{r}feel/">كل المشاعر</a></div>
 <section><h2>مشاعر أخرى</h2><div class="row">{chips}</div></section>
 '''
-    return h+body+FOOT+SHARE_JS+BOOK_JS+'</body></html>'
+    return h+body+FOOT+SHARE_JS+'</body></html>'
 
 
 def feel_hub():
