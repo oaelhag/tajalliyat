@@ -3,7 +3,7 @@ usage: python3 gen_static.py <data.js> <outdir>
 يقرأ من <outdir>: prod.js (المنتجات) وindex.html (VIDEOS وDAYS) وimages/ وvideos/. المتغير TAJ_BASE اختياري لتغيير عنوان الموقع.
 أسماء صفحات المشاعر (topic) في source/data/feelings.json."""
 import json,sys,html,pathlib,datetime
-import os,re,ast
+import os,re,ast,hashlib,shutil
 BASE=os.environ.get('TAJ_BASE','https://tajalliyat.com/')
 SITE='تجليات الأسماء'
 src=pathlib.Path(sys.argv[1]).read_text(encoding='utf-8');OUT=pathlib.Path(sys.argv[2])
@@ -30,6 +30,17 @@ e=html.escape
 def cut(s,n):
     s=' '.join(s.split())
     return s if len(s)<=n else s[:n].rsplit(' ',1)[0]+'…'
+def ftitle(topic):
+    t=f"{topic} وأسماء الله الحسنى: آية ودعاء وخطوات | {SITE}"
+    return t if len(t)<=62 else f"{topic} وأسماء الله الحسنى: آية ودعاء | {SITE}"
+DM='@@DM@@'  # يُستبدل بتاريخ آخر تعديل حقيقي بعد البناء (انظر قسم الخريطة)
+AUTHOR='إدارة التحرير'
+def pub():
+    o={'@type':'Organization','name':SITE,'url':BASE}
+    if (OUT/'icon-512.png').exists():o['logo']={'@type':'ImageObject','url':BASE+'icon-512.png'}
+    return o
+def author():
+    return {'@type':'Organization','name':AUTHOR,'url':BASE+('about/' if TRUST_OK.get('about') else '')}
 FONTS='''@font-face{font-family:Kufi;src:url(%(r)sassets/fonts/reem-kufi-arabic-700-normal.woff2);font-weight:700}
 @font-face{font-family:Kufi;src:url(%(r)sassets/fonts/reem-kufi-arabic-500-normal.woff2);font-weight:500}
 @font-face{font-family:Naskh;src:url(%(r)sassets/fonts/noto-naskh-arabic-arabic-400-normal.woff2);font-weight:400}
@@ -125,9 +136,13 @@ def feelist(r,cur):
     return (f'<details class="fl"><summary>بماذا تشعر الآن؟ ({arn(len(F))})</summary>'
             '<p>صفحة لكل شعور: كلمة وآية ودعاء وخطوات صغيرة والأسماء التي ترافقك.</p>'
             f'<div class="row">{links}</div></details>')
+def _trust_links(r):
+    ok=globals().get('TRUST_OK',{})
+    x=''.join(f'<a href="{r}{k}/">{e(TRUST[k]["label"])}</a>' for k in ('about','method','privacy') if ok.get(k))
+    return x+(f'<a href="{r}contact/">تواصل معنا</a>' if ok.get('contact') else f'<a href="{r}#contact">تواصل معنا</a>')
 def foot(r):
     return (f'<footer class="sf"><p>مادة تربوية للتأمل، وهي قيد المراجعة الشرعية الدائمة. {SITE}</p><p class="sn">{e(NOTICE)}</p>'
-        f'<nav aria-label="روابط الموقع"><a href="{r}">الرئيسية</a><a href="{r}feel/">قلبي الآن</a><a href="{r}books/">الكتب المجانية</a><a href="{r}en/" hreflang="en" lang="en">English</a><a href="{r}#contact">تواصل معنا</a></nav></footer>\n</main>')
+        f'<nav aria-label="روابط الموقع"><a href="{r}">الرئيسية</a><a href="{r}feel/">قلبي الآن</a><a href="{r}books/">الكتب المجانية</a><a href="{r}en/" hreflang="en" lang="en">English</a>{_trust_links(r)}</nav></footer>\n</main>')
 TAB_JS='''<script>(function(){var tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]')),ps=[].slice.call(document.querySelectorAll('.gp'));if(!tabs.length)return;
 function show(k,save){tabs.forEach(function(t){var on=t.getAttribute('data-g')===k;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1});ps.forEach(function(p){p.hidden=p.getAttribute('data-g')!==k});if(save){try{localStorage.setItem('aud',JSON.stringify(k))}catch(e){}}}
 var k='youngman';try{var s=JSON.parse(localStorage.getItem('aud'));if(s)k=s}catch(e){}
@@ -286,7 +301,7 @@ def name_page(n,idx):
     had=''.join(f"<blockquote class='had'>{e(h['text'])}<small>{e(h['src'])}</small></blockquote>" for h in n['hadith'])
     prints=''.join(f"<a href='../../print/{pid}-{k}.html'>{v}</a>" for k,v in GL.items())
     bc=[('الرئيسية',BASE),('الأسماء',BASE+'#names'),(n['plain'],url)]
-    ld={'@context':'https://schema.org','@graph':[{'@type':'Article','headline':title,'description':desc,'inLanguage':'ar','url':url,'mainEntityOfPage':url,'image':f'{BASE}og/{pid}.jpg','publisher':{'@type':'Organization','name':SITE}},crumb_ld(bc)]}
+    ld={'@context':'https://schema.org','@graph':[{'@type':'Article','headline':title,'description':desc,'inLanguage':'ar','url':url,'mainEntityOfPage':url,'image':f'{BASE}og/{pid}.jpg','author':author(),'dateModified':DM,'publisher':pub()},crumb_ld(bc)]}
     h=head(title,desc,url,f'{BASE}og/{pid}.jpg',f"{n['plain']} — {n['tagline']}",ld,'../../','article')
     tabs=''.join(f'<button type="button" role="tab" id="t-{g}" data-g="{g}" aria-controls="g-{g}" aria-selected="false">{lab}</button>' for g,lab in GL.items())
     panels=''.join(group_panel(n,g) for g in GL)
@@ -325,12 +340,12 @@ def name_page(n,idx):
 
 def feel_page(f):
     fid=f['id'];url=f'{BASE}feel/{fid}/';by={m['id']:m for m in A}
-    title=f"أسماء الله الحسنى عند {f['topic']}: كلمة وآية ودعاء وخطوات | {SITE}"
+    title=ftitle(f['topic'])
     nm=[by[x]['plain'] for x in f['names'][:3]]
-    desc=f"{f['open']} آية ودعاء وثلاث خطوات صغيرة مع أسماء الله: {nm[0]} "+' '.join('و'+x for x in nm[1:])+'.'
+    desc=cut(f"{f['open']} آية ودعاء وثلاث خطوات صغيرة مع أسماء الله: {nm[0]} "+' '.join('و'+x for x in nm[1:])+'.',160)
     ay=f['ayah'];dua=f['dua']
     bc=[('الرئيسية',BASE),('قلبي الآن',BASE+'feel/'),(f['label'],url)]
-    ld={'@context':'https://schema.org','@graph':[{'@type':'WebPage','name':title,'description':desc,'url':url,'inLanguage':'ar','image':f'{BASE}og/feel-{fid}.jpg','isPartOf':{'@type':'WebSite','name':SITE,'url':BASE},'publisher':{'@type':'Organization','name':SITE,'url':BASE},'about':[{'@type':'Thing','name':by[x]['plain'],'url':f'{BASE}n/{x}/'} for x in f['names']]},crumb_ld(bc)]}
+    ld={'@context':'https://schema.org','@graph':[{'@type':'WebPage','name':title,'description':desc,'url':url,'inLanguage':'ar','image':f'{BASE}og/feel-{fid}.jpg','isPartOf':{'@type':'WebSite','name':SITE,'url':BASE},'author':author(),'dateModified':DM,'publisher':pub(),'about':[{'@type':'Thing','name':by[x]['plain'],'url':f'{BASE}n/{x}/'} for x in f['names']]},crumb_ld(bc)]}
     h=head(title,desc,url,f'{BASE}og/feel-{fid}.jpg',f"بطاقة: أسماء الله الحسنى عند {f['topic']}",ld,'../../','article')
     cards=''.join(f"<a class=\"box\" href=\"../../n/{x}/\"><b>{e(by[x]['plain'])}</b> — {e(by[x]['tagline'])}<p style=\"margin:6px 0 0\">{e(f['how'][x])}</p></a>" for x in f['names'])
     now=''.join(f'<li>{e(t)}</li>' for t in f['now'])
@@ -361,17 +376,37 @@ def load_pages():
             p=json.loads(f.read_text(encoding='utf-8'));out[p['id']]=p
     return out
 SITE_TEXTS=json.loads((PAGES_DIR/'site_texts.json').read_text(encoding='utf-8')) if (PAGES_DIR/'site_texts.json').exists() else {}
+TRUST=json.loads((PAGES_DIR/'trust.json').read_text(encoding='utf-8')) if (PAGES_DIR/'trust.json').exists() else {}
+TRUST_OK={k:True for k,v in TRUST.items() if v.get('status')=='approved'}
+def trust_page(k,t,draft):
+    url=(BASE+f'draft/site/{k}/') if draft else f'{BASE}{k}/'
+    final=f'{BASE}{k}/';r='../../../' if draft else '../'
+    desc=cut(t['desc'],160);title=f"{t['title']} | {SITE}"
+    bc=[('الرئيسية',BASE),(t['label'],final)]
+    ld={'@context':'https://schema.org','@graph':[{'@type':'AboutPage' if k=='about' else ('ContactPage' if k=='contact' else 'WebPage'),'name':title,'description':desc,'url':final,'inLanguage':'ar','isPartOf':{'@type':'WebSite','name':SITE,'url':BASE},'dateModified':DM,'publisher':pub()},crumb_ld(bc)]}
+    h=head(title,desc,url,f'{BASE}og/default.jpg',SITE,ld,r,'website')
+    if draft:h=h.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">',1)
+    ban='<div class="draft">مسودة قيد المراجعة، غير منشورة</div>' if draft else ''
+    secs=''
+    for sc in t['sections']:
+        secs+=f"<section class='box'><h2 style='margin-top:0'>{e(sc['h'])}</h2>"+''.join(f'<p>{e(x)}</p>' for x in sc.get('p',[]))
+        if sc.get('ul'):secs+='<ul>'+''.join(f'<li>{e(x)}</li>' for x in sc['ul'])+'</ul>'
+        secs+='</section>'
+    body=f'''{ban}{crumbs(r,[('الرئيسية',r),(t['label'],None)])}
+<header class="hero">{STAR}<div class="kick">{SITE}</div><h1 class="sm">{e(t['h1'])}</h1><p class="tag">{e(t['lead'])}</p></header>{secs}'''
+    return h+body+foot(r)+'</body></html>'
+
 def ay_html(a,cls='box ay sm'):
     pre='من ' if a.get('partial') else ''
     return f"<div class='{cls}'>﴿{e(a['text'])}﴾<small>{pre}سورة {e(a['surah'])}، الآية {e(a['num'])}</small></div>"
 def feel_page_new(p,r,draft):
     fid=p['id'];by={m['id']:m for m in A};final=f'{BASE}feel/{fid}/';url=(BASE+f'draft/feel/{fid}/') if draft else final
-    title=f"أسماء الله الحسنى عند {p['topic']}: كلمة وآية ودعاء وخطوات | {SITE}"
+    title=ftitle(p['topic'])
     nm=[by[x]['plain'] for x in p['names'][:3]]
-    desc=f"{p['open']} آية ودعاء وخطوات صغيرة مع أسماء الله: {nm[0]} "+' '.join('و'+x for x in nm[1:])+'.'
+    desc=cut(f"{p['open']} آية ودعاء وخطوات صغيرة مع أسماء الله: {nm[0]} "+' '.join('و'+x for x in nm[1:])+'.',160)
     refs=p['ayah']
     bc=[('الرئيسية',BASE),('قلبي الآن',BASE+'feel/'),(p['label'],final)]
-    ld={'@context':'https://schema.org','@graph':[{'@type':'WebPage','name':title,'description':desc,'url':final,'inLanguage':'ar','image':f'{BASE}og/feel-{fid}.jpg','isPartOf':{'@type':'WebSite','name':SITE,'url':BASE},'publisher':{'@type':'Organization','name':SITE,'url':BASE}},crumb_ld(bc)]}
+    ld={'@context':'https://schema.org','@graph':[{'@type':'WebPage','name':title,'description':desc,'url':final,'inLanguage':'ar','image':f'{BASE}og/feel-{fid}.jpg','isPartOf':{'@type':'WebSite','name':SITE,'url':BASE},'author':author(),'dateModified':DM,'publisher':pub()},crumb_ld(bc)]}
     h=head(title,desc,url,f'{BASE}og/feel-{fid}.jpg',f"بطاقة: أسماء الله الحسنى عند {p['topic']}",ld,r,'article')
     h=h.replace('<body><main>','<body class="tj"><main>',1)
     if draft:h=h.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">',1)
@@ -414,7 +449,7 @@ def feel_hub():
     url=f'{BASE}feel/';title=f'قلبي الآن: بماذا تشعر؟ أسماء الله الحسنى لكل حال | {SITE}'
     desc='اختر ما تشعر به: حزن، قلق، وحدة، ذنب، غضب، ظلم، تعب، حيرة، خوف أو ضعف. ستجد كلمة تطمئنك وآية ودعاءً وخطوات صغيرة والأسماء التي ترافقك.'
     bc=[('الرئيسية',BASE),('قلبي الآن',url)]
-    ld={'@context':'https://schema.org','@graph':[{'@type':'CollectionPage','name':title,'description':desc,'url':url,'inLanguage':'ar','image':f'{BASE}og/feel.jpg','isPartOf':{'@type':'WebSite','name':SITE,'url':BASE},'hasPart':[{'@type':'WebPage','name':f['label'],'url':f"{BASE}feel/{f['id']}/"} for f in F]},crumb_ld(bc)]}
+    ld={'@context':'https://schema.org','@graph':[{'@type':'CollectionPage','name':title,'description':desc,'url':url,'inLanguage':'ar','image':f'{BASE}og/feel.jpg','isPartOf':{'@type':'WebSite','name':SITE,'url':BASE},'dateModified':DM,'publisher':pub(),'hasPart':[{'@type':'WebPage','name':f['label'],'url':f"{BASE}feel/{f['id']}/"} for f in F]},crumb_ld(bc)]}
     h=head(title,desc,url,f'{BASE}og/feel.jpg','بطاقة: قلبي الآن — بماذا تشعر؟',ld,'../','website')
     cards=''.join(f"<a class=\"box\" href=\"{f['id']}/\"><b>{e(f['label'])}</b> — عند {e(f['topic'])}<p style=\"margin:6px 0 0\">{e(f['open'])}</p></a>" for f in F)
     body=f'''{crumbs('../',[('الرئيسية','../'),('قلبي الآن',None)])}
@@ -504,9 +539,34 @@ for f in F:
         pg=None
     d=OUT/'feel'/f['id'];d.mkdir(parents=True,exist_ok=True)
     (d/'index.html').write_text(feel_page_new(pg,'../../',False) if pg else feel_page(f),encoding='utf-8')
+for k,t in TRUST.items():
+    if t.get('status')=='approved':
+        shutil.rmtree(OUT/'draft'/'site'/k,ignore_errors=True)
+        d=OUT/k;d.mkdir(parents=True,exist_ok=True);(d/'index.html').write_text(trust_page(k,t,False),encoding='utf-8')
+    else:
+        d=OUT/'draft'/'site'/k;d.mkdir(parents=True,exist_ok=True);(d/'index.html').write_text(trust_page(k,t,True),encoding='utf-8')
 urls=[BASE,BASE+'athar.html']+[BASE+x for x in ('books/','books/youth/','books/father/','books/mother/') if (OUT/x/'index.html').exists()]
 urls+=[BASE+'feel/']+[f"{BASE}feel/{f['id']}/" for f in F]+[f"{BASE}n/{n['id']}/" for n in A]
-(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+urls+=[f'{BASE}{k}/' for k in TRUST_OK]
+# lastmod: يتغيّر التاريخ فقط حين يتغيّر محتوى الصفحة المرئي (بصمة بلا JSON-LD). مخزن: source/lastmod.json
+LMF=pathlib.Path(__file__).resolve().parents[1]/'lastmod.json'
+LMS=json.loads(LMF.read_text(encoding='utf-8')) if LMF.exists() else {}
+def lmhash(t):return hashlib.sha1(re.sub(r'<script type="application/ld\+json">.*?</script>','',t,flags=re.S).encode()).hexdigest()[:12]
+def url_file(u):
+    q=u[len(BASE):];return OUT/('index.html' if q=='' else (q+'index.html' if q.endswith('/') else q))
+NLM={}
+for u in urls:
+    f=url_file(u)
+    if not f.exists():continue
+    t=f.read_text(encoding='utf-8');hh=lmhash(t);o=LMS.get(u)
+    dd=o['d'] if o and o['h']==hh else today
+    NLM[u]={'h':hh,'d':dd}
+    if DM in t:f.write_text(t.replace(DM,dd),encoding='utf-8')
+LMF.write_text(json.dumps(NLM,ensure_ascii=False,indent=0,sort_keys=True)+'\n',encoding='utf-8')
+for _f in (OUT/'draft').rglob('index.html'):
+    _t=_f.read_text(encoding='utf-8')
+    if DM in _t:_f.write_text(_t.replace(DM,today),encoding='utf-8')
+(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{NLM[u]["d"]}</lastmod></url>\n' for u in urls if u in NLM)+'</urlset>\n')
 (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /print/\nDisallow: /draft/\nSitemap: {BASE}sitemap.xml\n')
 (OUT/'404.html').write_text(f'<!doctype html><meta charset=utf-8><meta http-equiv=refresh content="0;url={BASE}"><title>{SITE}</title><a href="{BASE}">{SITE}</a>')
 json.dump([{'id':n['id'],'name':n['name'],'plain':n['plain'],'tagline':n['tagline']} for n in A],open(OUT/'og_list.json','w'),ensure_ascii=False)
