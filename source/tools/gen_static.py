@@ -359,9 +359,9 @@ def feel_page_new(p,r,draft):
 <section><h2>الآن، في دقائق</h2><ol class="st">{steps}</ol></section>
 <section><h2>أسماء ترافقك في هذا الشعور</h2><div class="cards">{cards}</div></section>
 <section><h2>دعاء</h2>{duas}</section>
-<section><h2>إن كان من تحب حزيناً</h2><ul>{comp}</ul></section>
-<section><h2>أسئلة يسألها الحزين</h2>{faq}</section>
-<section class="box help"><h2>{e(hp.get('title',''))}</h2><p style="margin:0">{e(hp.get('text',''))}</p></section>
+{('<section><h2>'+e(p.get('companion_title','إن كان من تحب حزيناً'))+'</h2><ul>'+comp+'</ul></section>') if comp else ''}
+<section><h2>{e(p.get('faq_title','أسئلة يسألها الحزين'))}</h2>{faq}</section>
+{('<section class="box help"><h2>'+e(hp.get('title',''))+'</h2><p style="margin:0">'+e(hp.get('text',''))+'</p></section>') if p.get('help',True) else ''}
 {sit}<p class="hint">لمن أراد التوسع: <a href="{r}books/">الكتب المجانية للشاب والأب والأم</a>.</p>
 <div class="cta"><a class="btn" href="{r}#journey">رحلة الأسبوع</a><a class="btn g" href="{r}feel/">كل المشاعر</a></div>
 <section><h2>مشاعر أخرى</h2><div class="row">{chips}</div></section>
