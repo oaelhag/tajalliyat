@@ -340,6 +340,7 @@ document.getElementById('contactForm').addEventListener('submit', async function
 </section>
 
   <footer>محتوى تربوي للتأمل والتعلّم، ونصوص الآيات منقولة حرفياً من المصحف.<br><span class="stats-note">نحسب الزيارات والأقسام الأكثر قراءة بأرقام مجمّعة مجهولة: بلا كوكيز ولا بيانات شخصية، ولا يُرسَل ما تكتبه في مربع البحث.</span><br><a href="/en/" hreflang="en" lang="en" class="lang-switch">English</a></footer><style>.enbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:8px 14px;background:#F5EAD3;color:#3b2a06;border-bottom:1px solid #E3B45C;font:500 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}.enbar a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:#0E1324;color:#F8F4EA;text-decoration:none;font-weight:600}.enbar button{min-height:44px;min-width:44px;border:0;background:transparent;color:inherit;font-size:22px;cursor:pointer;border-radius:999px}@media(prefers-color-scheme:dark){.enbar{background:#2C2616;color:#F1D79B;border-color:#7a5c1e}.enbar a{background:#E3B45C;color:#0E1324}}</style>
+<style id="fimg-css">.fimg{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:340px;object-fit:cover;border-radius:14px;background:var(--lapis-soft)}</style>
 <style id="hero2-css">
 .hero2{position:relative;isolation:isolate;overflow:hidden;margin:14px 0 22px;padding:clamp(28px,6vw,52px) 20px clamp(26px,5vw,44px);border-radius:26px;text-align:center;color:#F8F4EA;background:radial-gradient(120% 100% at 50% 0%,#233062 0%,#0E1324 65%);box-shadow:0 22px 44px -26px rgba(14,19,36,.7)}
 .hero2::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23E3B45C' stroke-opacity='.18'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:radial-gradient(70% 90% at 50% 40%,#000 25%,transparent 100%);mask-image:radial-gradient(70% 90% at 50% 40%,#000 25%,transparent 100%)}
@@ -697,13 +698,15 @@ function bookBlock(f){
         h('ul',{},r.s.map(x=>h('li',{},h('b',{},x[0]+': '),x[1],h('span',{class:'here'},' الاسم هنا: '+x[2])))),
         h('p',{class:'bq'},r.q),
         h('p',{},h('a',{href:'#name-'+id},'صفحة الاسم')));}))); }
+const FIMG={"tired": "طريق حجري يتعرّج في الضباب نحو شروق ذهبي", "wronged": "ميزان من نور فوق ماء ساكن", "angry": "غيوم عاصفة تنفرج عن أفق ذهبي هادئ", "guilty": "باب خشبي مفتوح يتسلّل منه ضوء دافئ", "lonely": "فانوس ذهبي وحيد على كثبان في ليل مليء بالنجوم", "anxious": "دوائر ذهبية تهدأ على سطح ماء داكن", "sad": "نافذة مضاءة بنور دافئ في مساء ماطر", "weak": "غصن صغير ينمو من شق في صخرة نحو شعاع نور", "rizq": "نهر من ضوء ذهبي يجري في وادٍ مظلم"};
+function feelImg(id){return FIMG[id]?h('img',{class:'fimg',src:'images/feel/'+id+'.webp',alt:FIMG[id],width:1200,height:900,decoding:'async'}):null;}
 function feel(id){
   const f=F.find(x=>x.id===id);const v=$('#v-feel');
   if(!f){fill(v,h('div',{class:'prose'},h('h1',{},'قلبي الآن'),
       h('p',{class:'muted'},'اختر ما تشعر به الآن. ستجد كلمة تطمئنك، وآية، ودعاءً ثابتاً، وثلاث خطوات صغيرة تفعلها في دقائق، والاسم الذي يرافقك في هذا الشعور.')),feelChips(),careNote());return;}
   fill(v,feelChips(f.id),
     h('div',{class:'fcard '+f.hue},
-      h('p',{class:'eyebrow'},'حين تشعر أنك '+f.label),
+      feelImg(f.id),h('p',{class:'eyebrow'},'حين تشعر أنك '+f.label),
       h('p',{class:'open'},f.open),
       h('p',{},f.message),
       ayahEl(f.ayah),
