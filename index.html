@@ -160,7 +160,8 @@ textarea{width:100%;min-height:96px;border:1px solid var(--rule);border-radius:1
 .fix ul{margin:0;padding-inline-start:1.2em;font-size:var(--fs-body);line-height:1.8}
 /* feelings */
 .feelbar{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--rule);border-radius:16px;background:var(--leaf)}
-.feelbar p{font-family:var(--f-ui);font-weight:600;font-size:var(--fs-lead)}
+.feelbar>p:first-child{font-family:var(--f-ui);font-weight:600;font-size:var(--fs-lead)}
+.feelbar p.muted{font-family:var(--f-ui);font-weight:400;font-size:var(--fs-ui);line-height:1.8;color:var(--ink-soft)}
 .athar{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--rule);border-radius:16px;background:var(--leaf)}
 .athar p{font-family:var(--f-body);font-size:var(--fs-body);line-height:1.95;margin:0}
 .athar .small{font-size:var(--fs-ui);color:var(--ink-soft)}

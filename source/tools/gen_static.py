@@ -97,6 +97,7 @@ li.rs{position:relative;padding-inline-end:52px}li.rs .shwrap{position:absolute;
 :root[data-theme="dark"]{--bg:#0E1324;--ink:#E9E6DD;--gold:#E3B45C;--gt:#E3B45C;--on:#0E1324;--card:#161d33;--line:#2a3350}
 :root[data-theme="dark"] body.tj .box{border-color:#2A3452}
 footer.sf{opacity:1;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}.sf p{margin:0 0 6px;opacity:.8}.sf .sn{font-size:13px;opacity:.75}
+.fl{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}.fl summary{cursor:pointer;font:500 16px Plex,sans-serif;min-height:44px;display:flex;align-items:center}.fl p{font:400 15px/1.8 Plex,sans-serif;opacity:.8;margin:4px 0 10px}
 .sf nav{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:center;margin-top:8px}.sf nav a{color:var(--gt);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px;font:500 15px Plex}.sf nav a:hover{text-decoration:underline}
 </style>'''
 JS_HEAD="<script>document.documentElement.className+=' js'</script>"
@@ -118,6 +119,12 @@ def sitehead(r,active):
         '<button class="sh-theme" id="sh-theme" type="button" aria-label="تبديل الوضع الليلي والنهاري"></button></div></header>'+SH_JS)
 _ST=json.loads((pathlib.Path(__file__).parent.parent/'pages'/'site_texts.json').read_text(encoding='utf-8'))
 NOTICE=_ST['analytics_notice']['text']
+def feelist(r,cur):
+    """قائمة «بماذا تشعر الآن؟» مطويّة في صفحات المشاعر فقط (13 رابطاً لصفحات المشاعر؛ الحالي معلَّم)."""
+    links=''.join(f"<a href='{r}feel/{g['id']}/'"+(' aria-current=page' if g['id']==cur else '')+f">{e(g['label'])}</a>" for g in F)
+    return (f'<details class="fl"><summary>بماذا تشعر الآن؟ ({arn(len(F))})</summary>'
+            '<p>صفحة لكل شعور: كلمة وآية ودعاء وخطوات صغيرة والأسماء التي ترافقك.</p>'
+            f'<div class="row">{links}</div></details>')
 def foot(r):
     return (f'<footer class="sf"><p>مادة تربوية للتأمل، وهي قيد المراجعة الشرعية الدائمة. {SITE}</p><p class="sn">{e(NOTICE)}</p>'
         f'<nav aria-label="روابط الموقع"><a href="{r}">الرئيسية</a><a href="{r}feel/">قلبي الآن</a><a href="{r}books/">الكتب المجانية</a><a href="{r}en/" hreflang="en" lang="en">English</a><a href="{r}#contact">تواصل معنا</a></nav></footer>\n</main>')
@@ -338,6 +345,7 @@ def feel_page(f):
 <section><h2>دعاء</h2><div class="had">{e(dua['text'])}<small>{e(dua['src'])}</small></div></section>
 <section id="bk" data-f="{fid}" data-names="{e(json.dumps({m['id']:m['name'] for m in A},ensure_ascii=False))}" data-fnames="{e(json.dumps(f['names']))}"><h2>مواقف تشبه حالك</h2><p class="hint">من الكتب المجانية: مواقف من الحياة وأين يظهر الاسم فيها.</p><div id="bkc"></div><div id="bkb"></div><p class="nojs"><a href="../../books/">اقرأ الكتب المجانية: دليل الشاب والأب والأم</a></p></section>
 <div class="cta"><a class="btn" href="../../#journey">رحلة الأسبوع</a><a class="btn g" href="../">كل المشاعر</a></div>
+{feelist('../../',fid)}
 <p class="care">{CARE}</p>
 '''
     return h+body+foot('../../')+SHARE_JS+BOOK_JS+'</body></html>'
@@ -397,6 +405,7 @@ def feel_page_new(p,r,draft):
 {('<section class="box help"><h2>'+e(hp.get('title',''))+'</h2><p style="margin:0">'+e(hp.get('text',''))+'</p></section>') if p.get('help',True) else ''}
 {sit}<p class="hint">لمن أراد التوسع: <a href="{r}books/">الكتب المجانية للشاب والأب والأم</a>.</p>
 <div class="cta"><a class="btn" href="{r}#journey">رحلة الأسبوع</a><a class="btn g" href="{r}feel/">كل المشاعر</a></div>
+{feelist(r,fid)}
 '''
     return h+body+foot(r)+SHARE_JS+'</body></html>'
 
