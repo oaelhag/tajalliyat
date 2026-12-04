@@ -96,7 +96,7 @@ def build_book(bk):
         nums=re.split(r'[،,]\s*',cell.strip())
         return '<td>'+'، '.join(f'<a href="#c{n.translate(FR)}">{n}</a>' if n.translate(FR).isdigit() else n for n in nums)+'</td>'
     fb=re.sub(r'<td>([٠-٩، ]+)</td>',link_chs,fb)
-    arts.append(('front','مدخل الكتاب',f'<header class="hero"><p class="kicker">تجليات الأسماء</p><h1>{cfg["title"]}</h1><p class="sub">{cfg["desc"]}</p><p class="by">المطوّر: أسامة عبد الهادي الهاجري</p><p class="row"><a class="btn main" href="#c1">ابدأ القراءة</a><a class="btn" href="../pdf/{cfg["pdf"]}-screen.pdf" download>تنزيل PDF</a><a class="btn quiet" href="../">كل الكتب</a></p></header>{fb}',0))
+    arts.append(('front','مدخل الكتاب',f'<header class="hero"><p class="kicker">تجليات الأسماء</p><h1>{cfg["title"]}</h1><p class="sub">{cfg["desc"]}</p><p class="row"><a class="btn main" href="#c1">ابدأ القراءة</a><a class="btn" href="../pdf/{cfg["pdf"]}-screen.pdf" download>تنزيل PDF</a><a class="btn quiet" href="../">كل الكتب</a></p></header>{fb}',0))
     for b in blocks:
         h=re.match(r'# (.+)',b).group(1); md=re.sub(r'(?m)^# .+\n','',b,count=1)
         m=re.match(r'الفصل\s+([٠-٩]+)\s*:\s*(.+)',h)
@@ -145,7 +145,7 @@ def build_book(bk):
 <aside id="toc" class="drawer" hidden aria-label="الفهرس"><div class="dh"><b>الفهرس</b><button class="ibtn" id="tocClose" aria-label="إغلاق">✕</button></div><div class="progtxt" id="progTxt"></div>{''.join(tl)}</aside>
 <div id="scrim" hidden></div>
 <main id="main" tabindex="-1">{sections}<article class="art" id="notes" data-part="5" data-title="ملاحظاتي" hidden></article><nav class="pn" id="pn" aria-label="التنقل بين الفصول"></nav></main>
-<footer class="foot"><p>{cfg["title"]} من موقع «تجليات الأسماء». المطوّر: أسامة عبد الهادي الهاجري. نسخة مجانية للقراءة والمشاركة بلا تعديل.</p><p><a href="../">كل الكتب</a> · <a href="../../">الموقع</a></p></footer>
+<footer class="foot"><p>{cfg["title"]} من موقع «تجليات الأسماء». نسخة مجانية للقراءة والمشاركة بلا تعديل.</p><p class="sn">نحسب الزيارات والأقسام الأكثر قراءة بأرقام مجمّعة مجهولة: بلا كوكيز ولا بيانات شخصية، ولا يُرسَل ما تكتبه في مربع البحث.</p><p><a href="../">كل الكتب</a> · <a href="../../">الموقع</a></p></footer>
 <script src="../reader.js"></script></body></html>'''
     (ROOT/f'books/{bk}').mkdir(parents=True,exist_ok=True)
     (ROOT/f'books/{bk}/index.html').write_text(page,encoding='utf-8')
@@ -161,8 +161,8 @@ def build_library():
 <link rel="icon" href="data:,"><link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="reader.css"></head>
 <body class="lib"><header class="bar"><a class="bt" href="../"><b>تجليات الأسماء</b></a><span class="sp"></span></header>
 <main id="main"><h1>كتب مجانية</h1><p class="lead">ثلاثة كتب تمشي مع أسماء الله الحسنى في مواقف الحياة. في كل اسم معناه وآيته وحديثه، وموقف وأسئلة وخطوة صغيرة. اقرأ هنا، ودوّن ما يخطر لك (يُحفظ على جهازك فقط)، أو نزّل الملف.</p>{cards}
-<p class="note">هذه الكتب للقراءة والتأمل، وليست مرجعاً شرعياً ولا طبياً ولا نفسياً. المطوّر: أسامة عبد الهادي الهاجري.</p></main>
-<footer class="foot"><p><a href="../">الموقع الرئيسي</a></p></footer></body></html>'''
+<p class="note">هذه الكتب للقراءة والتأمل، وليست مرجعاً شرعياً ولا طبياً ولا نفسياً.</p></main>
+<footer class="foot"><p class="sn">نحسب الزيارات والأقسام الأكثر قراءة بأرقام مجمّعة مجهولة: بلا كوكيز ولا بيانات شخصية، ولا يُرسَل ما تكتبه في مربع البحث.</p><p><a href="../">الموقع الرئيسي</a></p></footer></body></html>'''
     (ROOT/'books/index.html').write_text(page,encoding='utf-8')
 
 if __name__=='__main__':

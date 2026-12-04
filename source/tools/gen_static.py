@@ -83,8 +83,44 @@ body.tj .box{border-radius:22px;border-color:#E4DCC8;box-shadow:0 18px 40px -22p
 .shmenu button,.shmenu a{display:flex;align-items:center;gap:10px;width:100%%;min-height:44px;padding:6px 12px;border:0;background:none;color:var(--ink);font:500 16px Plex;text-align:start;text-decoration:none;border-radius:8px;cursor:pointer}.shmenu button:hover,.shmenu a:hover{background:var(--bg)}.shmenu svg{flex:none;color:var(--gt)}
 li.rs{position:relative;padding-inline-end:52px}li.rs .shwrap{position:absolute;inset-inline-end:0;top:-6px}.ay .shwrap{display:block;margin:8px auto 0;width:max-content}.ay .shmenu{inset-inline:auto;left:50%%;margin-left:-89px}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(5,8,18,.82);display:grid;place-items:center;padding:16px;overflow-y:auto;overscroll-behavior:contain}.mbox{background:var(--card);border-radius:18px;padding:14px;max-width:420px;width:100%%;display:grid;gap:12px;max-height:94vh;overflow:auto}.mbox img{width:100%%;height:auto;border-radius:12px;display:block}.mbox .hint{margin:0}
+.sh{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.sh-in{max-width:860px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:10px;direction:rtl}
+.sh-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:700 22px/1.2 Kufi,serif;flex:1;min-width:0;min-height:44px}
+.sh-brand svg{width:26px;height:26px;flex:none;color:var(--gold)}.sh-brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-nav{display:flex;gap:2px}.sh-nav a{padding:0 12px;border-radius:10px;text-decoration:none;color:var(--ink);font:500 15px Plex,sans-serif;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.sh-nav a:hover{background:rgba(127,127,127,.12)}.sh-nav a[aria-current="page"]{background:rgba(45,74,138,.14);font-weight:600}
+.sh-pill,.sh-theme{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:500 15px Plex,sans-serif;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap}
+.sh a:focus-visible,.sh button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:640px){.sh-nav{position:fixed;inset:auto 0 0 0;z-index:21;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--bg);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))}.sh-nav a{justify-content:center;padding:0 2px;font-size:13px;min-height:48px;text-align:center}body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:320px){.sh-brand{font-size:18px}.sh-pill,.sh-theme{padding:0 9px;font-size:13px}.sh-in{gap:6px;padding:6px 10px}}
+:root[data-theme="light"]{--bg:#F1F2F5;--ink:#1B2338;--gold:#A8761E;--gt:#8F600F;--on:#fff;--card:#fff;--line:#d9dce4}
+:root[data-theme="dark"]{--bg:#0E1324;--ink:#E9E6DD;--gold:#E3B45C;--gt:#E3B45C;--on:#0E1324;--card:#161d33;--line:#2a3350}
+:root[data-theme="dark"] body.tj .box{border-color:#2A3452}
+footer.sf{opacity:1;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}.sf p{margin:0 0 6px;opacity:.8}.sf .sn{font-size:13px;opacity:.75}
+.sf nav{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:center;margin-top:8px}.sf nav a{color:var(--gt);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px;font:500 15px Plex}.sf nav a:hover{text-decoration:underline}
 </style>'''
 JS_HEAD="<script>document.documentElement.className+=' js'</script>"
+
+# ترويسة الموقع (شعار + أقسام + English + وضع ليلي مشترك مع التطبيق) وتذييل موحّد لكل الصفحات الثابتة
+SH_MARK='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="5.2" fill="currentColor" stroke="none"/></svg>'
+SH_EARLY='<script>try{var t=JSON.parse(localStorage.getItem("theme"));if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>'
+SH_JS=('<script>(function(){var r=document.documentElement,b=document.getElementById("sh-theme");if(!b)return;'
+ 'function cur(){return r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}'
+ 'function lab(){b.textContent=cur()==="dark"?"\u2600 \u0646\u0647\u0627\u0631\u064a":"\u263e \u0644\u064a\u0644\u064a"}'
+ 'b.onclick=function(){var t=cur()==="dark"?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("theme",JSON.stringify(t))}catch(e){}lab()};lab()})();</script>')
+def sitehead(r,active):
+    def a(href,label,key):
+        return f'<a href="{r}{href}"'+(' aria-current="page"' if key==active else '')+f'>{label}</a>'
+    return ('<header class="sh" id="sitehead"><div class="sh-in">'
+        f'<a class="sh-brand" href="{r}">{SH_MARK}<span>{SITE}</span></a>'
+        '<nav class="sh-nav" aria-label="الأقسام">'+a('','اليوم','today')+a('#names','الأسماء','names')+a('feel/','قلبي الآن','feel')+a('#journey','رحلتي','journey')+a('#videos','فيديوهات','videos')+'</nav>'
+        f'<a class="sh-pill" href="{r}en/" hreflang="en" lang="en" dir="ltr">English</a>'
+        '<button class="sh-theme" id="sh-theme" type="button" aria-label="تبديل الوضع الليلي والنهاري"></button></div></header>'+SH_JS)
+_ST=json.loads((pathlib.Path(__file__).parent.parent/'pages'/'site_texts.json').read_text(encoding='utf-8'))
+NOTICE=_ST['analytics_notice']['text']
+def foot(r):
+    return (f'<footer class="sf"><p>مادة تربوية للتأمل، وهي قيد المراجعة الشرعية الدائمة. {SITE}</p><p class="sn">{e(NOTICE)}</p>'
+        f'<nav aria-label="روابط الموقع"><a href="{r}">الرئيسية</a><a href="{r}feel/">قلبي الآن</a><a href="{r}books/">الكتب المجانية</a><a href="{r}en/" hreflang="en" lang="en">English</a><a href="{r}#contact">تواصل معنا</a></nav></footer>\n</main>')
 TAB_JS='''<script>(function(){var tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]')),ps=[].slice.call(document.querySelectorAll('.gp'));if(!tabs.length)return;
 function show(k,save){tabs.forEach(function(t){var on=t.getAttribute('data-g')===k;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1});ps.forEach(function(p){p.hidden=p.getAttribute('data-g')!==k});if(save){try{localStorage.setItem('aud',JSON.stringify(k))}catch(e){}}}
 var k='youngman';try{var s=JSON.parse(localStorage.getItem('aud'));if(s)k=s}catch(e){}
@@ -192,12 +228,11 @@ def head(title,desc,url,img,imgalt,ld,r,typ):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{img}"><meta name="twitter:image:alt" content="{e(imgalt)}">
 <meta name="theme-color" content="#0E1324">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
-{JS_HEAD}
-{PAGE_CSS % {'fonts':FONTS % {'r':r}}}</head><body><main>
+{JS_HEAD}{SH_EARLY}
+{PAGE_CSS % {'fonts':FONTS % {'r':r}}}</head><body>{sitehead(r,'names' if '/n/' in url else ('feel' if '/feel/' in url else None))}<main>
 '''
 
 CARE='إن كان الحزن أو القلق ثقيلاً ويطول أسابيع، أو راودتك أفكار بإيذاء نفسك، فالحديث مع طبيب أو مختص نفسي أو شخص تثق به جزء من الأخذ بالأسباب، ولا يتعارض مع التوكل على الله.'
-FOOT=f'<footer>مادة تربوية للتأمل، وهي قيد المراجعة الشرعية الدائمة. {SITE}</footer>\n</main>'
 HINT_TAJ='أين ترى هذا الاسم في يومك؟ اقرأها ببطء، ثم ابحث عن واحد منها اليوم.'
 HINT_Q='لا تجب عنها كلها. اختر سؤالاً واحداً واجلس معه دقيقتين.'
 IMG_FILES=[f'slide-{i}.jpg' for i in range(1,6)]+['wallpaper.jpg']
@@ -269,18 +304,17 @@ def name_page(n,idx):
     if others:body+=f'<section><h2>آيات أخرى</h2><div class="stack">{others}</div></section>\n'
     if had:body+=f'<section><h2>من السنة</h2>{had}</section>\n'
     fe=[f for f in F if pid in f['names'] and f.get('how',{}).get(pid)]
-    if fe:
-        body+='<section><h2>يرافقك في هذه المشاعر</h2><div class="cards">'+''.join(f"<a class='box' href='../../feel/{f['id']}/'><b>{e(f['label'])}</b><p style='margin:6px 0 0'>{e(f['how'][pid])}</p></a>" for f in fe)+'</div></section>\n'
+    rel=related_names(pid)
+    by={m['id']:m for m in A}
+    relhtml=('<p class="hint">وتجتمع معه في «قلبي الآن» أسماء:</p><div class="row">'+''.join(f"<a href='../{x}/'>{e(by[x]['plain'])}</a>" for x in rel)+'</div>') if rel else ''
+    if fe or rel:   # قسم واحد: المشاعر التي يرافقها الاسم + الأسماء التي تجتمع معه
+        body+='<section><h2>يرافقك في هذه المشاعر</h2>'+(('<div class="cards">'+''.join(f"<a class='box' href='../../feel/{f['id']}/'><b>{e(f['label'])}</b><p style='margin:6px 0 0'>{e(f['how'][pid])}</p></a>" for f in fe)+'</div>') if fe else '')+relhtml+'</section>\n'
     if DAYS:
         body+='<section><h2>رحلة الأسبوع مع هذا الاسم</h2><ol class="days">'+''.join(f'<li><b>{e(d[0])}</b>: {e(d[1])}</li>' for d in DAYS)+'</ol></section>\n'
     body+=f'''<div class="cta"><a class="btn" href="../../#journey">ابدأ رحلة الأسبوع</a><a class="btn g" href="../../#names">كل الأسماء</a><a class="btn g" href="../../feel/">قلبي الآن</a></div>
 <section><h2>اطبع الاسم بمعناه وأسئلته وتجلياته (PDF)</h2><div class="row">{prints}</div></section>
 '''
-    rel=related_names(pid)
-    if rel:
-        by={m['id']:m for m in A}
-        body+='<section><h2>أسماء تجتمع معه في «قلبي الآن»</h2><div class="row">'+''.join(f"<a href='../{x}/'>{e(by[x]['plain'])}</a>" for x in rel)+f"<a href='../../#names'>كل الأسماء</a></div></section>\n"
-    return h+body+FOOT+TAB_JS+SHARE_JS+'</body></html>'
+    return h+body+foot('../../')+TAB_JS+SHARE_JS+'</body></html>'
 
 def feel_page(f):
     fid=f['id'];url=f'{BASE}feel/{fid}/';by={m['id']:m for m in A}
@@ -304,10 +338,9 @@ def feel_page(f):
 <section><h2>دعاء</h2><div class="had">{e(dua['text'])}<small>{e(dua['src'])}</small></div></section>
 <section id="bk" data-f="{fid}" data-names="{e(json.dumps({m['id']:m['name'] for m in A},ensure_ascii=False))}" data-fnames="{e(json.dumps(f['names']))}"><h2>مواقف تشبه حالك</h2><p class="hint">من الكتب المجانية: مواقف من الحياة وأين يظهر الاسم فيها.</p><div id="bkc"></div><div id="bkb"></div><p class="nojs"><a href="../../books/">اقرأ الكتب المجانية: دليل الشاب والأب والأم</a></p></section>
 <div class="cta"><a class="btn" href="../../#journey">رحلة الأسبوع</a><a class="btn g" href="../">كل المشاعر</a></div>
-<section><h2>مشاعر أخرى</h2><div class="row">{chips}</div></section>
 <p class="care">{CARE}</p>
 '''
-    return h+body+FOOT+SHARE_JS+BOOK_JS+'</body></html>'
+    return h+body+foot('../../')+SHARE_JS+BOOK_JS+'</body></html>'
 
 FIMG={'angry':'غيوم عاصفة تنفرج عن أفق ذهبي هادئ','anxious':'دوائر ذهبية تهدأ على سطح ماء داكن','guilty':'باب خشبي مفتوح يتسلّل منه ضوء دافئ','lonely':'فانوس ذهبي وحيد على كثبان في ليل مليء بالنجوم','rizq':'نهر من ضوء ذهبي يجري في وادٍ مظلم','sad':'نافذة مضاءة بنور دافئ في مساء ماطر','tired':'طريق حجري يتعرّج في الضباب نحو شروق ذهبي','weak':'غصن صغير ينمو من شق في صخرة نحو شعاع نور','wronged':'ميزان من نور فوق ماء ساكن'}
 def fimg(fid,r):
@@ -364,9 +397,8 @@ def feel_page_new(p,r,draft):
 {('<section class="box help"><h2>'+e(hp.get('title',''))+'</h2><p style="margin:0">'+e(hp.get('text',''))+'</p></section>') if p.get('help',True) else ''}
 {sit}<p class="hint">لمن أراد التوسع: <a href="{r}books/">الكتب المجانية للشاب والأب والأم</a>.</p>
 <div class="cta"><a class="btn" href="{r}#journey">رحلة الأسبوع</a><a class="btn g" href="{r}feel/">كل المشاعر</a></div>
-<section><h2>مشاعر أخرى</h2><div class="row">{chips}</div></section>
 '''
-    return h+body+FOOT+SHARE_JS+'</body></html>'
+    return h+body+foot(r)+SHARE_JS+'</body></html>'
 
 
 def feel_hub():
@@ -378,7 +410,7 @@ def feel_hub():
     cards=''.join(f"<a class=\"box\" href=\"{f['id']}/\"><b>{e(f['label'])}</b> — عند {e(f['topic'])}<p style=\"margin:6px 0 0\">{e(f['open'])}</p></a>" for f in F)
     body=f'''{crumbs('../',[('الرئيسية','../'),('قلبي الآن',None)])}
 <header class="hero">{STAR}<div class="kick">{SITE}</div><h1 class="sm">قلبي الآن: بماذا تشعر؟</h1><p class="tag">اختر ما تشعر به، وانظر أي اسم من أسماء الله الحسنى يرافقك فيه.</p></header><section><div class="cards">{cards}</div></section><p class="care">{CARE}</p>'''
-    return h+body+FOOT+'</body></html>'
+    return h+body+foot('../')+'</body></html>'
 
 
 def lines(n):return ''.join('<i></i>' for _ in range(n))
