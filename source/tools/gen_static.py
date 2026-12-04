@@ -136,9 +136,13 @@ def feelist(r,cur):
     return (f'<details class="fl"><summary>بماذا تشعر الآن؟ ({arn(len(F))})</summary>'
             '<p>صفحة لكل شعور: كلمة وآية ودعاء وخطوات صغيرة والأسماء التي ترافقك.</p>'
             f'<div class="row">{links}</div></details>')
+def _trust_links(r):
+    ok=globals().get('TRUST_OK',{})
+    x=''.join(f'<a href="{r}{k}/">{e(TRUST[k]["label"])}</a>' for k in ('about','method','privacy') if ok.get(k))
+    return x+(f'<a href="{r}contact/">تواصل معنا</a>' if ok.get('contact') else f'<a href="{r}#contact">تواصل معنا</a>')
 def foot(r):
     return (f'<footer class="sf"><p>مادة تربوية للتأمل، وهي قيد المراجعة الشرعية الدائمة. {SITE}</p><p class="sn">{e(NOTICE)}</p>'
-        f'<nav aria-label="روابط الموقع"><a href="{r}">الرئيسية</a><a href="{r}feel/">قلبي الآن</a><a href="{r}books/">الكتب المجانية</a><a href="{r}en/" hreflang="en" lang="en">English</a><a href="{r}#contact">تواصل معنا</a></nav></footer>\n</main>')
+        f'<nav aria-label="روابط الموقع"><a href="{r}">الرئيسية</a><a href="{r}feel/">قلبي الآن</a><a href="{r}books/">الكتب المجانية</a><a href="{r}en/" hreflang="en" lang="en">English</a>{_trust_links(r)}</nav></footer>\n</main>')
 TAB_JS='''<script>(function(){var tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]')),ps=[].slice.call(document.querySelectorAll('.gp'));if(!tabs.length)return;
 function show(k,save){tabs.forEach(function(t){var on=t.getAttribute('data-g')===k;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1});ps.forEach(function(p){p.hidden=p.getAttribute('data-g')!==k});if(save){try{localStorage.setItem('aud',JSON.stringify(k))}catch(e){}}}
 var k='youngman';try{var s=JSON.parse(localStorage.getItem('aud'));if(s)k=s}catch(e){}
@@ -374,12 +378,9 @@ def load_pages():
 SITE_TEXTS=json.loads((PAGES_DIR/'site_texts.json').read_text(encoding='utf-8')) if (PAGES_DIR/'site_texts.json').exists() else {}
 TRUST=json.loads((PAGES_DIR/'trust.json').read_text(encoding='utf-8')) if (PAGES_DIR/'trust.json').exists() else {}
 TRUST_OK={k:True for k,v in TRUST.items() if v.get('status')=='approved'}
-if TRUST_OK:
-    _l=' · '.join(f"<a href='{BASE}{k}/'>{e(TRUST[k]['label'])}</a>" for k in TRUST if TRUST_OK.get(k))
-    FOOT=f'<footer>مادة تربوية للتأمل، وهي قيد المراجعة الشرعية الدائمة. {SITE}<br>{_l}</footer>\n</main>'
 def trust_page(k,t,draft):
     url=(BASE+f'draft/site/{k}/') if draft else f'{BASE}{k}/'
-    final=f'{BASE}{k}/';r='../../../' if draft else '../../'
+    final=f'{BASE}{k}/';r='../../../' if draft else '../'
     desc=cut(t['desc'],160);title=f"{t['title']} | {SITE}"
     bc=[('الرئيسية',BASE),(t['label'],final)]
     ld={'@context':'https://schema.org','@graph':[{'@type':'AboutPage' if k=='about' else ('ContactPage' if k=='contact' else 'WebPage'),'name':title,'description':desc,'url':final,'inLanguage':'ar','isPartOf':{'@type':'WebSite','name':SITE,'url':BASE},'dateModified':DM,'publisher':pub()},crumb_ld(bc)]}
@@ -393,7 +394,7 @@ def trust_page(k,t,draft):
         secs+='</section>'
     body=f'''{ban}{crumbs(r,[('الرئيسية',r),(t['label'],None)])}
 <header class="hero">{STAR}<div class="kick">{SITE}</div><h1 class="sm">{e(t['h1'])}</h1><p class="tag">{e(t['lead'])}</p></header>{secs}'''
-    return h+body+FOOT+'</body></html>'
+    return h+body+foot(r)+'</body></html>'
 
 def ay_html(a,cls='box ay sm'):
     pre='من ' if a.get('partial') else ''
