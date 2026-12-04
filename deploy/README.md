@@ -20,7 +20,7 @@
 | `STATS` (افتراضي 1) | الإحصاء المجهول: `stats.js` وسطر الإفصاح في تذييل الرئيسية (`deploy/stats.py`). النقطتان `hit.php` و`stats.php` في فرع `backend` |
 | `VIDEO_DRAFT` (افتراضي 1) | يضيف الصفحتين التجريبيتين غير المعلنتين `video.html` و`risala.html` مع `videos/exp/` و`assets/lib/` و`assets/landing/` و`assets/bg/` وخطوط Cairo/Poppins من فرع `video-draft` (noindex + Disallow). `VIDEO_REF` يثبّت commit |
 | `FEELIMG` (افتراضي 1) | صور المشاعر من `brand/feelings/` (لافتة في التطبيق وصورة في `/feel/<id>/`) (`deploy/feelimg.py`) |
-| `CREAM` (افتراضي 0) | تجربة خلفية كريمية `#F8F4EA` في الوضع النهاري (`deploy/cream.py`) — معاينة فقط |
+| `CREAM` (افتراضي 1) | خلفية كريمية `#F8F4EA` في الوضع النهاري وألوان صناديق وأزرار دافئة (`deploy/cream.py`، معتمدة؛ `CREAM=0` لإيقافها) |
 | `BRAND` (افتراضي 1) | تطبيق الهوية: أيقونات التطبيق ورمز الرأس وصورة المشاركة، وصفحة `/brand/` تُنشر دائماً مغلقة الفهرسة (`deploy/brand.py`) |
 | `HERO` (افتراضي 1) | رأس الصفحة الأولى العربية وبطاقة تجلّي اليوم المؤطَّرة (`deploy/hero.py`) |
 | `ABOUT` (افتراضي 1) | شرح معنى «تجليات» في الصفحة الأولى + `meta description` ووصف الـ manifest من النص نفسه (`deploy/about.py`) |

@@ -71,8 +71,8 @@ if [ "${WATERMARK:-1}" = 1 ] && [ -d "$OUT/videos" ]; then python3 "$(dirname "$
 python3 "$(dirname "$0")/brand.py" "$OUT" $([ "${BRAND:-1}" = 1 ] && echo --apply)
 # صور المشاعر (معتمدة؛ FEELIMG=0 لإيقافها)
 if [ "${FEELIMG:-1}" = 1 ]; then python3 "$(dirname "$0")/feelimg.py" "$OUT"; fi
-# تجربة الخلفية الكريمية في الوضع النهاري (CREAM=1؛ معاينة فقط)
-if [ "${CREAM:-0}" = 1 ]; then python3 "$(dirname "$0")/cream.py" "$OUT"; fi
+# تجربة الخلفية الكريمية في الوضع النهاري (معتمدة؛ CREAM=0 لإيقافها)
+if [ "${CREAM:-1}" = 1 ]; then python3 "$(dirname "$0")/cream.py" "$OUT"; fi
 # رأس الصفحة الأولى العربية (معتمد؛ HERO=0 لإيقافه)
 if [ "${HERO:-1}" = 1 ]; then python3 "$(dirname "$0")/hero.py" "$OUT"; fi
 # PWA: مفعّل افتراضياً (PWA=0 لإيقافه)  [PWA_BASE=/pwa-preview/]  [PWA_PREVIEW=1 لمنع الفهرسة]
