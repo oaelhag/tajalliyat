@@ -7,19 +7,19 @@
 <meta name="description" content="موقع عربي لتأمّل أسماء الله الحسنى: معنى كل اسم وآياته وأحاديثه، وتجلٍّ يومي، وأسئلة تأمل، ورحلة متدرجة، بصيغة تناسب الطفل والطفلة والشاب والشابة والأب والأم.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="KeeQ98A35cBq04nHOXOzHClf87R3W8DeLGAw4i2v5Hg" />
-<link rel="canonical" href="https://oaelhag.github.io/tajalliyat/">
+<link rel="canonical" href="https://tajalliyat.com/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="تجليات الأسماء">
 <meta property="og:title" content="تجليات الأسماء | تأمّل أسماء الله الحسنى">
 <meta property="og:description" content="موقع عربي لتأمّل أسماء الله الحسنى: معنى كل اسم وآياته وأحاديثه، وتجلٍّ يومي، وأسئلة تأمل، ورحلة متدرجة، بصيغة تناسب الطفل والطفلة والشاب والشابة والأب والأم.">
-<meta property="og:url" content="https://oaelhag.github.io/tajalliyat/">
-<meta property="og:image" content="https://oaelhag.github.io/tajalliyat/og/default.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tajalliyat.com/">
+<meta property="og:image" content="https://tajalliyat.com/og/default.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="تجليات الأسماء — تأمّل أسماء الله الحسنى">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="تجليات الأسماء | تأمّل أسماء الله الحسنى">
 <meta name="twitter:description" content="موقع عربي لتأمّل أسماء الله الحسنى: معنى كل اسم وآياته وأحاديثه، وتجلٍّ يومي، وأسئلة تأمل، ورحلة متدرجة، بصيغة تناسب الطفل والطفلة والشاب والشابة والأب والأم.">
-<meta name="twitter:image" content="https://oaelhag.github.io/tajalliyat/og/default.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "تجليات الأسماء", "alternateName": "Tajalliyat al-Asma", "url": "https://oaelhag.github.io/tajalliyat/", "inLanguage": "ar", "description": "موقع عربي لتأمّل أسماء الله الحسنى: معنى كل اسم وآياته وأحاديثه، وتجلٍّ يومي، وأسئلة تأمل، ورحلة متدرجة، بصيغة تناسب الطفل والطفلة والشاب والشابة والأب والأم.", "publisher": {"@type": "Person", "name": "أسامة عبد الهادي الهاجري"}, "about": "أسماء الله الحسنى"}</script>
+<meta name="twitter:image" content="https://tajalliyat.com/og/default.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "تجليات الأسماء", "alternateName": "Tajalliyat", "url": "https://tajalliyat.com/", "inLanguage": "ar", "description": "موقع عربي لتأمّل أسماء الله الحسنى: معنى كل اسم وآياته وأحاديثه، وتجلٍّ يومي، وأسئلة تأمل، ورحلة متدرجة، بصيغة تناسب الطفل والطفلة والشاب والشابة والأب والأم.", "publisher": {"@type": "Person", "name": "أسامة عبد الهادي الهاجري"}, "about": "أسماء الله الحسنى"}</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -289,7 +289,7 @@ const G=n=>n.groups[aud];
 
 
 /* ── share ─────────────────────────────── */
-const SITE_URL='https://oaelhag.github.io/tajalliyat/';
+const SITE_URL='https://tajalliyat.com/';
 function fullText(text,ref,meta){const u='\n'+(meta&&meta.id?SITE_URL+'n/'+meta.id+'/':SITE_URL);const nm=meta&&meta.plain?'\n«من تدبّر اسم الله: '+meta.plain+'»':'';return text+(ref?'\n'+ref:'')+nm+'\n\nتجليات الأسماء'+u;}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=h('textarea',{style:'position:fixed;opacity:0'});a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e2){return false}}}
 function wrapLines(c,text,maxW){const out=[];for(const para of text.split('\n')){let line='';for(const w of para.split(' ')){const t=line?line+' '+w:w;if(c.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}out.push(line)}return out;}

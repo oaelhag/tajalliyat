@@ -15,7 +15,7 @@
 import json, re, sys, glob, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BASE = 'https://oaelhag.github.io/tajalliyat/'
+BASE = 'https://tajalliyat.com/'
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 
 # ── الأعداد بالكلمات (1–99) ───────────────────────────────────────────

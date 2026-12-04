@@ -62,3 +62,10 @@
 - بعد إضافة اسم جديد (بعد `build.py` ونسخ `data.js` و`gen_static.py`): `python3 -I source/tools/site_stats.py`، ثم `python3 -I source/tools/gen_books.py` إن تغيّر العدد. الأمر `--check` يفحص دون كتابة، ويفشل إن بقي رقم قديم.
 - مفاتيح العلامات المتاحة: `names.latin` و`names.ar` و`names.phrase` و`names.def_obl` و`products.phrase_obl` و`videos.phrase_obl` و`feelings.phrase` و`print_pages.latin`. تُضاف مفاتيح جديدة في `tokens()` داخل السكربت.
 - تنبيه: ملفات الكتب الخارجية (PDF من مولّد التصميم) وملفات المشروع على claude.ai لا تتحدث تلقائياً، فتُراجَع يدوياً عند تغيّر العدد.
+
+## النطاق ومعاينة المشاركة (4 ديسمبر 2026)
+- النطاق الأساسي `https://tajalliyat.com/` في `gen_static.py` (متغير `TAJ_BASE` لتغييره) و`site_stats.py` و`gen_books.py` وmeta الرئيسية وأثر الاسم. نسخة GitHub Pages تبقى تعمل لكن الـcanonical يشير إلى النطاق.
+- صور المعاينة `og/` تُولَّد كلها بـ`TAJ_ROOT=$PWD/ node source/tools/render.js og` (الأسماء، `default`، `feel` و`feel-<id>`، `books` و`book-<id>`) وعلى كل صورة عنوان النطاق (`TAJ_DOMAIN`).
+- قلبي الآن: صفحة واحدة ثابتة `feel/<id>/` (لا عرض داخل التطبيق). `#feel` و`#feel-<id>` و`#name-<id>` تعيد التوجيه.
+- مكتبة المشاركة (نسخ وواتساب وبطاقة صورة) في `SHARE_JS` داخل `gen_static.py`، وقسم الكتب في «قلبي الآن» في `BOOK_JS` (يحمّل `bookx.js` عند الحاجة).
+- لم تُعد توليد `print/` و`pdf/` (فيها رابط النطاق القديم وسطر الخط القديم).

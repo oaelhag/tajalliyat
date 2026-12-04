@@ -4,7 +4,7 @@ usage: python3 gen_static.py <data.js> <outdir>
 أسماء صفحات المشاعر (topic) في source/data/feelings.json."""
 import json,sys,html,pathlib,datetime
 import os,re,ast
-BASE=os.environ.get('TAJ_BASE','https://oaelhag.github.io/tajalliyat/')
+BASE=os.environ.get('TAJ_BASE','https://tajalliyat.com/')
 SITE='تجليات الأسماء'
 src=pathlib.Path(sys.argv[1]).read_text(encoding='utf-8');OUT=pathlib.Path(sys.argv[2])
 i=src.index('window.ASMA=')+12
