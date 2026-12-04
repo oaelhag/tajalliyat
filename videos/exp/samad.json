@@ -1,0 +1,37 @@
+{
+ "id": "samad",
+ "song": 11,
+ "name": "الصمد",
+ "duration": 28.3,
+ "src_start": 162.9,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 6.7,
+   "ar": "يَا صَمَدْ",
+   "en": "the weak and the strong turn to You all day long,",
+   "tr": "الضعيف والقوي يلجؤون إليك طوال اليوم،"
+  },
+  {
+   "t0": 7.1,
+   "t1": 12.9,
+   "ar": "يَا صَمَدْ",
+   "en": "You need no one, and You carry us along,",
+   "tr": "لا تحتاج أحدًا، وتحملنا جميعًا،"
+  },
+  {
+   "t0": 13.4,
+   "t1": 17.5,
+   "ar": "",
+   "en": "I stopped asking the ones who needed someone too,",
+   "tr": "توقفتُ عن سؤال من يحتاجون إلى أحد مثلي،"
+  },
+  {
+   "t0": 19.6,
+   "t1": 27.1,
+   "ar": "يَا صَمَدْ، يَا صَمَدْ",
+   "en": "I turn to You, and I belong.",
+   "tr": "أتوجّه إليك، وأنتمي إليك."
+  }
+ ]
+}

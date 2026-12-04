@@ -1,0 +1,23 @@
+{
+ "id": "qarib",
+ "song": 8,
+ "name": "القريب",
+ "duration": 12.5,
+ "src_start": 89.5,
+ "lines": [
+  {
+   "t0": 1.9,
+   "t1": 6.1,
+   "ar": "يَا قَرِيبْ",
+   "en": "You don't wait for me to find what to say,",
+   "tr": "لا تنتظر أن أجد ما أقوله،"
+  },
+  {
+   "t0": 6.5,
+   "t1": 11.3,
+   "ar": "",
+   "en": "You take me as I am, with nothing to prepare,",
+   "tr": "تقبلني كما أنا، دون أن أستعدّ،"
+  }
+ ]
+}

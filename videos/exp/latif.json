@@ -1,0 +1,37 @@
+{
+ "id": "latif",
+ "song": 1,
+ "name": "اللطيف",
+ "duration": 20.3,
+ "src_start": 58.1,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 5.8,
+   "ar": "",
+   "en": "Ya Lateef, You hold me softly, even when I cannot see,",
+   "tr": "يا لطيف، تحملني برفق حتى حين لا أرى،"
+  },
+  {
+   "t0": 5.9,
+   "t1": 10.0,
+   "ar": "",
+   "en": "Ya Lateef, Your kindness finds me where I never thought to be,",
+   "tr": "يا لطيف، يجدني لطفك حيث لم أتوقع أن أكون،"
+  },
+  {
+   "t0": 10.1,
+   "t1": 14.8,
+   "ar": "",
+   "en": "A thread of light, a sudden calm, a gentle mercy sent to me,",
+   "tr": "خيطُ نور، وهدوءٌ مفاجئ، ورحمةٌ رقيقة تُرسَل إليّ،"
+  },
+  {
+   "t0": 14.9,
+   "t1": 19.1,
+   "ar": "",
+   "en": "Ya Lateef, Ya Lateef, You carry me so tenderly.",
+   "tr": "يا لطيف، يا لطيف، تحملني بحنانٍ ولطف."
+  }
+ ]
+}

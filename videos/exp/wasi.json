@@ -1,0 +1,37 @@
+{
+ "id": "wasi",
+ "song": 14,
+ "name": "الواسع",
+ "duration": 31.4,
+ "src_start": 139.8,
+ "lines": [
+  {
+   "t0": 1.7,
+   "t1": 6.8,
+   "ar": "يَا وَاسِعْ",
+   "en": "Your mercy is wider than my worry, deep and wide,",
+   "tr": "رحمتك أوسع من همّي، عميقة وواسعة،"
+  },
+  {
+   "t0": 8.6,
+   "t1": 13.1,
+   "ar": "يَا وَاسِعْ",
+   "en": "there is room for every thought I carry inside,",
+   "tr": "وفيها متّسع لكل فكرة أحملها في داخلي،"
+  },
+  {
+   "t0": 13.3,
+   "t1": 19.0,
+   "ar": "",
+   "en": "the narrow lane opens into a field I never knew,",
+   "tr": "والزقاق الضيق ينفتح على أرضٍ رحبة لم أكن أعرفها،"
+  },
+  {
+   "t0": 23.0,
+   "t1": 29.8,
+   "ar": "يَا وَاسِعْ، يَا وَاسِعْ",
+   "en": "my chest unclenches, and I step outside.",
+   "tr": "ينفرج صدري، وأخرج إلى الرحب."
+  }
+ ]
+}

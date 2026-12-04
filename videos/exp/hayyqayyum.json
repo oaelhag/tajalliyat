@@ -1,0 +1,37 @@
+{
+ "id": "hayyqayyum",
+ "song": 11,
+ "name": "الحي القيوم",
+ "duration": 31.5,
+ "src_start": 77.1,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 6.9,
+   "ar": "يَا حَيُّ يَا قَيُّومْ",
+   "en": "the ones I leaned on couldn't stay,",
+   "tr": "من اتكأتُ عليهم لم يبقوا،"
+  },
+  {
+   "t0": 7.8,
+   "t1": 13.2,
+   "ar": "يَا حَيُّ يَا قَيُّومْ",
+   "en": "You are the One who never goes away,",
+   "tr": "أنت الذي لا يغيب أبدًا،"
+  },
+  {
+   "t0": 13.5,
+   "t1": 18.4,
+   "ar": "",
+   "en": "You hold up everything, and You never tire,",
+   "tr": "تحمل كل شيء، ولا تتعب،"
+  },
+  {
+   "t0": 24.8,
+   "t1": 29.9,
+   "ar": "يَا حَيُّ يَا قَيُّومْ، يَا حَيُّ يَا قَيُّومْ",
+   "en": "I can set it down today.",
+   "tr": "أستطيع أن أضع حِملي اليوم."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "tawwab",
+ "song": 2,
+ "name": "التواب",
+ "duration": 30.3,
+ "src_start": 70.1,
+ "lines": [
+  {
+   "t0": 0.7,
+   "t1": 6.3,
+   "ar": "",
+   "en": "Ya Tawwaab, You turn to me, and You welcome me back home,",
+   "tr": "يا توّاب، تُقبل عليّ وتستقبلني حين أعود،"
+  },
+  {
+   "t0": 6.6,
+   "t1": 12.9,
+   "ar": "",
+   "en": "Ya Tawwaab, the door was open, I was never left alone,",
+   "tr": "يا توّاب، كان الباب مفتوحًا، ولم أُترك وحدي قط،"
+  },
+  {
+   "t0": 13.3,
+   "t1": 19.9,
+   "ar": "",
+   "en": "The very wish to come back was a seed that You had sown,",
+   "tr": "حتى رغبتي في العودة كانت بذرة زرعتَها أنت،"
+  },
+  {
+   "t0": 20.2,
+   "t1": 29.1,
+   "ar": "",
+   "en": "Ya Tawwaab, Ya Tawwaab, You are the One who brings me home.",
+   "tr": "يا توّاب، يا توّاب، أنت الذي تردّني إلى دياري."
+  }
+ ]
+}

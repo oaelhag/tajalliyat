@@ -1,0 +1,37 @@
+{
+ "id": "razzaq",
+ "song": 9,
+ "name": "الرزّاق",
+ "duration": 25.7,
+ "src_start": 94.1,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 5.9,
+   "ar": "يَا رَزَّاقْ",
+   "en": "the birds leave empty, and come home fed,",
+   "tr": "الطيور تخرج جائعة وتعود شبعى،"
+  },
+  {
+   "t0": 7.3,
+   "t1": 12.5,
+   "ar": "يَا رَزَّاقْ",
+   "en": "not one mouth is missing from what You've spread,",
+   "tr": "لا فمَ ناقصًا من مائدتك التي بسطتَها،"
+  },
+  {
+   "t0": 13.2,
+   "t1": 15.9,
+   "ar": "",
+   "en": "You have not forgotten me,",
+   "tr": "لم تنسَني،"
+  },
+  {
+   "t0": 17.5,
+   "t1": 23.9,
+   "ar": "يَا رَزَّاقْ، يَا رَزَّاقْ",
+   "en": "I can lift my head.",
+   "tr": "أستطيع أن أرفع رأسي."
+  }
+ ]
+}

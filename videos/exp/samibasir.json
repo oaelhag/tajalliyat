@@ -1,0 +1,37 @@
+{
+ "id": "samibasir",
+ "song": 13,
+ "name": "السميع البصير",
+ "duration": 30.1,
+ "src_start": 147.2,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 5.8,
+   "ar": "يَا سَمِيعْ يَا بَصِيرْ",
+   "en": "You hear the prayer I whisper through the ache,",
+   "tr": "تسمع الدعاء الذي أهمس به من خلال الألم،"
+  },
+  {
+   "t0": 7.0,
+   "t1": 12.6,
+   "ar": "يَا سَمِيعْ يَا بَصِيرْ",
+   "en": "and You know what it costs me to stay awake,",
+   "tr": "وتعلم كم يكلّفني أن أبقى مستيقظًا،"
+  },
+  {
+   "t0": 12.9,
+   "t1": 17.8,
+   "ar": "",
+   "en": "nothing about my pain is hidden from You, not a word, not a breath,",
+   "tr": "لا يخفى عليك من ألمي شيء، لا كلمة ولا نَفَس،"
+  },
+  {
+   "t0": 18.0,
+   "t1": 28.2,
+   "ar": "يَا سَمِيعْ يَا بَصِيرْ، يَا سَمِيعْ يَا بَصِيرْ",
+   "en": "You know what I can bear, and what's too much to take.",
+   "tr": "تعلم ما أطيق، وما يثقل عليّ."
+  }
+ ]
+}

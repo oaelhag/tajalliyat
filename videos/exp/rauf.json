@@ -1,0 +1,37 @@
+{
+ "id": "rauf",
+ "song": 3,
+ "name": "الرؤوف",
+ "duration": 28.8,
+ "src_start": 59.6,
+ "lines": [
+  {
+   "t0": 2.3,
+   "t1": 5.92,
+   "ar": "",
+   "en": "Ya Ra'oof, be tender with my heart,",
+   "tr": "يا رؤوف، ارفق بقلبي،"
+  },
+  {
+   "t0": 9.5,
+   "t1": 13.2,
+   "ar": "",
+   "en": "Ya Ra'oof, ease what feels too much to hold,",
+   "tr": "يا رؤوف، خفّف ما يثقل عليّ حمله،"
+  },
+  {
+   "t0": 14.86,
+   "t1": 21.8,
+   "ar": "",
+   "en": "You were gentle even when I couldn't see it,",
+   "tr": "كنتَ رفيقًا حتى حين لم أكن أراه،"
+  },
+  {
+   "t0": 22.1,
+   "t1": 27.6,
+   "ar": "",
+   "en": "Ya Ra'oof, Ya Ra'oof, ease it for me now.",
+   "tr": "يا رؤوف، يا رؤوف، يسّره عليّ الآن."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "halim",
+ "song": 6,
+ "name": "الحليم",
+ "duration": 29.8,
+ "src_start": 66.4,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 5.8,
+   "ar": "يَا حَلِيمْ",
+   "en": "You never rushed to punish me when I was wrong,",
+   "tr": "لم تعجّل بعقابي حين أخطأتُ،"
+  },
+  {
+   "t0": 6.8,
+   "t1": 12.2,
+   "ar": "يَا حَلِيمْ",
+   "en": "You gave me time, You waited long,",
+   "tr": "أمهلتني وطال انتظارك لي،"
+  },
+  {
+   "t0": 13.2,
+   "t1": 19.4,
+   "ar": "",
+   "en": "Don't keep Your good from me because of the bad in me,",
+   "tr": "لا تحرمني خيرك بسبب سوئي،"
+  },
+  {
+   "t0": 20.5,
+   "t1": 28.2,
+   "ar": "يَا حَلِيمْ، يَا حَلِيمْ",
+   "en": "make me slow to anger, and make me strong.",
+   "tr": "اجعلني بطيء الغضب، واجعلني قويًا."
+  }
+ ]
+}

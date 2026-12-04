@@ -1,0 +1,37 @@
+{
+ "id": "rahman",
+ "song": 14,
+ "name": "الرحمن",
+ "duration": 33.2,
+ "src_start": 74.2,
+ "lines": [
+  {
+   "t0": 2.4,
+   "t1": 5.8,
+   "ar": "يَا رَحْمَانْ",
+   "en": "Your mercy reaches me, even here,",
+   "tr": "رحمتك تصلني حتى هنا،"
+  },
+  {
+   "t0": 9.6,
+   "t1": 13.3,
+   "ar": "يَا رَحْمَانْ",
+   "en": "it was with me before the first tear,",
+   "tr": "كانت معي قبل أول دمعة،"
+  },
+  {
+   "t0": 13.7,
+   "t1": 20.4,
+   "ar": "",
+   "en": "I breathe in slowly, and I am held, not hurried,",
+   "tr": "أتنفّس ببطء، وأنا في رعايتك لا في عجلة،"
+  },
+  {
+   "t0": 25.8,
+   "t1": 31.3,
+   "ar": "يَا رَحْمَانْ، يَا رَحْمَانْ",
+   "en": "You are merciful, and You are near.",
+   "tr": "أنت رحيم، وأنت قريب."
+  }
+ ]
+}

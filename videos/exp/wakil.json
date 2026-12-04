@@ -1,0 +1,37 @@
+{
+ "id": "wakil",
+ "song": 5,
+ "name": "الوكيل",
+ "duration": 15.1,
+ "src_start": 195.8,
+ "lines": [
+  {
+   "t0": 0.2,
+   "t1": 4.1,
+   "ar": "يَا وَكِيلْ",
+   "en": "I hand You what I cannot carry,",
+   "tr": "أسلّمك ما لا أقدر على حمله،"
+  },
+  {
+   "t0": 4.38,
+   "t1": 8.1,
+   "ar": "يَا وَكِيلْ",
+   "en": "I did my part, the rest is Yours,",
+   "tr": "أدّيتُ ما عليّ، والباقي إليك،"
+  },
+  {
+   "t0": 8.1,
+   "t1": 11.1,
+   "ar": "",
+   "en": "You were handling it long before I worried,",
+   "tr": "كنتَ تتولّاه قبل أن أقلق،"
+  },
+  {
+   "t0": 11.1,
+   "t1": 13.9,
+   "ar": "يَا وَكِيلْ, يَا وَكِيلْ",
+   "en": "I leave it all with You.",
+   "tr": "أترك كل شيء لك."
+  }
+ ]
+}
