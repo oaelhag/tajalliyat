@@ -1,0 +1,31 @@
+{
+ "id": "malik",
+ "song": 16,
+ "name": "الملك",
+ "duration": 28.3,
+ "src_start": 253.7,
+ "lines": [
+  {
+   "t0": 0.5,
+   "t1": 6.1,
+   "ar": "يَا مَلِكْ",
+   "en": "all of it is Yours, and that is what sets me free,",
+   "tr": "كلّه لك، وهذا ما يحرّرني،"
+  },
+  {
+   "t0": 6.5,
+   "t1": 13.3,
+   "ar": "",
+   "en": "no rank can raise me higher than being Yours,",
+   "tr": "لا مرتبة ترفعني أعلى من أن أكون لك،"
+  },
+  {
+   "t0": 17.1,
+   "t1": 26.9,
+   "ar": "يَا مَلِكْ، يَا مَلِكْ",
+   "en": "to be Your servant is the highest thing to be.",
+   "tr": "أن أكون عبدك أسمى ما يكون."
+  }
+ ],
+ "draft": true
+}

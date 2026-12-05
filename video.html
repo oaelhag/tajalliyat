@@ -61,6 +61,7 @@ html[dir=ltr] h1{font-family:Poppins,sans-serif!important}
 <p class="note">اختر شعورك، شاهد المعاينة، ثم اضغط «سجّل وحمّل» ليُنشأ الفيديو على جهازك. نسخة تجريبية. رُوجعت نصوص تسعة مشاعر مراجعةً مبدئية، ويستكمل المراجع الشرعي المراجعة قبل الاعتماد النهائي.</p>
 <div class="feels" id="feels"></div>
 <div class="chips" id="names" aria-label="اختر الاسم"></div>
+  <div id="mixbox" style="display:none"><span class="lbl" id="mixlbl">الصوت</span><div class="seg" data-opt="mix"><button data-v="m" aria-pressed="true">بموسيقى</button><button data-v="a" aria-pressed="false">صوت فقط (بدون موسيقى)</button></div></div>
 <div class="opts">
   <div class="seg" id="who"><button data-who="me" aria-pressed="true">الفيديو لي</button><button data-who="other" aria-pressed="false">لغيري</button></div>
   <input id="pname" type="text" maxlength="24" autocomplete="off" placeholder="الاسم الذي يظهر في الفيديو (اختياري)" aria-label="الاسم">
@@ -123,6 +124,7 @@ const UI=[ // [محدد، الإنجليزية]
  ['#adv .lbl:nth-of-type(4)','Or a specific picture:'],
  ['[data-v="img:rain"]','Rain on glass'],['[data-v="img:lake"]','Lake at night'],['[data-v="img:lamp"]','Small lamp'],['[data-v="img:grove"]','Misty forest'],['[data-v="img:lantern"]','Paper: lantern'],['[data-v="img:dawn"]','Paper: dawn'],['[data-v="img:dusk"]','Paper: dusk'],['[data-v="img:dusk2"]','Paper: violet dusk'],['[data-v="img:greenlow"]','Paper: green dawn'],['[data-v="img:greensun"]','Paper: green sun'],['[data-v="img:gold"]','Paper: golden wheat'],['[data-v="img:harvest"]','Paper: harvest'],['[data-v="img:plain"]','Paper: plain before dawn'],['[data-v="img:rest"]','Paper: clay hills'],['[data-v="img:mash"]','Mashrabiya light'],['[data-v="img:dunes"]','Dunes before dawn'],['[data-v="img:wheat"]','Wheat at sunset'],['[data-v="img:marble"]','Marbled ink'],['[data-v="img:alcove"]','Sandstone alcove'],
  ['.opts>small','The name is written on your device only and is not sent anywhere. On iPhone: turn silent mode off and raise the volume before previewing.'],
+ ['#mixlbl','Sound'],['#mixbox [data-v=m]','With music'],['#mixbox [data-v=a]','Voice only (no music)'],
  ['#play','▶ Preview'],['#rec','⬇ Record & download'],['#share','🔗 Share link']
 ];
 const arText=new Map();
@@ -142,7 +144,8 @@ const INTRO=5,AYAH=6,END=9;
 let OW=720,OH=1280;const FPS=30,QS={low:[[540,960],[480,854],[360,640]],mid:[[720,1280],[540,960],[480,854],[360,640]],high:[[1080,1920],[720,1280],[540,960],[480,854],[360,640]]}; // مقاس التصدير (يناسب واتساب)
 let cur=0,run=null,clipData={},LITE=false;
 function setScale(sc){cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);cx.setTransform(sc,0,0,sc,0,0)}
-const S={who:'me',g:'m',name:'',q:'mid',bg:'auto',lang:'ar',nameBy:{}};
+const S={who:'me',g:'m',name:'',q:'mid',bg:'auto',lang:'ar',nameBy:{},mix:'m'};
+const ACAP=new Set(['wadud','wali','qarib','mujib','halim','afuw']); // أسماء لها نسخة صوت فقط (videos/exp/a/)
 // iOS: يجب إنشاء AudioContext داخل ضغطة المستخدم مباشرة، ويجب تفعيل وضع التشغيل كي لا يكتمه مفتاح الصامت
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function newAC(){const A=window.AudioContext||window.webkitAudioContext,ac=new A();try{ac.resume()}catch(e){}return ac}
@@ -204,6 +207,7 @@ function buildButtons(){
 function loadScriptOnce(src){return new Promise((res,rej)=>{if(document.querySelector('script[data-s="'+src+'"]'))return res();const e=document.createElement('script');e.src=src;e.dataset.s=src;e.onload=res;e.onerror=()=>rej(new Error('تعذّر تحميل '+src));document.head.appendChild(e)})}
 function buildNames(){
   const el=$('names'),P=pair(cur),f=P.f;el.innerHTML='';
+  $('mixbox').style.display=ACAP.has(P.a.id)?'':'none';
   const cap=document.createElement('div');cap.className='capt';cap.textContent=T('أسماء هذا الشعور — اختر اسمًا (♪ له نشيد)','Names for this feeling — choose one (♪ has a nasheed)');el.appendChild(cap);
   f.names.forEach(id=>{const a=ASMA.find(x=>x.id===id);if(!a||!shown(f.id,id))return;
     const b=document.createElement('button');b.textContent=T(a.plain,NAME_EN[id]||a.plain);if(CLIPS.has(id))b.className='nash';b.title=CLIPS.has(id)?T('له مقطع نشيد','Has a nasheed'):T('بلا نشيد بعد','No nasheed yet');
@@ -216,10 +220,9 @@ async function getClip(P){
   return {duration:Math.max(9,P.how?readSecs(P.how)+3:0),lines:[],url:null,noClip:true};
 }
 async function loadClip(id){
-  if(clipData[id])return clipData[id];
-  const j=await (await fetch('videos/exp/'+id+'.json')).json();
-  j.url='videos/exp/'+id+'.mp3';
-  return clipData[id]=j;
+  if(!clipData[id]){const j=await (await fetch('videos/exp/'+id+'.json')).json();clipData[id]=j}
+  const a=S.mix==='a'&&ACAP.has(id);
+  return Object.assign({},clipData[id],{url:'videos/exp/'+(a?'a/':'')+id+'.mp3'});
 }
 /* ---- رسم ---- */
 function wrap(text,font,maxW,dir){
@@ -633,6 +636,7 @@ document.querySelectorAll('[data-opt]').forEach(g=>g.querySelectorAll('button').
 $('share').onclick=async()=>{
   const P=pair(cur),q=new URLSearchParams({feel:P.f.id,name:P.a.id,who:S.who,g:S.g,q:S.q,bg:S.bg});
   q.set('lang',S.lang);
+  if(S.mix==='a'&&ACAP.has(P.a.id))q.set('mix','a');
   if(S.name.trim())q.set('n',S.name.trim());
   const url=location.origin+location.pathname+'?'+q;
   try{if(navigator.share){await navigator.share({title:T('تجليات الأسماء','Tajalliyat'),url});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -642,6 +646,7 @@ function applyURL(){
   const q=new URLSearchParams(location.search),f=q.get('feel'),i=PAIRS.findIndex(x=>x.feel===f);
   if(i>=0){cur=i;const fe=FEEL[i],nm=q.get('name');if(nm&&fe.names.includes(nm))S.nameBy[fe.id]=nm}
   if(q.get('lang')==='en')S.lang='en';
+  if(q.get('mix')==='a')S.mix='a';
   if(q.get('who')==='other')S.who='other';if(q.get('g')==='f')S.g='f';
   if(['low','mid','high'].includes(q.get('q')))S.q=q.get('q');
   {const b=q.get('bg');if(['auto','lapis','gold','green','dark','red','photo','paper'].includes(b)||(b&&b.startsWith('img:')&&BGIMG[b.slice(4)]))S.bg=b}
