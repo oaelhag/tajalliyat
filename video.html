@@ -145,7 +145,7 @@ let OW=720,OH=1280;const FPS=30,QS={low:[[540,960],[480,854],[360,640]],mid:[[72
 let cur=0,run=null,clipData={},LITE=false;
 function setScale(sc){cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);cx.setTransform(sc,0,0,sc,0,0)}
 const S={who:'me',g:'m',name:'',q:'mid',bg:'auto',lang:'ar',nameBy:{},mix:'m'};
-const ACAP=new Set(['wadud','wali','qarib','mujib','halim','afuw','rahman','wasi','karim']); // أسماء لها نسخة صوت فقط (videos/exp/a/)
+const ACAP=new Set(['wadud','wali','qarib','mujib','halim','afuw','rahman','wasi','karim','razzaq','wahhab','ghanihamid','barr','hamid','shakur','samibasir']); // أسماء لها نسخة صوت فقط (videos/exp/a/)
 // iOS: يجب إنشاء AudioContext داخل ضغطة المستخدم مباشرة، ويجب تفعيل وضع التشغيل كي لا يكتمه مفتاح الصامت
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function newAC(){const A=window.AudioContext||window.webkitAudioContext,ac=new A();try{ac.resume()}catch(e){}return ac}
