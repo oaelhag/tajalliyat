@@ -4,4 +4,5 @@ Disallow: /print/
 Sitemap: https://tajalliyat.com/sitemap.xml
 Disallow: /video.html
 Disallow: /risala.html
+Disallow: /risala-en.html
 Disallow: /brand/
