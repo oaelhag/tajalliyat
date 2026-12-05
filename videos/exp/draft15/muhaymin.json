@@ -1,0 +1,38 @@
+{
+ "id": "muhaymin",
+ "song": 15,
+ "name": "المهيمن",
+ "duration": 32.4,
+ "src_start": 167.4,
+ "draft": true,
+ "lines": [
+  {
+   "t0": 0.6,
+   "t1": 7.8,
+   "ar": "يَا مُهَيْمِنْ",
+   "en": "You were in that room before I stood,",
+   "tr": "كنتَ في تلك الغرفة قبل أن أقف،"
+  },
+  {
+   "t0": 8.0,
+   "t1": 14.4,
+   "ar": "يَا مُهَيْمِنْ",
+   "en": "every word is known, and You guard what is good,",
+   "tr": "كل كلمة معلومة لك، وتحفظ ما هو خير،"
+  },
+  {
+   "t0": 15.0,
+   "t1": 22.2,
+   "ar": "",
+   "en": "no decision is made outside Your knowledge, nothing slips away,",
+   "tr": "لا قرار يُتّخذ خارج علمك، ولا شيء يفلت،"
+  },
+  {
+   "t0": 22.6,
+   "t1": 31.2,
+   "ar": "يَا مُهَيْمِنْ، يَا مُهَيْمِنْ",
+   "en": "I am not alone there, and I'm understood.",
+   "tr": "لستُ وحدي هناك، وأنا مفهوم عندك."
+  }
+ ]
+}
