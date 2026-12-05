@@ -58,7 +58,7 @@ html[dir=ltr] h1{font-family:Poppins,sans-serif!important}
 <body>
 <div class="seg" id="langbar" dir="ltr" aria-label="اللغة / Language"><button data-v="ar" lang="ar" aria-pressed="true">العربية</button><button data-v="en" lang="en" aria-pressed="false">English</button></div>
 <h1>فيديو تجريبي</h1>
-<p class="note">اختر شعورك، شاهد المعاينة، ثم اضغط «سجّل وحمّل» ليُنشأ الفيديو على جهازك. نسخة تجريبية غير مرتبطة بالموقع.</p>
+<p class="note">اختر شعورك، شاهد المعاينة، ثم اضغط «سجّل وحمّل» ليُنشأ الفيديو على جهازك. نسخة تجريبية. رُوجعت نصوص تسعة مشاعر مراجعةً مبدئية، ويستكمل المراجع الشرعي المراجعة قبل الاعتماد النهائي.</p>
 <div class="feels" id="feels"></div>
 <div class="chips" id="names" aria-label="اختر الاسم"></div>
 <div class="opts">
@@ -110,7 +110,7 @@ const $=id=>document.getElementById(id);
 const T=(ar,en)=>S.lang==='en'?en:ar;
 const UI=[ // [محدد، الإنجليزية]
  ['h1','Your video'],
- ['body>p.note','Choose how you feel, watch the preview, then press “Record & download” to make the video on your device. A trial version.'],
+ ['body>p.note','Choose how you feel, watch the preview, then press “Record & download” to make the video on your device. Trial version. The texts for nine feelings have had a preliminary review. A scholarly reviewer will complete the review before final approval.'],
  ['#who [data-who=me]','For me'],['#who [data-who=other]','For someone else'],
  ['#gseg [data-g=m]','Male'],['#gseg [data-g=f]','Female'],
  ['#adv summary','Advanced options'],['#adv .lbl:nth-of-type(1)','1. Quality'],
