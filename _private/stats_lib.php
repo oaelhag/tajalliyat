@@ -36,7 +36,7 @@ function stats_kinds(): array
         'e_mix'       => '/^(m|a)$/',                                             // بموسيقى | صوت فقط
         'e_bg'        => '/^[a-z0-9_]{2,16}$/',                                   // نمط الخلفية (img_rain...)
         'e_q'         => '/^(low|mid|high)$/',
-        'e_who'       => '/^(self|other)$/',
+        'e_who'       => '/^(me|other)$/',
         'e_act'       => '/^(start|landing|preview|record|done|fail|share_link|share_file)$/',
         'pwa'         => '/^(install_click|install_accepted|export|import|standalone_open)$/',
     ];
