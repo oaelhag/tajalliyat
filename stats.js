@@ -34,6 +34,10 @@
   function pathInfo() {
     var p = location.pathname.replace(/\/index\.html$/, '/');
     var m;
+    if (/\/video\.html$/.test(p)) return { entry: 'elaik', page: 'video' };                // «إليك»: صفحة صنع الفيديو
+    if (/\/risala\.html$/.test(p)) return { entry: 'elaik', page: 'risala' };               // «إليك»: صفحة الهبوط
+    if (/\/risala-en\.html$/.test(p)) return { entry: 'elaik', page: 'risala_en' };
+    if (/^\/en\/?$/.test(p)) return { entry: 'en_home', page: 'en_home' };                   // الصفحة الإنجليزية
     if ((m = p.match(/\/n\/([a-z]+)\/?$/))) return { entry: 'name', name: m[1] };
     if ((m = p.match(/\/feel\/([a-z]+)\/?$/))) return { entry: 'feel', feeling: m[1] };
     if (/\/feel\/?$/.test(p)) return { entry: 'feel_hub', page: 'feel_hub' };
@@ -110,6 +114,9 @@
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('a,button') : null;
     if (!el) return;
+    var hr = el.getAttribute && el.getAttribute('href') || '';
+    if (/(^|\/)video\.html(\?|#|$)/.test(hr)) send('e_act', 'start');                 // نقرة «ابدأ الآن» نحو صنع الفيديو
+    else if (/(^|\/)risala(-en)?\.html(\?|#|$)/.test(hr)) send('e_act', 'landing');     // نقرة نحو صفحة «إليك»
     if (el.closest('.share')) {
       var href = el.getAttribute('href') || '', txt = el.textContent || '';
       if (/^https:\/\/wa\.me\//.test(href)) send('share', 'whatsapp');

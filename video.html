@@ -54,6 +54,7 @@ canvas{width:100%;height:100%;display:block}
 html[dir=ltr] body,html[dir=ltr] button,html[dir=ltr] input,html[dir=ltr] summary,html[dir=ltr] .capt{font-family:Inter,system-ui,sans-serif!important}
 html[dir=ltr] h1{font-family:Poppins,sans-serif!important}
 </style>
+<script src="/stats.js" defer></script>
 </head>
 <body>
 <div class="seg" id="langbar" dir="ltr" aria-label="اللغة / Language"><button data-v="ar" lang="ar" aria-pressed="true">العربية</button><button data-v="en" lang="en" aria-pressed="false">English</button></div>
@@ -146,6 +147,9 @@ let cur=0,run=null,clipData={},LITE=false;
 function setScale(sc){cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);cx.setTransform(sc,0,0,sc,0,0)}
 const S={who:'me',g:'m',name:'',q:'mid',bg:'auto',lang:'ar',nameBy:{},mix:'m'};
 const ACAP=new Set(['wadud','wali','qarib','mujib','halim','afuw','rahman','wasi','karim','razzaq','wahhab','ghanihamid','barr','hamid','shakur','samibasir','latif','hakim','tawwab','rauf','jabbar','fattah','sabur','hafiz','wakil','hayyqayyum','samad','nasir','satir','ghafurrahim']); // أسماء لها نسخة صوت فقط (videos/exp/a/)
+/* إحصاء مجهول: اختيارات من قوائم ثابتة فقط (لا الاسم المكتوب ولا أي نص). يعمل فقط إن حُمّل /stats.js وإلا لا شيء. */
+function stat(k,v){try{if(window.__stat)window.__stat(k,v||'')}catch(e){}}
+function statStart(){try{const P=pair(cur);stat('e_feel',P.f.id);stat('e_name',P.a.id);stat('e_lang',S.lang);if(ACAP.has(P.a.id))stat('e_mix',S.mix==='a'?'a':'m');stat('e_bg',String(S.bg).replace(/[^a-z0-9]/g,'_').slice(0,16));stat('e_q',S.q);stat('e_who',S.who);stat('e_act','record')}catch(e){}}
 // iOS: يجب إنشاء AudioContext داخل ضغطة المستخدم مباشرة، ويجب تفعيل وضع التشغيل كي لا يكتمه مفتاح الصامت
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function newAC(){const A=window.AudioContext||window.webkitAudioContext,ac=new A();try{ac.resume()}catch(e){}return ac}
@@ -456,6 +460,7 @@ function mix(ctx,outs,buf,wbuf,t0,tl){
 let GEN=0;
 function stop(){GEN++;if(run){run.cancel();run=null}$('play').textContent=T('▶ معاينة','▶ Preview');$('play').onclick=()=>preview();$('rec').disabled=false;$('play').disabled=false}
 async function preview(){
+  stat('e_act','preview');
   stop();const my=GEN,AC=newAC();
   const gone=()=>{if(my!==GEN){try{AC.close()}catch(e){}return true}return false};
   await fontsReady();if(gone())return;
@@ -562,7 +567,7 @@ async function exportMp4(){
     if(isFinite(dur)){diag('pcm rms '+rms.toFixed(4)+' | duration '+dur.toFixed(1)+'/'+tl.total.toFixed(1));if(dur<tl.total-2)dnote=T(' · ⚠ المدة '+Math.round(dur)+' ث أقل من المتوقع '+Math.round(tl.total)+' ث، جرّب «تسجيل مباشر» أدناه',' · ⚠ Length '+Math.round(dur)+' s is shorter than expected '+Math.round(tl.total)+' s; try “Record live” below')}
     showResult(blob,'mp4',P,(chk?' · '+chk:'')+dnote);
   }catch(e){
-    if(e&&e.message!=='cancel'){console.error(e);window.__err=String(e&&e.stack||e);if(e.message!=='H264')diag('MP4 error: '+String(e&&e.message||e).slice(0,120));$('status').textContent=T('تعذّر تصدير MP4 على هذا المتصفح، سأسجّل مباشرة بدلاً منه (قد لا يقبله واتساب)…','This browser cannot export MP4; recording live instead (WhatsApp may not accept it)…');await new Promise(r=>setTimeout(r,1500));run=null;return recordLive()}
+    if(e&&e.message!=='cancel'){stat('e_act','fail');console.error(e);window.__err=String(e&&e.stack||e);if(e.message!=='H264')diag('MP4 error: '+String(e&&e.message||e).slice(0,120));$('status').textContent=T('تعذّر تصدير MP4 على هذا المتصفح، سأسجّل مباشرة بدلاً منه (قد لا يقبله واتساب)…','This browser cannot export MP4; recording live instead (WhatsApp may not accept it)…');await new Promise(r=>setTimeout(r,1500));run=null;return recordLive()}
   }
   run=null;$('rec').disabled=false;$('play').disabled=false;
 }
@@ -599,13 +604,14 @@ async function recordLive(){
 }
 function probeDuration(blob){return new Promise(res=>{const v=document.createElement('video'),u=URL.createObjectURL(blob);v.preload='metadata';v.muted=true;v.onloadedmetadata=()=>{res(v.duration);URL.revokeObjectURL(u)};v.onerror=()=>res(NaN);v.src=u;setTimeout(()=>res(NaN),6000)})}
 function showResult(blob,ext,P,note){
+  stat('e_act','done');
   const type=ext==='mp4'?'video/mp4':'video/webm',url=URL.createObjectURL(blob),name='tajalli-'+P.p.name+'.'+ext;
   const R=$('result');R.style.display='flex';
   R.innerHTML='<video controls playsinline src="'+url+'"></video><div class="bar"><a download="'+name+'" href="'+url+'">'+T('⬇ حمّل ','⬇ Download ')+ext.toUpperCase()+'</a></div>';
   const f=new File([blob],name,{type}),ios=/iP(hone|ad|od)/.test(navigator.userAgent);
   if(navigator.canShare&&navigator.canShare({files:[f]})){
     const b=document.createElement('button');b.className=ios?'':'sec';b.textContent=ios?T('حفظ / مشاركة الفيديو (واتساب…)','Save / share video (WhatsApp…)'):T('مشاركة (واتساب…)','Share (WhatsApp…)');
-    b.onclick=()=>navigator.share({files:[f]}).catch(()=>{});
+    b.onclick=()=>{stat('e_act','share_file');navigator.share({files:[f]}).catch(()=>{})};
     const bar=R.querySelector('.bar');ios?bar.insertBefore(b,bar.firstChild):bar.appendChild(b);
     if(ios){const h=document.createElement('p');h.className='note';h.style.cssText='margin:6px 0;font-size:13px;color:#9aa6bd';h.textContent=T('اضغط الزر ثم اختر «حفظ الفيديو» لحفظه في الصور، أو واتساب لإرساله.','Press the button, then choose “Save Video” to keep it in Photos, or WhatsApp to send it.');R.insertBefore(h,R.querySelector('.bar'))}
   }
@@ -616,7 +622,7 @@ function showResult(blob,ext,P,note){
   setTimeout(()=>{try{R.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){R.scrollIntoView()}},150);
 }
 $('play').onclick=()=>preview();
-$('rec').onclick=()=>canMp4()?exportMp4():recordLive();
+$('rec').onclick=()=>{statStart();return canMp4()?exportMp4():recordLive()};
 $('who').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   stop();S.who=b.dataset.who;
   $('who').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -634,6 +640,7 @@ document.querySelectorAll('[data-opt]').forEach(g=>g.querySelectorAll('button').
   $('result').style.display='none';drawStill();
 }));
 $('share').onclick=async()=>{
+  stat('e_act','share_link');
   const P=pair(cur),q=new URLSearchParams({feel:P.f.id,name:P.a.id,who:S.who,g:S.g,q:S.q,bg:S.bg});
   q.set('lang',S.lang);
   if(S.mix==='a'&&ACAP.has(P.a.id))q.set('mix','a');
