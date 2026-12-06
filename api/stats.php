@@ -66,13 +66,18 @@ try {
 $labels = is_file($base . '/labels.json') ? (json_decode((string)file_get_contents($base . '/labels.json'), true) ?: []) : [];
 $nameOf = static fn(string $id): string => ($labels['names'][$id] ?? $id);
 $feelOf = static fn(string $id): string => ($labels['feelings'][$id] ?? $id);
-$ar = ['entry' => ['home' => 'الرئيسية', 'name' => 'صفحة اسم', 'feel' => 'صفحة شعور', 'feel_hub' => 'قلبي الآن', 'books' => 'الكتب', 'book' => 'كتاب', 'guide' => 'اسم يناسب حالك', 'athar' => 'أثر الاسم', 'other' => 'أخرى'],
+$ar = ['entry' => ['home' => 'الرئيسية', 'name' => 'صفحة اسم', 'feel' => 'صفحة شعور', 'feel_hub' => 'قلبي الآن', 'books' => 'الكتب', 'book' => 'كتاب', 'guide' => 'اسم يناسب حالك', 'athar' => 'أثر الاسم', 'elaik' => 'إليك (فيديو شخصي)', 'en_home' => 'الصفحة الإنجليزية', 'other' => 'أخرى'],
        'ref' => ['direct' => 'مباشر', 'google' => 'جوجل', 'bing' => 'بنج', 'duckduckgo' => 'دك دك جو', 'yandex' => 'ياندكس', 'whatsapp' => 'واتساب', 'facebook' => 'فيسبوك', 'instagram' => 'إنستجرام', 'twitter' => 'إكس/تويتر', 'telegram' => 'تيليجرام', 'youtube' => 'يوتيوب', 'other' => 'أخرى'],
-       'page' => ['home' => 'الرئيسية', 'names' => 'الأسماء', 'feel_hub' => 'قلبي الآن', 'journey' => 'رحلتي', 'videos' => 'فيديوهات', 'guide' => 'اسم يناسب حالك', 'athar' => 'أثر الاسم', 'books' => 'الكتب'],
+       'page' => ['home' => 'الرئيسية', 'names' => 'الأسماء', 'feel_hub' => 'قلبي الآن', 'journey' => 'رحلتي', 'videos' => 'فيديوهات', 'guide' => 'اسم يناسب حالك', 'athar' => 'أثر الاسم', 'books' => 'الكتب', 'risala' => 'إليك: صفحة الهبوط', 'risala_en' => 'إليك: الهبوط بالإنجليزية', 'video' => 'إليك: صفحة صنع الفيديو', 'en_home' => 'الصفحة الإنجليزية'],
        'tab' => ['tajalliyat' => 'التجليات', 'questions' => 'أسئلة التأمل', 'tasks' => 'المهام العملية'],
        'aud' => ['boy' => 'طفل', 'girl' => 'طفلة', 'youngman' => 'شاب', 'youngwoman' => 'شابة', 'father' => 'أب', 'mother' => 'أم'],
        'share' => ['copy' => 'نسخ', 'whatsapp' => 'واتساب', 'card' => 'بطاقة', 'page' => 'رابط صفحة'],
        'pwa' => ['install_click' => 'ضغط زر التثبيت', 'install_accepted' => 'تم التثبيت', 'export' => 'تصدير الدفتر', 'import' => 'استيراد الدفتر', 'standalone_open' => 'فتح من التطبيق المثبّت'],
+       'e_lang' => ['ar' => 'عربي', 'en' => 'إنجليزي'],
+       'e_mix' => ['m' => 'بموسيقى', 'a' => 'صوت فقط'],
+       'e_q' => ['low' => 'خفيفة 540p', 'mid' => 'عادية 720p', 'high' => 'عالية 1080p'],
+       'e_who' => ['self' => 'لنفسي', 'other' => 'لشخص آخر'],
+       'e_act' => ['landing' => 'نقرة من الرئيسية إلى صفحة إليك', 'start' => 'نقرة «ابدأ الآن»', 'preview' => 'معاينة', 'record' => 'بدء إنشاء الفيديو', 'done' => 'فيديو اكتمل', 'fail' => 'فشل الإنشاء', 'share_link' => 'مشاركة رابط', 'share_file' => 'مشاركة/حفظ الفيديو'],
        'search' => ['hit' => 'بحث وُجدت له نتيجة', 'miss' => 'بحث بلا نتيجة']];
 
 $tbl = static function (string $title, array $rows, callable $label, int $limit = 15) use ($h): string {
@@ -115,7 +120,16 @@ $o .= $tbl('الأسماء الأكثر مشاهدة', $T['name'] ?? [], $nameOf
     . $tbl('تبويبات صفحة الاسم', $T['tab'] ?? [], $map('tab'))
     . $tbl('الفئة المختارة', $T['aud'] ?? [], $map('aud'))
     . $tbl('المشاركة', $T['share'] ?? [], $map('share'))
-    . $tbl('التطبيق والدفتر', $T['pwa'] ?? [], $map('pwa'));
+    . $tbl('التطبيق والدفتر', $T['pwa'] ?? [], $map('pwa'))
+    . '<h2 style="margin-top:34px">إليك (الفيديو الشخصي)</h2><p class="mut">الاختيارات تُحسب عند بدء إنشاء الفيديو فقط (ليس عند المعاينة). لا يُسجَّل الاسم الذي يكتبه المستخدم ولا نص رسالته.</p>'
+    . $tbl('خطوات الاستخدام', $T['e_act'] ?? [], $map('e_act'))
+    . $tbl('الشعور المختار', $T['e_feel'] ?? [], $feelOf, 20)
+    . $tbl('الاسم المختار', $T['e_name'] ?? [], $nameOf, 30)
+    . $tbl('اللغة', $T['e_lang'] ?? [], $map('e_lang'))
+    . $tbl('الصوت', $T['e_mix'] ?? [], $map('e_mix'))
+    . $tbl('لمن الرسالة', $T['e_who'] ?? [], $map('e_who'))
+    . $tbl('نمط الخلفية', $T['e_bg'] ?? [], static fn(string $k): string => $k, 25)
+    . $tbl('الجودة', $T['e_q'] ?? [], $map('e_q'));
 $o .= '<p class="mut" dir="ltr" style="margin-top:28px">diag: rows=' . (int)$diag['c'] . ' | first_day=' . $h($diag['a'] ?? '-') . ' | last_day=' . $h($diag['b'] ?? '-') . ' | sum_n=' . (int)$diag['s']
     . ' | window=' . $h($from) . '..' . $h($d0) . ' (' . $h($cfg['stats_tz'] ?? 'UTC') . ') | server_now_utc=' . gmdate('Y-m-d H:i') . '</p>';
 page('إحصاء', $o);

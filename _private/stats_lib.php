@@ -19,8 +19,8 @@ function stats_kinds(): array
     return [
         'visit'       => '/^$/',                                                  // زيارة (جلسة متصفح)
         'device'      => '/^$/',                                                  // جهاز/متصفح فريد في اليوم (تقريبي)
-        'entry'       => '/^(home|name|feel|feel_hub|books|book|guide|athar|other)$/', // أول صفحة في الجلسة
-        'page'        => '/^(home|names|feel_hub|journey|videos|guide|athar|books|book_[a-z]{3,10})$/',
+        'entry'       => '/^(home|name|feel|feel_hub|books|book|guide|athar|elaik|en_home|other)$/', // أول صفحة في الجلسة
+        'page'        => '/^(home|names|feel_hub|journey|videos|guide|athar|books|book_[a-z]{3,10}|risala|risala_en|video|en_home)$/',
         'name'        => $id,                                                     // مشاهدة اسم
         'feeling'     => $id,                                                     // مشاهدة شعور
         'search'      => '/^(hit|miss)$/',                                        // بحث بلا نص
@@ -29,6 +29,15 @@ function stats_kinds(): array
         'aud'         => '/^(boy|girl|youngman|youngwoman|father|mother)$/',
         'share'       => '/^(copy|whatsapp|card|page)$/',
         'ref'         => '/^(direct|google|bing|duckduckgo|yandex|whatsapp|facebook|instagram|twitter|telegram|youtube|other)$/',
+        // «إليك» (risala.html / video.html): اختيارات من قوائم ثابتة فقط، بلا اسم يكتبه الزائر ولا نص
+        'e_feel'      => $id,                                                     // الشعور المختار عند بدء إنشاء الفيديو
+        'e_name'      => $id,                                                     // الاسم المختار عند بدء إنشاء الفيديو
+        'e_lang'      => '/^(ar|en)$/',
+        'e_mix'       => '/^(m|a)$/',                                             // بموسيقى | صوت فقط
+        'e_bg'        => '/^[a-z0-9_]{2,16}$/',                                   // نمط الخلفية (img_rain...)
+        'e_q'         => '/^(low|mid|high)$/',
+        'e_who'       => '/^(self|other)$/',
+        'e_act'       => '/^(start|landing|preview|record|done|fail|share_link|share_file)$/',
         'pwa'         => '/^(install_click|install_accepted|export|import|standalone_open)$/',
     ];
 }

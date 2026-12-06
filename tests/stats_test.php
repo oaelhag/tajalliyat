@@ -45,6 +45,15 @@ ok($pl['n'] === 0 && (int)$pdo->query('SELECT SUM(n) FROM stats_daily')->fetchCo
 ok(stats_parse(str_repeat('x', 5000)) === [] && stats_parse('not json') === [] && stats_parse('{"e":"x"}') === [], 'oversized / malformed bodies are ignored');
 ok(count(stats_parse(json_encode(['e' => array_fill(0, 30, ['visit', ''])]))) === STATS_MAX_EVENTS, 'at most 12 events per request');
 
+// 3b) أحداث «إليك» والصفحات الجديدة: تُقبل من القوائم الثابتة فقط
+$pdo = db();
+$good = [['entry', 'elaik'], ['entry', 'en_home'], ['page', 'risala'], ['page', 'risala_en'], ['page', 'video'], ['page', 'en_home'], ['e_feel', 'sad'], ['e_name', 'hayyqayyum'], ['e_lang', 'en'], ['e_mix', 'a'], ['e_bg', 'img_rain'], ['e_act', 'record']];
+[$st, $pl] = handle_hit($cfg, $srv, json_encode(['e' => $good]), $pdo, $t0);
+ok($st === 200 && $pl['n'] === 12, 'elaik events and new pages are recorded (12)');
+$bad2 = [['e_act', 'record; x'], ['e_mix', 'x'], ['e_lang', 'fr'], ['e_who', 'Ahmed'], ['e_q', '4k'], ['e_bg', 'img:rain'], ['e_bg', 'X'], ['e_name', 'اسم'], ['e_feel', "a b"], ['entry', 'video'], ['page', 'x']];
+[$st, $pl] = handle_hit($cfg, $srv, json_encode(['e' => $bad2]), $pdo, $t0 + 61);
+ok($pl['n'] === 0, 'invalid elaik items / free text are rejected');
+
 // 4) حدّ المعدّل
 $pdo = db();
 $ok = 0; $blocked = 0;
