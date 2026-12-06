@@ -149,7 +149,9 @@ const S={who:'me',g:'m',name:'',q:'mid',bg:'auto',lang:'ar',nameBy:{},mix:'m'};
 const ACAP=new Set(['wadud','wali','qarib','mujib','halim','afuw','rahman','wasi','karim','razzaq','wahhab','ghanihamid','barr','hamid','shakur','samibasir','latif','hakim','tawwab','rauf','jabbar','fattah','sabur','hafiz','wakil','hayyqayyum','samad','nasir','satir','ghafurrahim']); // أسماء لها نسخة صوت فقط (videos/exp/a/)
 /* إحصاء مجهول: اختيارات من قوائم ثابتة فقط (لا الاسم المكتوب ولا أي نص). يعمل فقط إن حُمّل /stats.js وإلا لا شيء. */
 function stat(k,v){try{if(window.__stat)window.__stat(k,v||'')}catch(e){}}
-function statStart(){try{const P=pair(cur);stat('e_feel',P.f.id);stat('e_name',P.a.id);stat('e_lang',S.lang);if(ACAP.has(P.a.id))stat('e_mix',S.mix==='a'?'a':'m');stat('e_bg',String(S.bg).replace(/[^a-z0-9]/g,'_').slice(0,16));stat('e_q',S.q);stat('e_who',S.who);stat('e_act','record')}catch(e){}}
+let STAT_SNAP=null;
+function statStart(){try{const P=pair(cur);STAT_SNAP=[['e_feel',P.f.id],['e_name',P.a.id],['e_lang',S.lang],['e_bg',String(S.bg).replace(/[^a-z0-9]/g,'_').slice(0,16)],['e_q',S.q],['e_who',S.who]];if(ACAP.has(P.a.id))STAT_SNAP.push(['e_mix',S.mix==='a'?'a':'m']);stat('e_act','record')}catch(e){}}
+function statDone(){try{if(STAT_SNAP){STAT_SNAP.forEach(x=>stat(x[0],x[1]));STAT_SNAP=null}stat('e_act','done')}catch(e){}}
 // iOS: يجب إنشاء AudioContext داخل ضغطة المستخدم مباشرة، ويجب تفعيل وضع التشغيل كي لا يكتمه مفتاح الصامت
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function newAC(){const A=window.AudioContext||window.webkitAudioContext,ac=new A();try{ac.resume()}catch(e){}return ac}
@@ -604,7 +606,7 @@ async function recordLive(){
 }
 function probeDuration(blob){return new Promise(res=>{const v=document.createElement('video'),u=URL.createObjectURL(blob);v.preload='metadata';v.muted=true;v.onloadedmetadata=()=>{res(v.duration);URL.revokeObjectURL(u)};v.onerror=()=>res(NaN);v.src=u;setTimeout(()=>res(NaN),6000)})}
 function showResult(blob,ext,P,note){
-  stat('e_act','done');
+  statDone();
   const type=ext==='mp4'?'video/mp4':'video/webm',url=URL.createObjectURL(blob),name='tajalli-'+P.p.name+'.'+ext;
   const R=$('result');R.style.display='flex';
   R.innerHTML='<video controls playsinline src="'+url+'"></video><div class="bar"><a download="'+name+'" href="'+url+'">'+T('⬇ حمّل ','⬇ Download ')+ext.toUpperCase()+'</a></div>';
