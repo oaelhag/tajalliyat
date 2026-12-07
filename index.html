@@ -247,6 +247,34 @@ body{transition:background .35s,color .35s}
 .sitenames{margin:40px 0 8px;padding-top:22px;border-top:1px solid var(--rule)}.sitenames summary{cursor:pointer;font-family:var(--f-ui);font-size:var(--fs-ui);color:var(--ink-soft);padding:6px 0}.sitenames p{margin:8px 0 12px;color:var(--ink-soft);font-size:var(--fs-ui)}.sitenames div{display:flex;flex-wrap:wrap;gap:8px 10px}.sitenames a{font-family:var(--f-ui);font-size:var(--fs-ui);color:var(--ink-soft);text-decoration:none;padding:4px 10px;border:1px solid var(--rule);border-radius:999px}.sitenames a:hover{color:var(--ink)}
 </style>
 
+<!--MOVE-NOTICE-->
+<style>
+#movebar{position:sticky;top:0;z-index:2147483000;background:#0E1324;color:#F8F4EA;border-bottom:4px solid #E3B45C;padding:18px 16px;text-align:center;font:600 18px/1.9 "IBM Plex Sans Arabic",system-ui,sans-serif;direction:rtl;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+#movebar b{display:block;font-size:clamp(20px,5vw,28px);color:#E3B45C;margin-bottom:4px}
+#movebar p{margin:0 auto;max-width:36em;font-weight:400}
+#movebar .mv{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+#movebar a,#movebar button{min-height:46px;padding:0 24px;border-radius:999px;font:600 17px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;border:1.5px solid #E3B45C}
+#movebar a{background:#E3B45C;color:#0E1324}
+#movebar button{background:transparent;color:#F8F4EA}
+#movebar small{display:block;margin-top:8px;font-weight:400;color:#C9CCD8;font-size:14px}
+@media print{#movebar{display:none}}
+</style>
+<div id="movebar" role="region" aria-label="انتقال الموقع"><b>انتقل الموقع إلى عنوانه الجديد: tajalliyat.com</b><p>هذا الموقع القديم لم يعد يُحدَّث. تجد الصفحة نفسها، وكل جديد، في الموقع الجديد.</p><div class="mv"><a id="movego" href="https://tajalliyat.com/">اذهب إلى الموقع الجديد</a><button type="button" id="movestay" hidden>ابقَ هنا</button></div><small id="movetxt"></small></div>
+<script>(function(){
+var NEW="https://tajalliyat.com/",SEC=8,p=location.pathname.replace(/^\/tajalliyat\//,'').replace(/^\//,'');
+if(/(^|\/)index\.html$/.test(p))p=p.replace(/index\.html$/,'');
+var to=NEW+p+location.search+location.hash,a=document.getElementById('movego');a.href=to;
+if(!SEC)return;
+var stay=false;try{stay=sessionStorage.getItem('moveStay')==='1'}catch(e){}
+if(stay)return;
+var t=document.getElementById('movetxt'),b=document.getElementById('movestay'),n=SEC,h;
+b.hidden=false;
+function show(){t.textContent='سننقلك تلقائيًا بعد '+n+' ثوانٍ. إن كان لك تقدّم محفوظ هنا (رحلتي أو الكتب) فلن ينتقل معك.'}
+show();
+h=setInterval(function(){n--;if(n<=0){clearInterval(h);location.replace(to)}else show()},1000);
+b.onclick=function(){clearInterval(h);b.hidden=true;t.textContent='';try{sessionStorage.setItem('moveStay','1')}catch(e){}};
+})();</script>
+<!--/MOVE-NOTICE-->
 <div class="wrap top"><div class="col">
   <a class="brand" href="#today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.4 4.2L19 5l-1.2 4.6L22 12l-4.2 2.4L19 19l-4.6-1.2L12 22l-2.4-4.2L5 19l1.2-4.6L2 12l4.2-2.4L5 5l4.6 1.2z"/><circle cx="12" cy="12" r="3.2"/></svg>تجليات الأسماء</a>
   <nav aria-label="الأقسام">

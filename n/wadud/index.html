@@ -79,7 +79,35 @@ li.rs{position:relative;padding-inline-end:52px}li.rs .shwrap{position:absolute;
 footer.sf{opacity:1;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}.sf p{margin:0 0 6px;opacity:.8}.sf .sn{font-size:13px;opacity:.75}
 .fl{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}.fl summary{cursor:pointer;font:500 16px Plex,sans-serif;min-height:44px;display:flex;align-items:center}.fl p{font:400 15px/1.8 Plex,sans-serif;opacity:.8;margin:4px 0 10px}
 .sf nav{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:center;margin-top:8px}.sf nav a{color:var(--gt);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px;font:500 15px Plex}.sf nav a:hover{text-decoration:underline}
-</style></head><body><header class="sh" id="sitehead"><div class="sh-in"><a class="sh-brand" href="../../"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="5.2" fill="currentColor" stroke="none"/></svg><span>تجليات الأسماء</span></a><nav class="sh-nav" aria-label="الأقسام"><a href="../../">اليوم</a><a href="../../#names" aria-current="page">الأسماء</a><a href="../../feel/">قلبي الآن</a><a href="../../#journey">رحلتي</a><a href="../../#videos">فيديوهات</a></nav><a class="sh-pill" href="../../en/" hreflang="en" lang="en" dir="ltr">English</a><button class="sh-theme" id="sh-theme" type="button" aria-label="تبديل الوضع الليلي والنهاري"></button></div></header><script>(function(){var r=document.documentElement,b=document.getElementById("sh-theme");if(!b)return;function cur(){return r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}function lab(){b.textContent=cur()==="dark"?"☀ نهاري":"☾ ليلي"}b.onclick=function(){var t=cur()==="dark"?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("theme",JSON.stringify(t))}catch(e){}lab()};lab()})();</script><main>
+</style></head><body>
+<!--MOVE-NOTICE-->
+<style>
+#movebar{position:sticky;top:0;z-index:2147483000;background:#0E1324;color:#F8F4EA;border-bottom:4px solid #E3B45C;padding:18px 16px;text-align:center;font:600 18px/1.9 "IBM Plex Sans Arabic",system-ui,sans-serif;direction:rtl;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+#movebar b{display:block;font-size:clamp(20px,5vw,28px);color:#E3B45C;margin-bottom:4px}
+#movebar p{margin:0 auto;max-width:36em;font-weight:400}
+#movebar .mv{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+#movebar a,#movebar button{min-height:46px;padding:0 24px;border-radius:999px;font:600 17px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;border:1.5px solid #E3B45C}
+#movebar a{background:#E3B45C;color:#0E1324}
+#movebar button{background:transparent;color:#F8F4EA}
+#movebar small{display:block;margin-top:8px;font-weight:400;color:#C9CCD8;font-size:14px}
+@media print{#movebar{display:none}}
+</style>
+<div id="movebar" role="region" aria-label="انتقال الموقع"><b>انتقل الموقع إلى عنوانه الجديد: tajalliyat.com</b><p>هذا الموقع القديم لم يعد يُحدَّث. تجد الصفحة نفسها، وكل جديد، في الموقع الجديد.</p><div class="mv"><a id="movego" href="https://tajalliyat.com/">اذهب إلى الموقع الجديد</a><button type="button" id="movestay" hidden>ابقَ هنا</button></div><small id="movetxt"></small></div>
+<script>(function(){
+var NEW="https://tajalliyat.com/",SEC=8,p=location.pathname.replace(/^\/tajalliyat\//,'').replace(/^\//,'');
+if(/(^|\/)index\.html$/.test(p))p=p.replace(/index\.html$/,'');
+var to=NEW+p+location.search+location.hash,a=document.getElementById('movego');a.href=to;
+if(!SEC)return;
+var stay=false;try{stay=sessionStorage.getItem('moveStay')==='1'}catch(e){}
+if(stay)return;
+var t=document.getElementById('movetxt'),b=document.getElementById('movestay'),n=SEC,h;
+b.hidden=false;
+function show(){t.textContent='سننقلك تلقائيًا بعد '+n+' ثوانٍ. إن كان لك تقدّم محفوظ هنا (رحلتي أو الكتب) فلن ينتقل معك.'}
+show();
+h=setInterval(function(){n--;if(n<=0){clearInterval(h);location.replace(to)}else show()},1000);
+b.onclick=function(){clearInterval(h);b.hidden=true;t.textContent='';try{sessionStorage.setItem('moveStay','1')}catch(e){}};
+})();</script>
+<!--/MOVE-NOTICE--><header class="sh" id="sitehead"><div class="sh-in"><a class="sh-brand" href="../../"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="5.2" fill="currentColor" stroke="none"/></svg><span>تجليات الأسماء</span></a><nav class="sh-nav" aria-label="الأقسام"><a href="../../">اليوم</a><a href="../../#names" aria-current="page">الأسماء</a><a href="../../feel/">قلبي الآن</a><a href="../../#journey">رحلتي</a><a href="../../#videos">فيديوهات</a></nav><a class="sh-pill" href="../../en/" hreflang="en" lang="en" dir="ltr">English</a><button class="sh-theme" id="sh-theme" type="button" aria-label="تبديل الوضع الليلي والنهاري"></button></div></header><script>(function(){var r=document.documentElement,b=document.getElementById("sh-theme");if(!b)return;function cur(){return r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}function lab(){b.textContent=cur()==="dark"?"☀ نهاري":"☾ ليلي"}b.onclick=function(){var t=cur()==="dark"?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("theme",JSON.stringify(t))}catch(e){}lab()};lab()})();</script><main>
 <nav class="bc" aria-label="مسار التنقل"><a href='../../'>الرئيسية</a> › <a href='../../#names'>الأسماء</a> › الودود</nav>
 <header class="hero" id="nm" data-id="wadud" data-plain="الودود" data-name="الوَدُود"><svg class="star" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/></g></svg><div class="kick">تجليات الأسماء · اسم من أسماء الله الحسنى</div><h1>الوَدُود</h1><p class="tag">يحبّ عباده ويتودّد إليهم بنعمه، ويحبّبهم إلى خلقه</p></header>
 <section><h2>المعنى</h2><div class="box"><p style="margin:0">الودود هو الذي يحب عباده المؤمنين ويحبونه، ويتودّد إلى خلقه بالنعم والستر والهداية، ويجعل لأهل الإيمان محبة في قلوب الناس.</p></div></section>

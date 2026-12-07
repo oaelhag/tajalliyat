@@ -6,6 +6,34 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/fonts/fonts.css"><link rel="stylesheet" href="../reader.css">
 </head><body data-book="mother" data-title="دليل الأم" data-pdf="dalil-alom">
+<!--MOVE-NOTICE-->
+<style>
+#movebar{position:sticky;top:0;z-index:2147483000;background:#0E1324;color:#F8F4EA;border-bottom:4px solid #E3B45C;padding:18px 16px;text-align:center;font:600 18px/1.9 "IBM Plex Sans Arabic",system-ui,sans-serif;direction:rtl;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+#movebar b{display:block;font-size:clamp(20px,5vw,28px);color:#E3B45C;margin-bottom:4px}
+#movebar p{margin:0 auto;max-width:36em;font-weight:400}
+#movebar .mv{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+#movebar a,#movebar button{min-height:46px;padding:0 24px;border-radius:999px;font:600 17px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;border:1.5px solid #E3B45C}
+#movebar a{background:#E3B45C;color:#0E1324}
+#movebar button{background:transparent;color:#F8F4EA}
+#movebar small{display:block;margin-top:8px;font-weight:400;color:#C9CCD8;font-size:14px}
+@media print{#movebar{display:none}}
+</style>
+<div id="movebar" role="region" aria-label="انتقال الموقع"><b>انتقل الموقع إلى عنوانه الجديد: tajalliyat.com</b><p>هذا الموقع القديم لم يعد يُحدَّث. تجد الصفحة نفسها، وكل جديد، في الموقع الجديد.</p><div class="mv"><a id="movego" href="https://tajalliyat.com/">اذهب إلى الموقع الجديد</a><button type="button" id="movestay" hidden>ابقَ هنا</button></div><small id="movetxt"></small></div>
+<script>(function(){
+var NEW="https://tajalliyat.com/",SEC=8,p=location.pathname.replace(/^\/tajalliyat\//,'').replace(/^\//,'');
+if(/(^|\/)index\.html$/.test(p))p=p.replace(/index\.html$/,'');
+var to=NEW+p+location.search+location.hash,a=document.getElementById('movego');a.href=to;
+if(!SEC)return;
+var stay=false;try{stay=sessionStorage.getItem('moveStay')==='1'}catch(e){}
+if(stay)return;
+var t=document.getElementById('movetxt'),b=document.getElementById('movestay'),n=SEC,h;
+b.hidden=false;
+function show(){t.textContent='سننقلك تلقائيًا بعد '+n+' ثوانٍ. إن كان لك تقدّم محفوظ هنا (رحلتي أو الكتب) فلن ينتقل معك.'}
+show();
+h=setInterval(function(){n--;if(n<=0){clearInterval(h);location.replace(to)}else show()},1000);
+b.onclick=function(){clearInterval(h);b.hidden=true;t.textContent='';try{sessionStorage.setItem('moveStay','1')}catch(e){}};
+})();</script>
+<!--/MOVE-NOTICE-->
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="bar"><button class="ibtn" id="tocBtn" aria-expanded="false" aria-controls="toc" aria-label="الفهرس">☰</button><a class="bt" href="#front"><b>دليل الأم</b></a><span class="sp"></span><button class="ibtn" id="setBtn" aria-expanded="false" aria-controls="settings" aria-label="إعدادات القراءة">Aa</button><div class="prog" aria-hidden="true"><i id="progBar"></i></div></header>
 <div id="settings" class="pop" hidden><p><b>حجم الخط</b></p><div class="row"><button class="btn" id="fsDown" aria-label="تصغير الخط">أ−</button><button class="btn" id="fsUp" aria-label="تكبير الخط">أ+</button></div><p><b>المظهر</b></p><div class="row"><button class="btn" data-theme="light" aria-pressed="false">فاتح</button><button class="btn" data-theme="sepia" aria-pressed="false">دافئ</button><button class="btn" data-theme="dark" aria-pressed="false">ليلي</button></div><p><b>تنزيل الكتاب</b></p><div class="col"><a class="btn" href="../pdf/dalil-alom-screen.pdf" download>PDF بالألوان (للشاشة)</a><a class="btn" href="../pdf/dalil-alom-print.pdf" download>PDF للطباعة</a></div></div>
