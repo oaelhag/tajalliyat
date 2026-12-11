@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الحسيب — شاب — تجليات الأسماء (للطباعة)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>@font-face{font-family:Kufi;src:url(../assets/fonts/reem-kufi-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Kufi;src:url(../assets/fonts/reem-kufi-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:Naskh;src:url(../assets/fonts/noto-naskh-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Naskh;src:url(../assets/fonts/noto-naskh-arabic-arabic-600-normal.woff2);font-weight:600}
+@font-face{font-family:Naskh;src:url(../assets/fonts/noto-naskh-arabic-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2);font-weight:600}
+@font-face{font-family:Quran;src:url(../assets/fonts/amiri-quran-arabic-400-normal.woff2)}
+@page{size:A4;margin:12mm}
+*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#ddd;color:#1B2338;font:400 12.5pt/1.85 Naskh,serif}
+.bar{position:sticky;top:0;background:#1B2338;color:#fff;text-align:center;padding:10px;font:500 14px Plex}
+.bar button{font:600 14px Naskh;background:#E3B45C;border:0;border-radius:999px;padding:6px 18px;margin:0 8px;cursor:pointer}
+.pg{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:12mm;position:relative;display:flex;flex-direction:column;break-after:page;overflow:hidden}
+.pg:last-child{break-after:auto}
+.frame{position:absolute;inset:6mm;border:1.2pt solid #A8761E;border-radius:3mm;opacity:.45;pointer-events:none}
+.frame:after{content:"";position:absolute;inset:1.6mm;border:.5pt solid #A8761E;border-radius:2mm}
+.in{position:relative;flex:1;padding:6mm 5mm 0;display:flex;flex-direction:column}
+.hd{text-align:center;color:#A8761E}.star{width:12mm;height:12mm}
+.kick{font:500 9pt Plex;color:#1B2338;opacity:.7;letter-spacing:.04em}
+h1{font:700 66pt/1.15 Kufi;margin:2mm 0 0}.tag{font:600 14pt/1.6 Naskh;color:#1B2338;margin:0}
+.chip{display:inline-block;border:1pt solid #A8761E;border-radius:99px;padding:0 4mm;font:500 10pt Plex;margin-top:3mm;color:#A8761E}
+h2{font:700 14pt Kufi;color:#A8761E;margin:6mm 0 1.5mm;display:flex;align-items:center;gap:3mm}
+h2:after{content:"";flex:1;height:.6pt;background:#A8761E;opacity:.4}
+.ayb{border:.8pt solid #d8c9a6;background:#fbf7ec;border-radius:3mm;text-align:center;padding:3mm 5mm;font:400 21pt/2.1 Quran}
+.ayb small{display:block;font:500 9pt Plex;opacity:.7}
+p{margin:0}.had{font-size:10.5pt;border-right:2pt solid #A8761E;padding-right:3mm;margin-top:2mm}.had small{display:block;font:400 8.5pt Plex;opacity:.7}
+ol{margin:0;padding:0;list-style:none;counter-reset:q}
+ol li{counter-increment:q;margin:0 0 2.4mm;position:relative;padding-right:9mm;break-inside:avoid}
+ol li:before{content:counter(q);position:absolute;right:0;top:0;width:6.5mm;height:6.5mm;border-radius:50%;border:.8pt solid #A8761E;color:#A8761E;font:700 9pt/6.2mm Kufi;text-align:center}
+ol li span{font-weight:600}ol li b{display:block}ol li b i{display:block;height:5.6mm;border-bottom:.5pt dotted #8a8f9e}
+.cols{columns:2;column-gap:8mm}.cols ul{list-style:none;margin:0;padding:0}
+.cols li{display:flex;gap:2.6mm;margin:0 0 2.6mm;break-inside:avoid;font-size:11.5pt;line-height:1.65}
+.cols li em{flex:none;width:4.2mm;height:4.2mm;border:.9pt solid #A8761E;border-radius:50%;margin-top:1.6mm}
+.sub{font:400 10pt Plex;opacity:.7;margin:-1mm 0 3mm}
+.tkg{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.tk{border:.8pt solid #d8c9a6;border-radius:3mm;padding:2.5mm 4mm;break-inside:avoid}.tk h4{font:700 11pt Kufi;color:#A8761E;margin:0 0 1mm}
+.tk ul{margin:0;padding:0 4mm;font-size:10.5pt;line-height:1.6}.tk li{margin:0 0 1mm}
+.les{margin-top:5mm;text-align:center;font:700 14pt/1.8 Naskh;color:#A8761E;border-top:.6pt solid #d8c9a6;border-bottom:.6pt solid #d8c9a6;padding:3mm}
+.nt{margin-top:4mm;font-size:10.5pt;background:#f3f4f8;border-radius:3mm;padding:3mm 4mm}.nt b{font-family:Kufi;color:#A8761E}
+.pf{margin-top:auto;padding-top:3mm;border-top:.5pt solid #d8c9a6;display:flex;justify-content:space-between;font:400 8pt Plex;opacity:.7}
+@media print{body{background:#fff}.bar{display:none}.pg{margin:0;box-shadow:none;width:auto;height:271mm;min-height:0;padding:0}}
+</style></head><body>
+<div class="bar">للطباعة أو الحفظ PDF <button onclick="print()">اطبع / احفظ PDF</button> <a style="color:#E3B45C" href="../pdf/haseeb-youngman.pdf">تحميل PDF جاهز</a></div>
+<section class="pg"><div class="frame"></div><div class="in">
+<div class="hd"><svg class="star" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/></g></svg><div class="kick">تجليات الأسماء</div><h1>الحَسِيب</h1><p class="tag">يكفيك ويحاسب بعدل، فلا يضيع عنده شيء</p><span class="chip">لـشاب</span></div>
+<h2>معنى الاسم</h2><p>الله الحسيب يكفي من توكل عليه، ويحاسب الخلق بعلم وعدل، فلا يضيع عنده شيء.</p>
+<h2>آية الاسم</h2><div class="ayb">وَكَفَىٰ بِٱللَّهِ حَسِيبࣰا<small>﴿النساء: 6﴾</small></div>
+<h2>المعنى الأعمق</h2><p>في حياتك مواقف تشعر فيها أنك وحدك أمام ضغط أو ظلم أو خوف من المستقبل. والله «الحسيب»: «ومن يتوكل على الله فهو حسبه»، أي كافيه. وبالمعنى الآخر يحاسب كل نفس بعدل: «فلا تُظلم نفس شيئاً». فيجمع الاسم بين طمأنينة المتوكل ومسؤولية العامل، فأعمل وأبذل السبب ثم أقول: «حسبي الله لا إله إلا هو عليه توكلت». وأراجع نفسي بهدوء دون جلد. وأحفظ حقوق الناس لأن الله حسيب. ولا يُقال «حسبي الله» تشفياً أو دعاءً بالشر، ولا يُوعد بنتيجة معينة.</p>
+<div class="had">حسبنا الله ونعم الوكيل — قالها إبراهيم عليه السلام حين ألقي في النار، وقالها محمد ﷺ حين قيل له: إن الناس قد جمعوا لكم<small>رواه البخاري (4563) — رقمه للتحقق</small></div>
+<div class='pf'>تجليات الأسماء · الحسيب · شاب <span>tajalliyat.com/</span></div></div></section>
+<section class="pg"><div class="frame"></div><div class="in"><h2 style="margin-top:2mm">أسئلة للتأمل والكتابة</h2><div class="sub">اقرأ السؤال، واكتب أول ما يخطر في قلبك.</div><ol><li><span>ما الأمر الذي يثقلك الآن وتحتاج أن تسلّمه لله بعد أن تفعل ما تستطيع؟</span><b><i></i><i></i></b></li><li><span>كيف تفرّق بين التوكل والتواكل؟</span><b><i></i><i></i></b></li><li><span>هل تراجع نفسك مراجعة هادئة أم مؤلمة؟</span><b><i></i><i></i></b></li><li><span>هل تؤدي الحقوق التي عليك لأصحابها؟</span><b><i></i><i></i></b></li><li><span>متى قلت «حسبي الله» وأنت تشعر بالطمأنينة؟</span><b><i></i><i></i></b></li><li><span>هل تأخذ حقك بالطرق المشروعة؟</span><b><i></i><i></i></b></li><li><span>كيف تتصرف إذا تعرضت لظلم لا تقدر على رفعه؟</span><b><i></i><i></i></b></li><li><span>كيف تحفظ لسانك من الدعاء بالشر؟</span><b><i></i><i></i></b></li><li><span>هل تعدل مع من تحب ومن لا تحب؟</span><b><i></i><i></i></b></li><li><span>كيف يخفف عنك أن الله حسيب على كل شيء؟</span><b><i></i><i></i></b></li></ol><div class='pf'>تجليات الأسماء · الحسيب · شاب <span>tajalliyat.com/</span></div></div></section>
+<section class="pg"><div class="frame"></div><div class="in"><h2 style="margin-top:2mm">تجليات الاسم في حياتي</h2><div class="sub">ضع علامة على ما لاحظتَه في أيامك هذا الأسبوع. التجليات علامات للتأمل لا وعد بحدوثها.</div><div class="cols"><ul><li><em></em>أن تهدأ بعد أن تقول «حسبي الله» وأنت قد أخذت بالأسباب</li><li><em></em>أن يُرد إليك حق كان ضائعاً</li><li><em></em>أن يتجاوز عنك من له حق عليك</li><li><em></em>أن تجد من ينصفك في موقف</li><li><em></em>أن تتحرر من القلق بعد أن تعمل ما تستطيع</li><li><em></em>أن تسدد ديناً أو تؤدي أمانة فتشعر براحة</li><li><em></em>أن تتراجع عن ظلم صغير بدر منك</li><li><em></em>أن ينتهي موقف صعب بسلام</li><li><em></em>أن تُراجع يومك فتجد ما يستحق الشكر</li><li><em></em>أن تعتذر فتُقبل</li><li><em></em>أن تحمي حق غائب في مجلس</li><li><em></em>أن يقف معك من لم تتوقع</li><li><em></em>أن تسلّم همّ نتيجة امتحان أو عمل وتنام</li><li><em></em>أن تعدل بين الأصدقاء</li><li><em></em>أن تتحدث بصدق في موقف حرج</li><li><em></em>أن يكفيك الله مؤنة موقف خفت منه</li><li><em></em>أن تمتنع عن ظلم رغم أن الفرصة سانحة</li><li><em></em>أن تعي أن الله لا يضيع حقاً</li><li><em></em>أن تحسن إلى من أساء إليك وتترك الأمر لله</li><li><em></em>أن تقول «ونعم الوكيل» فتشعر بالسكينة</li></ul></div><div class='pf'>تجليات الأسماء · الحسيب · شاب <span>tajalliyat.com/</span></div></div></section>
+<section class="pg"><div class="frame"></div><div class="in"><h2 style="margin-top:2mm">مهام عملية</h2><div class="tkg"><div class='tk'><h4>تجربة</h4><ul><li>قل «حسبي الله لا إله إلا هو عليه توكلت» سبع مرات عند القلق، وتابع ما يتغير في قلبك</li><li>اكتب أمراً أثقلك، واعمل له خطوة واحدة اليوم ثم سلّم الباقي لله</li><li>أدِّ حقاً تأخرت في أدائه لأحد</li><li>راجع نفسك خمس دقائق قبل النوم دون جلد</li></ul></div><div class='tk'><h4>تأمل</h4><ul><li>تأمل: ما الفرق بين الكفاية والمحاسبة في معنى الحسيب؟</li><li>فكّر: متى جاء حسابي لنفسي في وقته المناسب؟</li><li>تأمل: لماذا تُعدّ حقوق العباد أمراً دقيقاً؟</li><li>فكّر: كيف أحمي نفسي من الاستسلام للتواكل؟</li></ul></div><div class='tk'><h4>فهم</h4><ul><li>اقرأ الطلاق 2-3 وتأمل «ومن يتوكل على الله فهو حسبه»</li><li>اقرأ آل عمران 173 وتأمل موقف «حسبنا الله ونعم الوكيل»</li><li>اقرأ الأنبياء 47 وتأمل عدل الميزان</li><li>افهم أن «حسبي الله» ليست دعاء على أحد</li></ul></div><div class='tk'><h4>تطبيق</h4><ul><li>قل: «حسبي الله لا إله إلا هو عليه توكلت» (التوبة 129)</li><li>أدّ الأمانات والحقوق في وقتها</li><li>اعتذر لمن ظلمته أو قصّرت في حقه</li><li>لا تدعُ على أحد، وارفع الأمر إلى القضاء العادل إن لزم</li><li>راجع حسابك المالي بصدق وهدوء</li><li>اعدل في الحكم بين الناس ولو كانوا أقرباء</li><li>استشر من يعينك على أخذ حقك بالطرق المشروعة</li><li>ابتعد عن الغيبة والكذب فهما من أبواب الحساب</li></ul></div></div>
+<div class="les">الله الحسيب يكفي من توكل عليه ويحاسب بعدل. نعمل ونتوكل ونؤدي الحقوق ونراجع أنفسنا بهدوء.</div><div class="nt"><b>ملاحظة:</b> ساعد الشاب على الجمع بين التوكل والأخذ بالأسباب. ولا يُستعمل الاسم تخويفاً ولا دعاءً على أحد. وإن كان يعيش ظلماً أو ضغطاً يؤذيه فليستعن بمن يثق به أو بمختص.</div><div class='pf'>تجليات الأسماء · الحسيب · شاب <span>tajalliyat.com/</span></div></div></section>
+</body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الشهيد — أم — تجليات الأسماء (للطباعة)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>@font-face{font-family:Kufi;src:url(../assets/fonts/reem-kufi-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Kufi;src:url(../assets/fonts/reem-kufi-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:Naskh;src:url(../assets/fonts/noto-naskh-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Naskh;src:url(../assets/fonts/noto-naskh-arabic-arabic-600-normal.woff2);font-weight:600}
+@font-face{font-family:Naskh;src:url(../assets/fonts/noto-naskh-arabic-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2);font-weight:600}
+@font-face{font-family:Quran;src:url(../assets/fonts/amiri-quran-arabic-400-normal.woff2)}
+@page{size:A4;margin:12mm}
+*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#ddd;color:#1B2338;font:400 12.5pt/1.85 Naskh,serif}
+.bar{position:sticky;top:0;background:#1B2338;color:#fff;text-align:center;padding:10px;font:500 14px Plex}
+.bar button{font:600 14px Naskh;background:#E3B45C;border:0;border-radius:999px;padding:6px 18px;margin:0 8px;cursor:pointer}
+.pg{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:12mm;position:relative;display:flex;flex-direction:column;break-after:page;overflow:hidden}
+.pg:last-child{break-after:auto}
+.frame{position:absolute;inset:6mm;border:1.2pt solid #A8761E;border-radius:3mm;opacity:.45;pointer-events:none}
+.frame:after{content:"";position:absolute;inset:1.6mm;border:.5pt solid #A8761E;border-radius:2mm}
+.in{position:relative;flex:1;padding:6mm 5mm 0;display:flex;flex-direction:column}
+.hd{text-align:center;color:#A8761E}.star{width:12mm;height:12mm}
+.kick{font:500 9pt Plex;color:#1B2338;opacity:.7;letter-spacing:.04em}
+h1{font:700 66pt/1.15 Kufi;margin:2mm 0 0}.tag{font:600 14pt/1.6 Naskh;color:#1B2338;margin:0}
+.chip{display:inline-block;border:1pt solid #A8761E;border-radius:99px;padding:0 4mm;font:500 10pt Plex;margin-top:3mm;color:#A8761E}
+h2{font:700 14pt Kufi;color:#A8761E;margin:6mm 0 1.5mm;display:flex;align-items:center;gap:3mm}
+h2:after{content:"";flex:1;height:.6pt;background:#A8761E;opacity:.4}
+.ayb{border:.8pt solid #d8c9a6;background:#fbf7ec;border-radius:3mm;text-align:center;padding:3mm 5mm;font:400 21pt/2.1 Quran}
+.ayb small{display:block;font:500 9pt Plex;opacity:.7}
+p{margin:0}.had{font-size:10.5pt;border-right:2pt solid #A8761E;padding-right:3mm;margin-top:2mm}.had small{display:block;font:400 8.5pt Plex;opacity:.7}
+ol{margin:0;padding:0;list-style:none;counter-reset:q}
+ol li{counter-increment:q;margin:0 0 2.4mm;position:relative;padding-right:9mm;break-inside:avoid}
+ol li:before{content:counter(q);position:absolute;right:0;top:0;width:6.5mm;height:6.5mm;border-radius:50%;border:.8pt solid #A8761E;color:#A8761E;font:700 9pt/6.2mm Kufi;text-align:center}
+ol li span{font-weight:600}ol li b{display:block}ol li b i{display:block;height:5.6mm;border-bottom:.5pt dotted #8a8f9e}
+.cols{columns:2;column-gap:8mm}.cols ul{list-style:none;margin:0;padding:0}
+.cols li{display:flex;gap:2.6mm;margin:0 0 2.6mm;break-inside:avoid;font-size:11.5pt;line-height:1.65}
+.cols li em{flex:none;width:4.2mm;height:4.2mm;border:.9pt solid #A8761E;border-radius:50%;margin-top:1.6mm}
+.sub{font:400 10pt Plex;opacity:.7;margin:-1mm 0 3mm}
+.tkg{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.tk{border:.8pt solid #d8c9a6;border-radius:3mm;padding:2.5mm 4mm;break-inside:avoid}.tk h4{font:700 11pt Kufi;color:#A8761E;margin:0 0 1mm}
+.tk ul{margin:0;padding:0 4mm;font-size:10.5pt;line-height:1.6}.tk li{margin:0 0 1mm}
+.les{margin-top:5mm;text-align:center;font:700 14pt/1.8 Naskh;color:#A8761E;border-top:.6pt solid #d8c9a6;border-bottom:.6pt solid #d8c9a6;padding:3mm}
+.nt{margin-top:4mm;font-size:10.5pt;background:#f3f4f8;border-radius:3mm;padding:3mm 4mm}.nt b{font-family:Kufi;color:#A8761E}
+.pf{margin-top:auto;padding-top:3mm;border-top:.5pt solid #d8c9a6;display:flex;justify-content:space-between;font:400 8pt Plex;opacity:.7}
+@media print{body{background:#fff}.bar{display:none}.pg{margin:0;box-shadow:none;width:auto;height:271mm;min-height:0;padding:0}}
+</style></head><body>
+<div class="bar">للطباعة أو الحفظ PDF <button onclick="print()">اطبع / احفظ PDF</button> <a style="color:#E3B45C" href="../pdf/shahid-mother.pdf">تحميل PDF جاهز</a></div>
+<section class="pg"><div class="frame"></div><div class="in">
+<div class="hd"><svg class="star" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/></g></svg><div class="kick">تجليات الأسماء</div><h1>الشَّهِيد</h1><p class="tag">شاهدٌ على كل شيء، فلا يضيع عنده خير ولا حق</p><span class="chip">لـأم</span></div>
+<h2>معنى الاسم</h2><p>الله الشهيد يعلم كل شيء. وبيتنا يحتاج إلى صدق وإخلاص وإنصاف وكلمة حق.</p>
+<h2>آية الاسم</h2><div class="ayb">إِنَّ ٱللَّهَ عَلَىٰ كُلِّ شَيۡءࣲ شَهِيدٌ<small>﴿الحج: 17﴾</small></div>
+<h2>المعنى الأعمق</h2><p>في البيت أعمال لا يراها أحد: سهر على مريض، وتعب في الصباح، وصبر على ولد، ودعاء في الظلام. وقد يشعر الأب أو الأم أن لا أحد يقدّر ذلك. والله «الشهيد»: «وكفى بالله شهيداً»، يشهد ما يفعله الوالدان ولا يضيع عنده. ومن أثر الاسم أن نخلص في تربيتنا لله، وأن نكون صادقين مع أولادنا، وأن ننصف بين الإخوة فنشهد بالحق في الخلاف. ولا نقول لأولادنا: «الله يشهد عليك» تهديداً، بل نعلمهم الصدق والإخلاص بالقدوة. وإن رأينا ظلماً في الأسرة رفعناه بالحكمة.</p>
+<div class="had">إن الله لا ينظر إلى صوركم وأموالكم، ولكن ينظر إلى قلوبكم وأعمالكم<small>رواه مسلم (2564) — رقمه للتحقق</small></div>
+<div class='pf'>تجليات الأسماء · الشهيد · أم <span>tajalliyat.com/</span></div></div></section>
+<section class="pg"><div class="frame"></div><div class="in"><h2 style="margin-top:2mm">أسئلة للتأمل والكتابة</h2><div class="sub">اقرأ السؤال، واكتب أول ما يخطر في قلبك.</div><ol><li><span>هل يشعرين أحياناً أن تعبك في البيت لا يراه أحد؟</span><b><i></i><i></i></b></li><li><span>كيف يخفف عنك أن الله يعلم ما تفعلين؟</span><b><i></i><i></i></b></li><li><span>هل تنصفين بين أولادكِ حين يختصمون؟</span><b><i></i><i></i></b></li><li><span>هل تقولين الصدق أمام أولادكِ ولو كان محرجاً؟</span><b><i></i><i></i></b></li><li><span>كيف تعلّمين أولادكِ الإخلاص في الخير؟</span><b><i></i><i></i></b></li><li><span>هل تؤديين الشهادة بالحق إذا طُلبت منك؟</span><b><i></i><i></i></b></li><li><span>ما التعب الذي تحملينه كل يوم ولا يلتفت إليه أحد؟</span><b><i></i><i></i></b></li><li><span>كيف تعلّمين أولادك الصدق وأنتِ تشهدين لهم وعليهم؟</span><b><i></i><i></i></b></li><li><span>متى شعرتِ بأنك تتمنين أن يلتفت أحد إلى ما تبذلينه؟</span><b><i></i><i></i></b></li><li><span>ما الدعاء الذي تدعوين به لأولادكِ في الخفاء؟</span><b><i></i><i></i></b></li></ol><div class='pf'>تجليات الأسماء · الشهيد · أم <span>tajalliyat.com/</span></div></div></section>
+<section class="pg"><div class="frame"></div><div class="in"><h2 style="margin-top:2mm">تجليات الاسم في حياتي</h2><div class="sub">ضع علامة على ما لاحظتَه في أيامك هذا الأسبوع. التجليات علامات للتأمل لا وعد بحدوثها.</div><div class="cols"><ul><li><em></em>أن يشكرك ولدك على تعب لم تذكره</li><li><em></em>أن تنصفي بين ولدين فيرضيان</li><li><em></em>أن تدعوي لأولادكِ في السجود وتشعري بالراحة</li><li><em></em>أن يتعلم ولدك الصدق من مواقفك</li><li><em></em>أن يشهد أحد لك بحسن التربية</li><li><em></em>أن تُقدَّري جهودك بعد سنين</li><li><em></em>أن تخففي عن نفسك حين تعلمي أن الله يعلم</li><li><em></em>أن تحلي خلافاً بين أولادكِ بالعدل</li><li><em></em>أن تقولي الحق في قضية عائلية بالحكمة</li><li><em></em>أن يلين قلب أحد أولادك بعد حوار صادق</li><li><em></em>أن تشعري بالرضا عن عمل أديتِه بإخلاص</li><li><em></em>أن تتراجعي عن حكم ظالم على أحد أولادك</li><li><em></em>أن تُشركي زوجكِ في الهم</li><li><em></em>أن تنامي مرتاحة لأن الله يعلم ما بذلتِه في ليلتك الطويلة</li><li><em></em>أن يذكر أولادك فضلك عليهم بحبّ حين يكبرون</li><li><em></em>أن تعلّمي ولدك الصدق فيصدق مع أنه يخاف</li><li><em></em>أن تفرحي لأن ولدك قال الحق ولو كلّفه ذلك</li><li><em></em>أن تتخففي من انتظار شكر لا يأتي</li><li><em></em>أن تسمعي من ولدك: «أعرف أنك تتعب من أجلنا»</li><li><em></em>أن تحفظي صدقك مع زوجك وأولادك في كل ظرف</li></ul></div><div class='pf'>تجليات الأسماء · الشهيد · أم <span>tajalliyat.com/</span></div></div></section>
+<section class="pg"><div class="frame"></div><div class="in"><h2 style="margin-top:2mm">مهام عملية</h2><div class="tkg"><div class='tk'><h4>تجربة</h4><ul><li>اكتبي أعمالاً قدمتِها لأهلك لم يرها أحد، واشكري الله عليها</li><li>اجلسي مع أولادكِ واسمعي ما يرونه عدلاً أو ظلماً في البيت</li><li>ادعي لأولادكِ في السجود بأسمائهم</li><li>اكتبي في آخر اليوم ثلاثة أعمال أديتِها لأولادك وبيتك، واجعليها لوجه الله</li></ul></div><div class='tk'><h4>تأمل</h4><ul><li>تأملي: ما العمل الذي أحبه مع أنه خفي؟</li><li>فكّري: كيف أنصف بين أولادي دون أن أتحيز؟</li><li>تأملي: ما أثر قدوتي في صدقهم؟</li><li>تأملي: ما الذي يراه الله من أمومتي ولا يراه الناس؟</li></ul></div><div class='tk'><h4>فهم</h4><ul><li>اقرأي النساء 79 وتأملي «وكفى بالله شهيداً»</li><li>اقرأي الحديث: «إن الله لا ينظر إلى صوركم...» (مسلم 2564)</li><li>اطّلعي على مصدر في العدل بين الأولاد</li><li>افهمي: الشهيد يشهد كل شيء، فلا يضيع عنده تعب الأم الذي لا يراه أحد</li></ul></div><div class='tk'><h4>تطبيق</h4><ul><li>اعدلي بين أولادكِ في المعاملة والعطاء</li><li>قولي الصدق أمام أولادكِ</li><li>اعتادي أن تشكري أولادك على صغائر الخير لتعلّميهم الشكر</li><li>ادعي: «اللهم أعنّي على ذكرك وشكرك وحسن عبادتك» (أبو داود 1522)</li><li>لا تقولي «الله يشهد عليك» تهديداً</li><li>احرصي على الصدق في وعودك لأولادك، ولا تعديهم بما لا تستطيعين</li><li>اطلبي من أهلك الاعتراف بتعبك بكلمة هادئة غير عتاب</li><li>ادعي لأولادك في سجودك ولا تخبري بذلك أحداً</li></ul></div></div>
+<div class="les">الله الشهيد يعلم كل شيء. نخلص ونصدق وننصف في بيوتنا ونطمئن أن جهدنا لا يضيع.</div><div class="nt"><b>ملاحظة:</b> يُراعى ألا يُستعمل الاسم تهديداً للأولاد. ويُعرض على المراجع الدعاء المذكور (أبو داود 1522) هل يبقى. وإن كان في الأسرة ظلم فيُستعان بأهل الحكمة والاختصاص.</div><div class='pf'>تجليات الأسماء · الشهيد · أم <span>tajalliyat.com/</span></div></div></section>
+</body></html>

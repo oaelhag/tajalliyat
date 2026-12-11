@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>العلي — أم — تجليات الأسماء (للطباعة)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>@font-face{font-family:Kufi;src:url(../assets/fonts/reem-kufi-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Kufi;src:url(../assets/fonts/reem-kufi-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:Naskh;src:url(../assets/fonts/noto-naskh-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Naskh;src:url(../assets/fonts/noto-naskh-arabic-arabic-600-normal.woff2);font-weight:600}
+@font-face{font-family:Naskh;src:url(../assets/fonts/noto-naskh-arabic-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2);font-weight:600}
+@font-face{font-family:Quran;src:url(../assets/fonts/amiri-quran-arabic-400-normal.woff2)}
+@page{size:A4;margin:12mm}
+*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#ddd;color:#1B2338;font:400 12.5pt/1.85 Naskh,serif}
+.bar{position:sticky;top:0;background:#1B2338;color:#fff;text-align:center;padding:10px;font:500 14px Plex}
+.bar button{font:600 14px Naskh;background:#E3B45C;border:0;border-radius:999px;padding:6px 18px;margin:0 8px;cursor:pointer}
+.pg{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:12mm;position:relative;display:flex;flex-direction:column;break-after:page;overflow:hidden}
+.pg:last-child{break-after:auto}
+.frame{position:absolute;inset:6mm;border:1.2pt solid #A8761E;border-radius:3mm;opacity:.45;pointer-events:none}
+.frame:after{content:"";position:absolute;inset:1.6mm;border:.5pt solid #A8761E;border-radius:2mm}
+.in{position:relative;flex:1;padding:6mm 5mm 0;display:flex;flex-direction:column}
+.hd{text-align:center;color:#A8761E}.star{width:12mm;height:12mm}
+.kick{font:500 9pt Plex;color:#1B2338;opacity:.7;letter-spacing:.04em}
+h1{font:700 66pt/1.15 Kufi;margin:2mm 0 0}.tag{font:600 14pt/1.6 Naskh;color:#1B2338;margin:0}
+.chip{display:inline-block;border:1pt solid #A8761E;border-radius:99px;padding:0 4mm;font:500 10pt Plex;margin-top:3mm;color:#A8761E}
+h2{font:700 14pt Kufi;color:#A8761E;margin:6mm 0 1.5mm;display:flex;align-items:center;gap:3mm}
+h2:after{content:"";flex:1;height:.6pt;background:#A8761E;opacity:.4}
+.ayb{border:.8pt solid #d8c9a6;background:#fbf7ec;border-radius:3mm;text-align:center;padding:3mm 5mm;font:400 21pt/2.1 Quran}
+.ayb small{display:block;font:500 9pt Plex;opacity:.7}
+p{margin:0}.had{font-size:10.5pt;border-right:2pt solid #A8761E;padding-right:3mm;margin-top:2mm}.had small{display:block;font:400 8.5pt Plex;opacity:.7}
+ol{margin:0;padding:0;list-style:none;counter-reset:q}
+ol li{counter-increment:q;margin:0 0 2.4mm;position:relative;padding-right:9mm;break-inside:avoid}
+ol li:before{content:counter(q);position:absolute;right:0;top:0;width:6.5mm;height:6.5mm;border-radius:50%;border:.8pt solid #A8761E;color:#A8761E;font:700 9pt/6.2mm Kufi;text-align:center}
+ol li span{font-weight:600}ol li b{display:block}ol li b i{display:block;height:5.6mm;border-bottom:.5pt dotted #8a8f9e}
+.cols{columns:2;column-gap:8mm}.cols ul{list-style:none;margin:0;padding:0}
+.cols li{display:flex;gap:2.6mm;margin:0 0 2.6mm;break-inside:avoid;font-size:11.5pt;line-height:1.65}
+.cols li em{flex:none;width:4.2mm;height:4.2mm;border:.9pt solid #A8761E;border-radius:50%;margin-top:1.6mm}
+.sub{font:400 10pt Plex;opacity:.7;margin:-1mm 0 3mm}
+.tkg{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.tk{border:.8pt solid #d8c9a6;border-radius:3mm;padding:2.5mm 4mm;break-inside:avoid}.tk h4{font:700 11pt Kufi;color:#A8761E;margin:0 0 1mm}
+.tk ul{margin:0;padding:0 4mm;font-size:10.5pt;line-height:1.6}.tk li{margin:0 0 1mm}
+.les{margin-top:5mm;text-align:center;font:700 14pt/1.8 Naskh;color:#A8761E;border-top:.6pt solid #d8c9a6;border-bottom:.6pt solid #d8c9a6;padding:3mm}
+.nt{margin-top:4mm;font-size:10.5pt;background:#f3f4f8;border-radius:3mm;padding:3mm 4mm}.nt b{font-family:Kufi;color:#A8761E}
+.pf{margin-top:auto;padding-top:3mm;border-top:.5pt solid #d8c9a6;display:flex;justify-content:space-between;font:400 8pt Plex;opacity:.7}
+@media print{body{background:#fff}.bar{display:none}.pg{margin:0;box-shadow:none;width:auto;height:271mm;min-height:0;padding:0}}
+</style></head><body>
+<div class="bar">للطباعة أو الحفظ PDF <button onclick="print()">اطبع / احفظ PDF</button> <a style="color:#E3B45C" href="../pdf/ali-mother.pdf">تحميل PDF جاهز</a></div>
+<section class="pg"><div class="frame"></div><div class="in">
+<div class="hd"><svg class="star" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/></g></svg><div class="kick">تجليات الأسماء</div><h1>العَلِيّ</h1><p class="tag">عليّ القدر والشأن، يرفع من يشاء بالعلم والعمل ويقرب من عباده</p><span class="chip">لـأم</span></div>
+<h2>معنى الاسم</h2><p>الله العلي أعلى من كل شيء وهو قريب. نتواضع له ونعلّم أولادنا الجمع بين الأدب مع الله وقربه والتواضع مع الناس.</p>
+<h2>آية الاسم</h2><div class="ayb">وَأَنَّ ٱللَّهَ هُوَ ٱلۡعَلِيُّ ٱلۡكَبِيرُ<small>﴿الحج: 62﴾</small></div>
+<h2>المعنى الأعمق</h2><p>يتعلم الأولاد من البيت إن كانت المكانة عندنا بالمال والمظهر أم بالخلق والعلم. والله «العلي»: «وأن الله هو العلي الكبير». علا قدره وشأنه، وهو مع ذلك قريب يجيب دعاء عبده. ومن أثر الاسم أن نعلّم أولادنا السجود والدعاء وأنه أقرب ما يكون العبد من ربه، وأن نربيهم على التواضع، وأن نرفع هممهم في العلم والخير دون تفاخر ولا مقارنة. وقد قال تعالى: «يرفع الله الذين آمنوا منكم والذين أوتوا العلم درجات». ولا نخوّفهم من علو الله بل نعرّفهم عظمته وقربه، ولا نشبّه ولا نخوض في كيفية العلو.</p>
+<div class="had">كان يقول في سجوده: سبحان ربي الأعلى<small>رواه مسلم (772) — رقمه للتحقق</small></div>
+<div class='pf'>تجليات الأسماء · العلي · أم <span>tajalliyat.com/</span></div></div></section>
+<section class="pg"><div class="frame"></div><div class="in"><h2 style="margin-top:2mm">أسئلة للتأمل والكتابة</h2><div class="sub">اقرأ السؤال، واكتب أول ما يخطر في قلبك.</div><ol><li><span>كيف ينظر أولادكِ إلى المكانة: بالمال أم بالخلق والعلم؟</span><b><i></i><i></i></b></li><li><span>هل يتعلمون السجود والدعاء وسط بيت هادئ؟</span><b><i></i><i></i></b></li><li><span>هل ترفعين هممهم في الخير دون مقارنة بغيرهم؟</span><b><i></i><i></i></b></li><li><span>كيف تتعاملين مع الكبر حين يظهر في أحدهم؟</span><b><i></i><i></i></b></li><li><span>هل تتواضعين أمامهم حين تخطئين؟</span><b><i></i><i></i></b></li><li><span>كيف تُقدّمين الله لهم: عالياً بعيداً أم عظيماً قريباً؟</span><b><i></i><i></i></b></li><li><span>هل تفاخرين بأولادكِ أمام الناس؟</span><b><i></i><i></i></b></li><li><span>ما الأحلام العالية التي تحبين أن تزرعيها في بناتك وأبنائك؟</span><b><i></i><i></i></b></li><li><span>هل ما زال لك طموح شخصي بعد الأمومة، وكيف تحافظين عليه؟</span><b><i></i><i></i></b></li><li><span>كيف تعلّمين ابنتك أن تعلو بعلمها وخلقها دون أن تفقد حياءها وتواضعها؟</span><b><i></i><i></i></b></li></ol><div class='pf'>تجليات الأسماء · العلي · أم <span>tajalliyat.com/</span></div></div></section>
+<section class="pg"><div class="frame"></div><div class="in"><h2 style="margin-top:2mm">تجليات الاسم في حياتي</h2><div class="sub">ضع علامة على ما لاحظتَه في أيامك هذا الأسبوع. التجليات علامات للتأمل لا وعد بحدوثها.</div><div class="cols"><ul><li><em></em>أن يسجد ولدك ويدعو بصدق</li><li><em></em>أن يرتقي ولدك بعلم أو خلق</li><li><em></em>أن يتواضع ولدك بعد نجاح</li><li><em></em>أن تعلّمي ولدك دعاء السجود</li><li><em></em>أن يرى أولادك قدوتك في التواضع</li><li><em></em>أن تدعوي لهم في سجودك</li><li><em></em>أن تفرحي بنجاح أحدهم دون مقارنة بإخوته</li><li><em></em>أن تعتذري فتزداد مكانتك في عيونهم</li><li><em></em>أن يرتفع ولدك بحسن خلقه</li><li><em></em>أن تعلّمي ولدك أن الله قريب</li><li><em></em>أن يتأدب أولادك مع الكبار</li><li><em></em>أن يحب ولدك العلم</li><li><em></em>أن تتجنبي المفاخرة أمام الناس</li><li><em></em>أن ترى ابنتك تحب العلم لأنها رأتك تحبينه</li><li><em></em>أن تتعلمي شيئاً جديداً وأنتِ في البيت وتفرحي به</li><li><em></em>أن تبتسمي حين يقول ولدك: «سبحان ربي الأعلى»</li><li><em></em>أن تفخري بابنك لأخلاقه قبل درجاته</li><li><em></em>أن تعودي إلى حلم قديم تأجّل بسبب الأولاد</li><li><em></em>أن تعلّمي ولدك أن الرفعة بالعلم والخلق لا بالمال</li><li><em></em>أن تتخلصي من مقارنة بناتك بغيرهن</li></ul></div><div class='pf'>تجليات الأسماء · العلي · أم <span>tajalliyat.com/</span></div></div></section>
+<section class="pg"><div class="frame"></div><div class="in"><h2 style="margin-top:2mm">مهام عملية</h2><div class="tkg"><div class='tk'><h4>تجربة</h4><ul><li>اسجدي مع أولادكِ سجدة شكر بعد خبر طيب</li><li>علّمي ولدك دعاء السجود: «سبحان ربي الأعلى»</li><li>اجلسي مع ولدك واسأليه: «ما العلم الذي تحب أن تتعلمه؟»</li><li>اسألي كل ولد من أولادك: «ماذا تحبّ أن تتعلم هذا العام؟» وأنصتي له</li></ul></div><div class='tk'><h4>تأمل</h4><ul><li>تأملي: ما الذي أفاخر به أمام أولادي وما الذي أعلّمهم أنه الرفعة؟</li><li>فكّري: كيف أنمّي التواضع مع علو الهمة؟</li><li>تأملي: هل أقدم الله لهم عالياً بعيداً أم عظيماً قريباً؟</li><li>تأملي: هل أريد لأولادي منزلة عند الناس أم منزلة عند الله وعلماً ينفعهم؟</li></ul></div><div class='tk'><h4>فهم</h4><ul><li>اقرأي الأعلى 1 والحج 62</li><li>اقرأي المجادلة 11 وتأملي رفع الدرجات</li><li>اقرأي الحديث: «أقرب ما يكون العبد من ربه وهو ساجد» (مسلم 482)</li><li>افهمي أن علوّ القدر عند الله بالتقوى والعلم النافع، وأن دورك زرع الهمة لا فرضها</li></ul></div><div class='tk'><h4>تطبيق</h4><ul><li>ادعي لأولادكِ في السجود</li><li>علّمي أولادكِ أن الرفعة بالتقوى والعلم</li><li>تواضعي واعتذري أمامهم حين تخطئين</li><li>شجّعي ابنتك على مجال تحبه وتبرع فيه ولو خالف توقعاتك</li><li>خصصي لنفسك ساعة أسبوعياً للتعلم أو القراءة</li><li>امدحي الجهد والخلق أكثر من الدرجات</li><li>قولي معهم «سبحان ربي الأعلى» في السجود</li><li>لا تقارني ابنتك بقريباتها أمام الناس</li></ul></div></div>
+<div class="les">الله العلي أعلى من كل شيء وقريب من عباده. نربي أولادنا على السجود والتواضع وعلو الهمة.</div><div class="nt"><b>ملاحظة:</b> يُراعى ألا يُستعمل الاسم لتخويف الأولاد أو للتفاخر أو المقارنة. ولا يُخاض في كيفية علو الذات. ويُعرض على المراجع بيان العلو.</div><div class='pf'>تجليات الأسماء · العلي · أم <span>tajalliyat.com/</span></div></div></section>
+</body></html>
