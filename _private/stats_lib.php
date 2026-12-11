@@ -39,6 +39,10 @@ function stats_kinds(): array
         'e_who'       => '/^(me|other)$/',
         'e_act'       => '/^(start|landing|preview|record|done|fail|share_link|share_file)$/',
         'pwa'         => '/^(install_click|install_accepted|export|import|standalone_open)$/',
+        // حملات نشرناها نحن (UTM): أسماء من قائمة ثابتة فقط، لا نص من الزائر
+        'utm_c'       => '/^ramadan-(short|x|nasheed)$/',                          // الحملة
+        'utm_s'       => '/^(youtube|instagram|x|whatsapp|telegram|facebook)$/',     // منصة الحملة
+        'utm_d'       => '/^(d(0[1-9]|[12][0-9]|30)|w[1-4])$/',                      // يوم رمضان أو أسبوعه
     ];
 }
 

@@ -54,6 +54,15 @@ $bad2 = [['e_act', 'record; x'], ['e_mix', 'x'], ['e_lang', 'fr'], ['e_who', 'Ah
 [$st, $pl] = handle_hit($cfg, $srv, json_encode(['e' => $bad2]), $pdo, $t0 + 61);
 ok($pl['n'] === 0, 'invalid elaik items / free text are rejected');
 
+// 3c) حملات UTM: القائمة الثابتة فقط
+$pdo = db();
+$goodU = [['utm_c', 'ramadan-short'], ['utm_c', 'ramadan-x'], ['utm_c', 'ramadan-nasheed'], ['utm_s', 'youtube'], ['utm_s', 'x'], ['utm_d', 'd01'], ['utm_d', 'd30'], ['utm_d', 'w4']];
+[$st, $pl] = handle_hit($cfg, $srv, json_encode(['e' => $goodU]), $pdo, $t0);
+ok($st === 200 && $pl['n'] === 8, 'utm campaign/source/day from the fixed list are recorded (8)');
+$badU = [['utm_c', 'ramadan-foo'], ['utm_c', 'Ramadan-x'], ['utm_c', 'spring-sale'], ['utm_s', 'tiktok'], ['utm_s', 'YouTube'], ['utm_d', 'd31'], ['utm_d', 'd00'], ['utm_d', 'w5'], ['utm_d', '7'], ['utm_c', 'ramadan-x?ref=me']];
+[$st, $pl] = handle_hit($cfg, $srv, json_encode(['e' => $badU]), $pdo, $t0 + 61);
+ok($pl['n'] === 0, 'utm values outside the fixed list are rejected');
+
 // 4) حدّ المعدّل
 $pdo = db();
 $ok = 0; $blocked = 0;
