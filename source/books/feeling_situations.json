@@ -1,0 +1,15 @@
+{
+  "sad":      {"youth": [7],  "father": [10],  "mother": [10]},
+  "anxious":  {"youth": [2],  "father": [8],   "mother": [8]},
+  "afraid":   {"youth": [2],  "father": [8, 1], "mother": [8, 1]},
+  "lonely":   {"youth": [8],  "father": [],    "mother": []},
+  "guilty":   {"youth": [9],  "father": [7],   "mother": [7]},
+  "angry":    {"youth": [10], "father": [3],   "mother": [3]},
+  "wronged":  {"youth": [10], "father": [],    "mother": []},
+  "tired":    {"youth": [5],  "father": [2],   "mother": [2]},
+  "weak":     {"youth": [5],  "father": [3],   "mother": [3]},
+  "confused": {"youth": [3],  "father": [6],   "mother": [6]},
+  "grateful": {"youth": [11], "father": [11, 1], "mother": [11, 1]},
+  "worried":  {"youth": [6],  "father": [9],   "mother": [9]},
+  "rizq":     {"youth": [4],  "father": [4],   "mother": [4]}
+}

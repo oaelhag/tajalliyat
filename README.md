@@ -4,7 +4,7 @@
 
 **الموقع:** https://oaelhag.github.io/tajalliyat/
 
-**روابط سريعة:** [اسم يناسب حالك](https://oaelhag.github.io/tajalliyat/guide.html) · [أثر الاسم في حياتي](https://oaelhag.github.io/tajalliyat/athar.html) · [خريطة الموقع](https://oaelhag.github.io/tajalliyat/sitemap.xml)
+**روابط سريعة:** [قلبي الآن](https://oaelhag.github.io/tajalliyat/#feel) · [أثر الاسم في حياتي](https://oaelhag.github.io/tajalliyat/athar.html) · [خريطة الموقع](https://oaelhag.github.io/tajalliyat/sitemap.xml)
 
 > المشروع تربوي تأملي، وليس مرجعاً شرعياً. كل محتوى جديد يُعرض على مراجع شرعي قبل نشره، وما زال التحقق من أرقام الأحاديث قيد المراجعة.
 
@@ -14,16 +14,16 @@
 
 ## ماذا يجد الزائر
 
-**أسماء الله الحسنى.** اثنان وأربعون اسماً معتمداً، لكل اسم صفحة فيها الآيات والأحاديث الواردة فيه، وشرح مبسّط وآخر معمّق. ولخمسة وثلاثين اسماً منها مقال تأملي ورسالة أسبوعية (منتجات الأسماء السبعة الأخيرة قيد الإعداد).
+**أسماء الله الحسنى.** <!--stat:names.phrase-->اثنان وأربعون اسماً<!--/stat--> معتمداً، لكل اسم صفحة فيها الآيات والأحاديث الواردة فيه، وشرح مبسّط وآخر معمّق. ول<!--stat:products.phrase_obl-->خمسة وثلاثين اسماً<!--/stat--> منها مقال تأملي ورسالة أسبوعية (منتجات الأسماء السبعة الأخيرة قيد الإعداد).
 
 **ست فئات.** يُكتب كل اسم بصيغة تناسب القارئ: طفل، طفلة، شاب، شابة، أب، أم. وفي كل فئة:
 - عشرة أسئلة للتأمل.
 - عشرون تجلياً.
 - عشرون مهمة موزعة على أربعة مسارات: التجربة، والتأمل، والفهم، والتطبيق.
 
-**ثلاثة كتب مجانية.** «دليل الشاب» و«دليل الأب» و«دليل الأم»، لكل كتاب أحد عشر فصلاً تغطي الأسماء الاثنين والأربعين. في كل اسم موقف، ثم «من الواقع» (ثلاثة مشاهد يومية يظهر فيها معنى الاسم)، وسؤال، ثم المعنى، وثلاث محطات تأمل، ومهمة صغيرة، ومساحة لتدوين الأثر. تُقرأ في قارئ تفاعلي فيه فهرس وبحث وتدوين وتقدّم يُحفظ على جهاز القارئ، أو تُحمَّل بصيغة PDF للشاشة أو للطباعة (A5). الصفحة: [books](https://oaelhag.github.io/tajalliyat/books/).
+**ثلاثة كتب مجانية.** «دليل الشاب» و«دليل الأب» و«دليل الأم»، لكل كتاب أحد عشر فصلاً تغطي الأسماء <!--stat:names.def_obl-->الاثنين والأربعين<!--/stat-->. في كل اسم موقف، ثم «من الواقع» (ثلاثة مشاهد يومية يظهر فيها معنى الاسم)، وسؤال، ثم المعنى، وثلاث محطات تأمل، ومهمة صغيرة، ومساحة لتدوين الأثر. تُقرأ في قارئ تفاعلي فيه فهرس وبحث وتدوين وتقدّم يُحفظ على جهاز القارئ، أو تُحمَّل بصيغة PDF للشاشة أو للطباعة (A5). الصفحة: [books](https://oaelhag.github.io/tajalliyat/books/).
 
-**«اسم يناسب حالك».** صفحة مستقلة (`guide.html`): يختار الزائر شعوره ثم الموقف الذي يمرّ به أو «سبب آخر»، فتظهر ثلاثة أسماء يكمل بعضها معنى بعض (الأقرب إلى حاله، وما يحتاجه، وما يطمئنه) مع آية «لست وحدك» وخطوات صغيرة. بلا نقاط ولا ترتيب، واختيار الأسماء لكل موقف قيد مراجعة المراجع الشرعي.
+**«قلبي الآن» بعد التوحيد.** صفحة واحدة (`#feel`) بدل صفحتين: يختار الزائر شعوره، فيجد كلمة وآية ودعاءً ثابتًا وخطوات قصيرة وأسماء ترافقه، ثم يظهر بحسب «لمن تقرأ؟» (شاب، أب، أم) فصل «مواقف تشبه حالك» من الكتاب المناسب (`bookx.js`، مولَّد بـ `source/tools/gen_bookx.py` من نصوص الكتب حرفيًا). أُزيلت صفحة «اسم يناسب حالك»، وبقي `guide.html` تحويلاً إلى الصفحة الرئيسية حتى لا تنكسر الروابط القديمة.
 
 **تجلّي اليوم.** يتغير تلقائياً كل يوم بحسب تاريخ الجهاز.
 
@@ -31,62 +31,64 @@
 
 **«أثر الاسم في حياتي».** صفحة ([athar.html](https://oaelhag.github.io/tajalliyat/athar.html)) يدوّن فيها الزائر أثر الاسم في يومه، وتُحفظ التدوينات على جهازه فقط.
 
-**«قلبي الآن».** يختار الزائر حالته: مهموم، خائف، يبحث عن الرزق، يشعر بالضعف، وغيرها (ثلاث عشرة حالة)، فيُعرَض عليه ما يناسبها من الأسماء مع شرح قصير لكيفية تجلّي كل اسم في تلك الحالة.
+**«قلبي الآن».** يختار الزائر حالته: مهموم، خائف، يبحث عن الرزق، يشعر بالضعف، وغيرها (<!--stat:feelings.phrase-->ثلاث عشرة حالة<!--/stat-->)، فيُعرَض عليه ما يناسبها من الأسماء مع شرح قصير لكيفية تجلّي كل اسم في تلك الحالة.
 
 **تذكير يومي.** ملف يضاف إلى التقويم ليصل التذكير في وقت يختاره الزائر.
 
-**صور وفيديوهات.** لخمسة وثلاثين اسماً شرائح صور وخلفية جوال، ولثمانية أسماء فيديو قصير بخط عربي متحرك وآيات بالرسم العثماني وصوت أمواج هادئ.
+**صور وفيديوهات.** ل<!--stat:products.phrase_obl-->خمسة وثلاثين اسماً<!--/stat--> شرائح صور وخلفية جوال، ول<!--stat:videos.phrase_obl-->ثمانية أسماء<!--/stat--> فيديو قصير بخط عربي متحرك وآيات بالرسم العثماني وصوت أمواج هادئ.
 
-**مشاركة وطباعة.** رابط مستقل لكل اسم بمعاينة جميلة، وبطاقة صورة لكل آية ولتجلّي اليوم، ونسخ مباشر أو مشاركة عبر واتساب، وصفحات طباعة وملفات PDF لكل اسم وفئة (252 ملفاً).
+**مشاركة وطباعة.** رابط مستقل لكل اسم بمعاينة جميلة، وبطاقة صورة لكل آية ولتجلّي اليوم، ونسخ مباشر أو مشاركة عبر واتساب، وصفحات طباعة وملفات PDF لكل اسم وفئة (<!--stat:print_pages.latin-->252<!--/stat--> ملفاً).
 
 **واجهة مريحة.** عربية من اليمين إلى اليسار، بخطوط محلية، ووضع ليلي ونهاري، وانتقالات هادئة بين الأقسام.
 
-## الأسماء المنشورة (42)
+## الأسماء المنشورة (<!--stat:names.latin-->42<!--/stat-->)
 
 لكل اسم صفحة فيها المعنى والآيات والأحاديث الواردة فيه وأسئلة التأمل:
 
-- [الرحمن](https://oaelhag.github.io/tajalliyat/n/rahman/)
-- [اللطيف](https://oaelhag.github.io/tajalliyat/n/latif/)
-- [الودود](https://oaelhag.github.io/tajalliyat/n/wadud/)
-- [الشكور](https://oaelhag.github.io/tajalliyat/n/shakur/)
-- [التواب](https://oaelhag.github.io/tajalliyat/n/tawwab/)
-- [الحليم](https://oaelhag.github.io/tajalliyat/n/halim/)
-- [الولي](https://oaelhag.github.io/tajalliyat/n/wali/)
-- [الوكيل](https://oaelhag.github.io/tajalliyat/n/wakil/)
-- [الحكيم الخبير](https://oaelhag.github.io/tajalliyat/n/hakim/)
-- [الواحد القهار](https://oaelhag.github.io/tajalliyat/n/wahid/)
-- [العزيز الرحيم](https://oaelhag.github.io/tajalliyat/n/azizrahim/)
-- [السميع البصير](https://oaelhag.github.io/tajalliyat/n/samibasir/)
-- [العزيز الحكيم](https://oaelhag.github.io/tajalliyat/n/azizhakim/)
-- [الحي القيوم](https://oaelhag.github.io/tajalliyat/n/hayyqayyum/)
-- [الغني الحميد](https://oaelhag.github.io/tajalliyat/n/ghanihamid/)
-- [الغفور الرحيم](https://oaelhag.github.io/tajalliyat/n/ghafurrahim/)
-- [القوي](https://oaelhag.github.io/tajalliyat/n/qawi/)
-- [الرؤوف](https://oaelhag.github.io/tajalliyat/n/rauf/)
-- [البر](https://oaelhag.github.io/tajalliyat/n/barr/)
-- [الستير](https://oaelhag.github.io/tajalliyat/n/satir/)
-- [الحفيظ](https://oaelhag.github.io/tajalliyat/n/hafiz/)
-- [الصبور](https://oaelhag.github.io/tajalliyat/n/sabur/)
-- [الصمد](https://oaelhag.github.io/tajalliyat/n/samad/)
-- [الرزاق](https://oaelhag.github.io/tajalliyat/n/razzaq/)
-- [الجبار](https://oaelhag.github.io/tajalliyat/n/jabbar/)
-- [المهيمن](https://oaelhag.github.io/tajalliyat/n/muhaymin/)
-- [المحسن](https://oaelhag.github.io/tajalliyat/n/muhsin/)
-- [الملك](https://oaelhag.github.io/tajalliyat/n/malik/)
-- [الخالق](https://oaelhag.github.io/tajalliyat/n/khaliq/)
-- [القدوس](https://oaelhag.github.io/tajalliyat/n/quddus/)
-- [الحميد](https://oaelhag.github.io/tajalliyat/n/hamid/)
-- [الوهاب](https://oaelhag.github.io/tajalliyat/n/wahhab/)
-- [العفو](https://oaelhag.github.io/tajalliyat/n/afuw/)
-- [الكريم](https://oaelhag.github.io/tajalliyat/n/karim/)
-- [المجيب](https://oaelhag.github.io/tajalliyat/n/mujib/)
-- [الشافي](https://oaelhag.github.io/tajalliyat/n/shafi/)
-- [القريب](https://oaelhag.github.io/tajalliyat/n/qarib/)
-- [الفتاح](https://oaelhag.github.io/tajalliyat/n/fattah/)
-- [النصير](https://oaelhag.github.io/tajalliyat/n/nasir/)
-- [الواسع](https://oaelhag.github.io/tajalliyat/n/wasi/)
-- [الباقي](https://oaelhag.github.io/tajalliyat/n/baqi/)
-- [الوارث](https://oaelhag.github.io/tajalliyat/n/warith/)
+<!--stat-list:names-->
+- [الرحمن](https://tajalliyat.com/n/rahman/)
+- [اللطيف](https://tajalliyat.com/n/latif/)
+- [الودود](https://tajalliyat.com/n/wadud/)
+- [الشكور](https://tajalliyat.com/n/shakur/)
+- [التواب](https://tajalliyat.com/n/tawwab/)
+- [الحليم](https://tajalliyat.com/n/halim/)
+- [الولي](https://tajalliyat.com/n/wali/)
+- [الوكيل](https://tajalliyat.com/n/wakil/)
+- [الحكيم الخبير](https://tajalliyat.com/n/hakim/)
+- [الواحد القهار](https://tajalliyat.com/n/wahid/)
+- [العزيز الرحيم](https://tajalliyat.com/n/azizrahim/)
+- [السميع البصير](https://tajalliyat.com/n/samibasir/)
+- [العزيز الحكيم](https://tajalliyat.com/n/azizhakim/)
+- [الحي القيوم](https://tajalliyat.com/n/hayyqayyum/)
+- [الغني الحميد](https://tajalliyat.com/n/ghanihamid/)
+- [الغفور الرحيم](https://tajalliyat.com/n/ghafurrahim/)
+- [القوي](https://tajalliyat.com/n/qawi/)
+- [الرؤوف](https://tajalliyat.com/n/rauf/)
+- [البر](https://tajalliyat.com/n/barr/)
+- [الستير](https://tajalliyat.com/n/satir/)
+- [الحفيظ](https://tajalliyat.com/n/hafiz/)
+- [الصبور](https://tajalliyat.com/n/sabur/)
+- [الصمد](https://tajalliyat.com/n/samad/)
+- [الرزاق](https://tajalliyat.com/n/razzaq/)
+- [الجبار](https://tajalliyat.com/n/jabbar/)
+- [المهيمن](https://tajalliyat.com/n/muhaymin/)
+- [المحسن](https://tajalliyat.com/n/muhsin/)
+- [الملك](https://tajalliyat.com/n/malik/)
+- [الخالق](https://tajalliyat.com/n/khaliq/)
+- [القدوس](https://tajalliyat.com/n/quddus/)
+- [الحميد](https://tajalliyat.com/n/hamid/)
+- [الوهاب](https://tajalliyat.com/n/wahhab/)
+- [العفو](https://tajalliyat.com/n/afuw/)
+- [الكريم](https://tajalliyat.com/n/karim/)
+- [المجيب](https://tajalliyat.com/n/mujib/)
+- [الشافي](https://tajalliyat.com/n/shafi/)
+- [القريب](https://tajalliyat.com/n/qarib/)
+- [الفتاح](https://tajalliyat.com/n/fattah/)
+- [النصير](https://tajalliyat.com/n/nasir/)
+- [الواسع](https://tajalliyat.com/n/wasi/)
+- [الباقي](https://tajalliyat.com/n/baqi/)
+- [الوارث](https://tajalliyat.com/n/warith/)
+<!--/stat-list-->
 
 ## ضوابط المحتوى
 
@@ -97,10 +99,6 @@
 - التأدب في نسبة الأفعال إلى الله.
 - الرؤى والأحلام ليست مصدراً للأحكام.
 - نصوص الآيات تُنقل حرفياً من المصحف وتُتحقق بالأداة، والأحاديث تُذكر بكتابها ورقمها.
-
-## تطوير
-
-**أسامة عبد الهادي الهاجري**
 
 ---
 

@@ -3,16 +3,19 @@
 من source/books/book_<id>.md.  التشغيل من جذر المستودع:  python3 source/tools/gen_books.py"""
 import re,json,html,sys,pathlib,markdown
 ROOT=pathlib.Path(__file__).resolve().parents[2]
-SITE='https://oaelhag.github.io/tajalliyat'
+SITE='https://tajalliyat.com'
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
+import site_stats  # عدد الأسماء من مصدر واحد: source/tools/site_stats.py
+NP=site_stats.tokens(site_stats.compute()[0])['names.phrase']
 BOOKS={
  'youth':dict(title='دليل الشاب',pdf='dalil-alshab',who='للشاب',
-   desc='اثنان وأربعون اسماً من أسماء الله الحسنى في مواقف الحياة: الخوف والقرار والرزق والضعف والفقد والذنب والخلاف.',
+   desc=NP+' من أسماء الله الحسنى في مواقف الحياة: الخوف والقرار والرزق والضعف والفقد والذنب والخلاف.',
    parts=[('أنا والقرار',[1,2,3],'أنا، وخوفي، وقراري'),('الرزق والضعف والضيق',[4,5,6],'العمل، والضعف، وضيق الحال'),('الفقد والصحبة والذنب',[7,8,9],'فقدٌ وصحبة وعودة'),('الخلاف والإحسان',[10,11],'ظلمٌ وغضب وبرّ')]),
  'mother':dict(title='دليل الأم',pdf='dalil-alom',who='للأم',
-   desc='اثنان وأربعون اسماً من أسماء الله الحسنى في مواقف البيت: الأولاد والرزق والقدوة والرجوع والتوكل والصبر والشكر، مع ثلاثة مواقف من الواقع لكل اسم.',
+   desc=NP+' من أسماء الله الحسنى في مواقف البيت: الأولاد والرزق والقدوة والرجوع والتوكل والصبر والشكر، مع ثلاثة مواقف من الواقع لكل اسم.',
    parts=[('البيت والأمانة',[1,2,3],'أولاد، وحضور، وغضب'),('الرزق والقدوة والقرار',[4,5,6],'البيت، والأدوار، والدعاء لهم'),('الرجوع والتوكل والصبر',[7,8,9],'رجوع، وسند، وصبر'),('البقاء والشكر',[10,11],'قربٌ وبقاءٌ وشكر')]),
  'father':dict(title='دليل الأب',pdf='dalil-alab',who='للأب',
-   desc='اثنان وأربعون اسماً من أسماء الله الحسنى في مواقف البيت: الأولاد والرزق والغضب والقدوة والقلق والفقد والشكر.',
+   desc=NP+' من أسماء الله الحسنى في مواقف البيت: الأولاد والرزق والغضب والقدوة والقلق والفقد والشكر.',
    parts=[('البيت والأمانة',[1,2,3],'أولاد، وحضور، وغضب'),('الرزق والقدوة والتربية',[4,5,6],'الرزق، والقدوة، والقرار والدعاء'),('العودة والقلق والضيق',[7,8,9],'اعتذار، وقلق، وضيق حال'),('الفقد والشكر',[10,11],'فقدٌ وشكر وختام')]),
 }
 AR=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'); FR=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')
@@ -93,7 +96,7 @@ def build_book(bk):
         nums=re.split(r'[،,]\s*',cell.strip())
         return '<td>'+'، '.join(f'<a href="#c{n.translate(FR)}">{n}</a>' if n.translate(FR).isdigit() else n for n in nums)+'</td>'
     fb=re.sub(r'<td>([٠-٩، ]+)</td>',link_chs,fb)
-    arts.append(('front','مدخل الكتاب',f'<header class="hero"><p class="kicker">تجليات الأسماء</p><h1>{cfg["title"]}</h1><p class="sub">{cfg["desc"]}</p><p class="by">المطوّر: أسامة عبد الهادي الهاجري</p><p class="row"><a class="btn main" href="#c1">ابدأ القراءة</a><a class="btn" href="../pdf/{cfg["pdf"]}-screen.pdf" download>تنزيل PDF</a><a class="btn quiet" href="../">كل الكتب</a></p></header>{fb}',0))
+    arts.append(('front','مدخل الكتاب',f'<header class="hero"><p class="kicker">تجليات الأسماء</p><h1>{cfg["title"]}</h1><p class="sub">{cfg["desc"]}</p><p class="row"><a class="btn main" href="#c1">ابدأ القراءة</a><a class="btn" href="../pdf/{cfg["pdf"]}-screen.pdf" download>تنزيل PDF</a><a class="btn quiet" href="../">كل الكتب</a></p></header>{fb}',0))
     for b in blocks:
         h=re.match(r'# (.+)',b).group(1); md=re.sub(r'(?m)^# .+\n','',b,count=1)
         m=re.match(r'الفصل\s+([٠-٩]+)\s*:\s*(.+)',h)
@@ -131,8 +134,8 @@ def build_book(bk):
     page=f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{cfg["title"]} | تجليات الأسماء</title>
 <meta name="description" content="{esc(cfg["desc"])} كتاب مجاني للقراءة هنا أو للتنزيل PDF.">
 <link rel="canonical" href="{SITE}/books/{bk}/">
-<meta property="og:type" content="book"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="تجليات الأسماء"><meta property="og:title" content="{cfg["title"]} | تجليات الأسماء"><meta property="og:description" content="{esc(cfg["desc"])}"><meta property="og:image" content="{SITE}/books/img/cover-{bk}.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="book"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="تجليات الأسماء"><meta property="og:title" content="{cfg["title"]} | تجليات الأسماء"><meta property="og:description" content="{esc(cfg["desc"])}"><meta property="og:image" content="{SITE}/og/book-{bk}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{cfg["title"]} — كتاب مجاني من تجليات الأسماء"><meta property="og:url" content="{SITE}/books/{bk}/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{cfg["title"]} | تجليات الأسماء"><meta name="twitter:description" content="{esc(cfg["desc"])}"><meta name="twitter:image" content="{SITE}/og/book-{bk}.jpg"><meta name="twitter:image:alt" content="{cfg["title"]} — كتاب مجاني من تجليات الأسماء">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/fonts/fonts.css"><link rel="stylesheet" href="../reader.css">
 </head><body data-book="{bk}" data-title="{cfg["title"]}" data-pdf="{cfg["pdf"]}">
@@ -142,7 +145,7 @@ def build_book(bk):
 <aside id="toc" class="drawer" hidden aria-label="الفهرس"><div class="dh"><b>الفهرس</b><button class="ibtn" id="tocClose" aria-label="إغلاق">✕</button></div><div class="progtxt" id="progTxt"></div>{''.join(tl)}</aside>
 <div id="scrim" hidden></div>
 <main id="main" tabindex="-1">{sections}<article class="art" id="notes" data-part="5" data-title="ملاحظاتي" hidden></article><nav class="pn" id="pn" aria-label="التنقل بين الفصول"></nav></main>
-<footer class="foot"><p>{cfg["title"]} من موقع «تجليات الأسماء». المطوّر: أسامة عبد الهادي الهاجري. نسخة مجانية للقراءة والمشاركة بلا تعديل.</p><p><a href="../">كل الكتب</a> · <a href="../../">الموقع</a></p></footer>
+<footer class="foot"><p>{cfg["title"]} من موقع «تجليات الأسماء». نسخة مجانية للقراءة والمشاركة بلا تعديل.</p><p class="sn">نحسب الزيارات والأقسام الأكثر قراءة بأرقام مجمّعة مجهولة: بلا كوكيز ولا بيانات شخصية، ولا يُرسَل ما تكتبه في مربع البحث.</p><p><a href="../">كل الكتب</a> · <a href="../../">الموقع</a></p></footer>
 <script src="../reader.js"></script></body></html>'''
     (ROOT/f'books/{bk}').mkdir(parents=True,exist_ok=True)
     (ROOT/f'books/{bk}/index.html').write_text(page,encoding='utf-8')
@@ -154,12 +157,12 @@ def build_library():
         cards+=f'''<article class="bk"><a class="cv" href="{bk}/"><img src="img/cover-{bk}.jpg" alt="غلاف {c["title"]}" width="320" height="456" loading="lazy"></a><div class="bi"><h2><a href="{bk}/">{c["title"]}</a></h2><p>{c["desc"]}</p><p class="row"><a class="btn main" href="{bk}/">اقرأ هنا</a><a class="btn" href="pdf/{c["pdf"]}-screen.pdf" download>تنزيل PDF بالألوان</a><a class="btn" href="pdf/{c["pdf"]}-print.pdf" download>تنزيل PDF للطباعة</a></p><p class="small"><a href="pdf/{c["pdf"]}-screen.pdf" target="_blank" rel="noopener">فتح الـPDF في المتصفح</a></p></div></article>'''
     page=f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>كتب مجانية | تجليات الأسماء</title>
 <meta name="description" content="ثلاثة كتب مجانية من «تجليات الأسماء»: دليل الشاب ودليل الأب ودليل الأم. اقرأها هنا بنسخة تفاعلية تتيح لك التدوين، أو نزّل ملف PDF للقراءة أو الطباعة.">
-<link rel="canonical" href="{SITE}/books/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="تجليات الأسماء"><meta property="og:title" content="كتب مجانية | تجليات الأسماء"><meta property="og:image" content="{SITE}/books/img/cover-youth.jpg">
+<link rel="canonical" href="{SITE}/books/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="تجليات الأسماء"><meta property="og:title" content="كتب مجانية | تجليات الأسماء"><meta property="og:description" content="ثلاثة كتب مجانية من «تجليات الأسماء»: دليل الشاب ودليل الأب ودليل الأم. اقرأها هنا بنسخة تفاعلية تتيح لك التدوين، أو نزّل ملف PDF للقراءة أو الطباعة."><meta property="og:url" content="{SITE}/books/"><meta property="og:image" content="{SITE}/og/books.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="كتب مجانية من تجليات الأسماء"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="كتب مجانية | تجليات الأسماء"><meta name="twitter:description" content="ثلاثة كتب مجانية من «تجليات الأسماء»: دليل الشاب ودليل الأب ودليل الأم. اقرأها هنا بنسخة تفاعلية تتيح لك التدوين، أو نزّل ملف PDF للقراءة أو الطباعة."><meta name="twitter:image" content="{SITE}/og/books.jpg"><meta name="twitter:image:alt" content="كتب مجانية من تجليات الأسماء">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="reader.css"></head>
 <body class="lib"><header class="bar"><a class="bt" href="../"><b>تجليات الأسماء</b></a><span class="sp"></span></header>
 <main id="main"><h1>كتب مجانية</h1><p class="lead">ثلاثة كتب تمشي مع أسماء الله الحسنى في مواقف الحياة. في كل اسم معناه وآيته وحديثه، وموقف وأسئلة وخطوة صغيرة. اقرأ هنا، ودوّن ما يخطر لك (يُحفظ على جهازك فقط)، أو نزّل الملف.</p>{cards}
-<p class="note">هذه الكتب للقراءة والتأمل، وليست مرجعاً شرعياً ولا طبياً ولا نفسياً. المطوّر: أسامة عبد الهادي الهاجري.</p></main>
-<footer class="foot"><p><a href="../">الموقع الرئيسي</a></p></footer></body></html>'''
+<p class="note">هذه الكتب للقراءة والتأمل، وليست مرجعاً شرعياً ولا طبياً ولا نفسياً.</p></main>
+<footer class="foot"><p class="sn">نحسب الزيارات والأقسام الأكثر قراءة بأرقام مجمّعة مجهولة: بلا كوكيز ولا بيانات شخصية، ولا يُرسَل ما تكتبه في مربع البحث.</p><p><a href="../">الموقع الرئيسي</a></p></footer></body></html>'''
     (ROOT/'books/index.html').write_text(page,encoding='utf-8')
 
 if __name__=='__main__':
