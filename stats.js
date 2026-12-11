@@ -7,6 +7,21 @@
 (function () {
   'use strict';
   if (window.__statsLoaded) return; window.__statsLoaded = true;
+  /* ───────── حملات UTM (روابط ننشرها نحن) ─────────
+   * نقرأ الوسم ثم نحذفه من شريط العنوان فوراً، حتى مع «عدم التتبّع»، فلا يُعاد نشره مع الرابط.
+   * لا يُرسل إلا ما في القوائم الثابتة أدناه (والخادم يرفض غيرها أيضاً). */
+  var UTM = null;
+  (function () {
+    var sp; try { sp = new URLSearchParams(location.search); } catch (e) { return; }
+    if (!/(^|&)utm_/.test(location.search.replace(/^\?/, ''))) return;
+    var c = (sp.get('utm_campaign') || '').toLowerCase(), so = (sp.get('utm_source') || '').toLowerCase(), d = (sp.get('utm_content') || '').toLowerCase();
+    if (/^ramadan-(short|x|nasheed)$/.test(c)) {
+      UTM = { c: c, s: /^(youtube|instagram|x|whatsapp|telegram|facebook)$/.test(so) ? so : '', d: /^(d(0[1-9]|[12][0-9]|30)|w[1-4])$/.test(d) ? d : '' };
+    }
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'].forEach(function (k) { sp.delete(k); });
+    var qs = sp.toString();
+    try { history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) {}
+  })();
   if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.msDoNotTrack === '1' || navigator.globalPrivacyControl === true) return;
   var EP = '/backend/api/hit.php';
   var q = [], timer = null;
@@ -68,6 +83,7 @@
     if (lsGet('tajalli_d') !== today()) { lsSet('tajalli_d', today()); send('device'); }     // جهاز/متصفح واحد في اليوم (تقريبي)
     send('entry', info.entry);
     var ref = refCategory(); if (ref) send('ref', ref);
+    if (UTM) { send('utm_c', UTM.c); if (UTM.s) send('utm_s', UTM.s); if (UTM.d) send('utm_d', UTM.d); }
     if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) send('pwa', 'standalone_open');
   }
 
