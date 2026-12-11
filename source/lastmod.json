@@ -1,31 +1,31 @@
 {
 "https://tajalliyat.com/": {
-"d": "2026-12-04",
-"h": "8a6d2f5cd05d"
+"d": "2026-12-11",
+"h": "53bacefec25d"
 },
 "https://tajalliyat.com/about/": {
 "d": "2026-12-04",
 "h": "40f6234420bf"
 },
 "https://tajalliyat.com/athar.html": {
-"d": "2026-11-17",
-"h": "62c288b7361c"
+"d": "2026-12-11",
+"h": "1a3950dc87b9"
 },
 "https://tajalliyat.com/books/": {
-"d": "2026-12-04",
-"h": "a3af7c312354"
+"d": "2026-12-11",
+"h": "eb2d19ac3837"
 },
 "https://tajalliyat.com/books/father/": {
-"d": "2026-12-04",
-"h": "1d5be838d4fa"
+"d": "2026-12-11",
+"h": "5592e41209a0"
 },
 "https://tajalliyat.com/books/mother/": {
-"d": "2026-12-04",
-"h": "b41078858095"
+"d": "2026-12-11",
+"h": "f7e288056248"
 },
 "https://tajalliyat.com/books/youth/": {
-"d": "2026-12-04",
-"h": "f6139d0f1319"
+"d": "2026-12-11",
+"h": "0ccf837c9822"
 },
 "https://tajalliyat.com/contact/": {
 "d": "2026-12-04",
@@ -95,6 +95,18 @@
 "d": "2026-12-04",
 "h": "182e6bc861ab"
 },
+"https://tajalliyat.com/n/ali/": {
+"d": "2026-12-11",
+"h": "554d71ec04b5"
+},
+"https://tajalliyat.com/n/alim/": {
+"d": "2026-12-11",
+"h": "0914a67628f8"
+},
+"https://tajalliyat.com/n/azim/": {
+"d": "2026-12-11",
+"h": "771b5e570310"
+},
 "https://tajalliyat.com/n/azizhakim/": {
 "d": "2026-12-04",
 "h": "652f028568de"
@@ -115,6 +127,10 @@
 "d": "2026-12-04",
 "h": "0a1e65134238"
 },
+"https://tajalliyat.com/n/ghaffar/": {
+"d": "2026-12-11",
+"h": "5c0050cbb1fb"
+},
 "https://tajalliyat.com/n/ghafurrahim/": {
 "d": "2026-12-04",
 "h": "a7f18cf2dcfa"
@@ -122,6 +138,10 @@
 "https://tajalliyat.com/n/ghanihamid/": {
 "d": "2026-12-04",
 "h": "39a127087f9a"
+},
+"https://tajalliyat.com/n/hadi/": {
+"d": "2026-12-11",
+"h": "3641ec6a6492"
 },
 "https://tajalliyat.com/n/hafiz/": {
 "d": "2026-12-04",
@@ -139,6 +159,14 @@
 "d": "2026-12-04",
 "h": "ad5a18ee387e"
 },
+"https://tajalliyat.com/n/haqq/": {
+"d": "2026-12-11",
+"h": "ec026796e64b"
+},
+"https://tajalliyat.com/n/haseeb/": {
+"d": "2026-12-11",
+"h": "1a89a140e9a6"
+},
 "https://tajalliyat.com/n/hayyqayyum/": {
 "d": "2026-12-04",
 "h": "6477140b8f8c"
@@ -146,6 +174,14 @@
 "https://tajalliyat.com/n/jabbar/": {
 "d": "2026-12-04",
 "h": "f328c936d671"
+},
+"https://tajalliyat.com/n/jalil/": {
+"d": "2026-12-11",
+"h": "2d9dff1b39a9"
+},
+"https://tajalliyat.com/n/kabir/": {
+"d": "2026-12-11",
+"h": "d42f8f6726ef"
 },
 "https://tajalliyat.com/n/karim/": {
 "d": "2026-12-04",
@@ -179,6 +215,10 @@
 "d": "2026-12-04",
 "h": "063a1e0686a0"
 },
+"https://tajalliyat.com/n/nur/": {
+"d": "2026-12-11",
+"h": "9f0062ad4d2b"
+},
 "https://tajalliyat.com/n/qarib/": {
 "d": "2026-12-04",
 "h": "b3547d0cf8e5"
@@ -195,6 +235,10 @@
 "d": "2026-12-04",
 "h": "6db370a24179"
 },
+"https://tajalliyat.com/n/raqib/": {
+"d": "2026-12-11",
+"h": "d1977d53e314"
+},
 "https://tajalliyat.com/n/rauf/": {
 "d": "2026-12-04",
 "h": "1491f0fb198d"
@@ -206,6 +250,10 @@
 "https://tajalliyat.com/n/sabur/": {
 "d": "2026-12-04",
 "h": "6d6329dd5cd6"
+},
+"https://tajalliyat.com/n/salam/": {
+"d": "2026-12-11",
+"h": "f212239b5bbd"
 },
 "https://tajalliyat.com/n/samad/": {
 "d": "2026-12-04",
@@ -222,6 +270,10 @@
 "https://tajalliyat.com/n/shafi/": {
 "d": "2026-12-04",
 "h": "f404855891a7"
+},
+"https://tajalliyat.com/n/shahid/": {
+"d": "2026-12-11",
+"h": "a17522c25135"
 },
 "https://tajalliyat.com/n/shakur/": {
 "d": "2026-12-04",
