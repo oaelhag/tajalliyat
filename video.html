@@ -96,7 +96,7 @@ html[dir=ltr] h1{font-family:Poppins,sans-serif!important}
 
 <script>
 const CLIPOF={anxious:'wakil',lonely:'wali',tired:'rauf',grateful:'shakur',rizq:'razzaq',angry:'halim',wronged:'nasir'}; // المشاعر التي لها مقطع نشيد
-const CLIPS=new Set(['wakil','wali','rauf','shakur','jabbar','fattah','hafiz','wadud','barr','hamid','halim','afuw','sabur','samibasir','razzaq','wahhab','latif','hakim','hayyqayyum','samad','nasir','ghanihamid','satir','ghafurrahim','tawwab','rahman','wasi','karim','qarib','mujib']); // الأسماء التي لها مقطع نشيد
+const CLIPS=new Set(['wakil','wali','rauf','shakur','jabbar','fattah','hafiz','wadud','barr','hamid','halim','afuw','sabur','samibasir','razzaq','wahhab','latif','hakim','hayyqayyum','samad','nasir','ghanihamid','satir','ghafurrahim','tawwab','rahman','wasi','karim','qarib','mujib','qawi','muhaymin','wahid','azizhakim','azizrahim','malik']); // الأسماء التي لها مقطع نشيد
 const PAIRS=FEEL.map(f=>{const nm=CLIPOF[f.id]||f.names.find(n=>CLIPS.has(n))||f.names[0];return {feel:f.id,clip:CLIPS.has(nm)?nm:null,name:nm}});
 // الملفات الصوتية: wakil, wali, rauf, shakur (اسم الملف shakur.mp3 في المجلد shakur)
 const FILE={wakil:'wakil',wali:'wali',rauf:'rauf',shakur:'shakur'};
@@ -146,7 +146,7 @@ let OW=720,OH=1280;const FPS=30,QS={low:[[540,960],[480,854],[360,640]],mid:[[72
 let cur=0,run=null,clipData={},LITE=false;
 function setScale(sc){cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);cx.setTransform(sc,0,0,sc,0,0)}
 const S={who:'me',g:'m',name:'',q:'mid',bg:'auto',lang:'ar',nameBy:{},mix:'m'};
-const ACAP=new Set(['wadud','wali','qarib','mujib','halim','afuw','rahman','wasi','karim','razzaq','wahhab','ghanihamid','barr','hamid','shakur','samibasir','latif','hakim','tawwab','rauf','jabbar','fattah','sabur','hafiz','wakil','hayyqayyum','samad','nasir','satir','ghafurrahim']); // أسماء لها نسخة صوت فقط (videos/exp/a/)
+const ACAP=new Set(['wadud','wali','qarib','mujib','halim','afuw','rahman','wasi','karim','razzaq','wahhab','ghanihamid','barr','hamid','shakur','samibasir','latif','hakim','tawwab','rauf','jabbar','fattah','sabur','hafiz','wakil','hayyqayyum','samad','nasir','satir','ghafurrahim','qawi','muhaymin','wahid','azizhakim','azizrahim','malik']); // أسماء لها نسخة صوت فقط (videos/exp/a/)
 /* إحصاء مجهول: اختيارات من قوائم ثابتة فقط (لا الاسم المكتوب ولا أي نص). يعمل فقط إن حُمّل /stats.js وإلا لا شيء. */
 function stat(k,v){try{if(window.__stat)window.__stat(k,v||'')}catch(e){}}
 let STAT_SNAP=null;

@@ -1,0 +1,37 @@
+{
+ "id": "qawi",
+ "song": 15,
+ "name": "القوي",
+ "duration": 30.18,
+ "src_start": 90.98,
+ "lines": [
+  {
+   "t0": 0.6,
+   "t1": 5.94,
+   "ar": "يَا قَوِيّ",
+   "en": "the strength I have is Yours, and I know,",
+   "tr": "القوة التي عندي منك، وأنا أعلم،"
+  },
+  {
+   "t0": 7.88,
+   "t1": 13.38,
+   "ar": "يَا قَوِيّ",
+   "en": "You hold me steady when my voice runs low,",
+   "tr": "تثبّتني حين يخفت صوتي،"
+  },
+  {
+   "t0": 13.48,
+   "t1": 19.5,
+   "ar": "",
+   "en": "not loud, not hard, just standing where I am,",
+   "tr": "لا عاليًا ولا قاسيًا، واقفًا حيث أنا،"
+  },
+  {
+   "t0": 20.8,
+   "t1": 28.78,
+   "ar": "يَا قَوِيّ، يَا قَوِيّ",
+   "en": "Your strength is quiet, and it helps me grow.",
+   "tr": "قوتك هادئة، وبها أنمو."
+  }
+ ]
+}
